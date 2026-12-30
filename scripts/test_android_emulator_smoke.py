@@ -170,6 +170,23 @@ class TestAndroidEmulatorSmoke(unittest.TestCase):
             self.assertIsInstance(badge["badgeId"], str)
             self.assertIsInstance(badge["unlockedAt"], str)
 
+    def test_is_system_anr_dialog_detection(self) -> None:
+        anr_xml = """<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy rotation="0">
+  <node index="0" text="Pixel Launcher isn't responding" resource-id="android:id/alertTitle"
+        class="android.widget.TextView" package="android" content-desc="" clickable="false"
+        bounds="[100,900][980,980]" />
+  <node index="1" text="Close app" resource-id="android:id/aerr_close"
+        class="android.widget.Button" package="android" content-desc="" clickable="true"
+        bounds="[100,1020][980,1140]" />
+</hierarchy>
+"""
+        anr_nodes = smoke.parse_ui_nodes(anr_xml)
+        self.assertTrue(smoke.is_system_anr_dialog(anr_nodes))
+
+        app_nodes = smoke.parse_ui_nodes(SAMPLE_XML)
+        self.assertFalse(smoke.is_system_anr_dialog(app_nodes))
+
 
 if __name__ == "__main__":
     unittest.main()

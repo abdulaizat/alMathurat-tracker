@@ -157,6 +157,47 @@ def find_node(
     return None
 
 
+def is_system_anr_dialog(nodes: list[dict[str, Any]]) -> bool:
+    """Return True if an Android system ANR / crash dialog is blocking the screen."""
+    for node in nodes:
+        if node.get("resource_id") in {"android:id/aerr_close", "android:id/aerr_wait"}:
+            return True
+        text_low = (node.get("text") or "").lower()
+        if node.get("package") == "android" and "isn't responding" in text_low:
+            return True
+    return False
+
+
+def dismiss_system_dialogs(
+    adb: "AdbDriver",
+    nodes: list[dict[str, Any]] | None = None,
+    *,
+    max_attempts: int = 3,
+) -> bool:
+    """Dismiss Android system ANR dialogs ('... isn't responding') if present."""
+    dismissed_any = False
+    current_nodes = nodes
+    for _ in range(max_attempts):
+        if current_nodes is None:
+            _, current_nodes = adb.dump_ui(auto_dismiss=False)
+        if not is_system_anr_dialog(current_nodes):
+            break
+        close_btn = None
+        for node in current_nodes:
+            if node.get("resource_id") == "android:id/aerr_close" and node["width"] > 0 and node["height"] > 0:
+                close_btn = node
+                break
+        if close_btn is None:
+            close_btn = find_node(current_nodes, exact_text="Close app", package="android")
+        if close_btn is not None:
+            adb.tap_node(close_btn, settle=1.0)
+        else:
+            adb.keyevent(66, settle=1.0)  # KEYCODE_ENTER
+        dismissed_any = True
+        _, current_nodes = adb.dump_ui(auto_dismiss=False)
+    return dismissed_any
+
+
 def check_edge_to_edge_insets(
     top_node_bounds: tuple[int, int, int, int],
     status_bar_height: int,
@@ -385,9 +426,15 @@ class AdbDriver:
         return str(out_path)
 
     def dump_ui(
-        self, save_as: str | None = None, *, retries: int = 6, backoff: float = 0.6
+        self,
+        save_as: str | None = None,
+        *,
+        retries: int = 6,
+        backoff: float = 0.6,
+        auto_dismiss: bool = True,
     ) -> tuple[str, list[dict[str, Any]]]:
         last_err = ""
+        anr_dismissals = 0
         for attempt in range(retries):
             self.shell("rm -f /sdcard/window_dump.xml")
             dump_cmd = (
@@ -401,10 +448,14 @@ class AdbDriver:
                 cat = self.shell("cat /sdcard/window_dump.xml", timeout=15)
                 xml_text = cat.stdout
                 if xml_text and "<hierarchy" in xml_text:
-                    if save_as:
-                        (self.out_dir / save_as).write_text(xml_text, encoding="utf-8")
                     nodes = parse_ui_nodes(xml_text)
                     if nodes:
+                        if auto_dismiss and anr_dismissals < 2 and is_system_anr_dialog(nodes):
+                            anr_dismissals += 1
+                            dismiss_system_dialogs(self, nodes, max_attempts=2)
+                            continue
+                        if save_as:
+                            (self.out_dir / save_as).write_text(xml_text, encoding="utf-8")
                         return xml_text, nodes
             last_err = combined
             time.sleep(backoff * (attempt + 1) * 0.5)
@@ -667,6 +718,7 @@ def verify_t035_airplane_mode(adb: AdbDriver) -> dict[str, Any]:
     # ------------------------------------------------------------------
     adb.force_stop()
     adb.launch_app()
+    dismiss_system_dialogs(adb)
     adb.wait_for_node(text_contains="NurMathurat Ceria", timeout_s=20.0)
     time.sleep(1.0)
 
@@ -675,6 +727,7 @@ def verify_t035_airplane_mode(adb: AdbDriver) -> dict[str, Any]:
     for attempt in range(2):
         adb.force_stop()
         launch_info = adb.launch_app()
+        dismiss_system_dialogs(adb)
         node, _ = adb.wait_for_node(text_contains="NurMathurat Ceria", timeout_s=15.0)
         cold_ready = node is not None
         cold_total_ms = launch_info.get("total_time_ms")
