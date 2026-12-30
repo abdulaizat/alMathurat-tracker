@@ -1,0 +1,9 @@
+- 2026-12-30T09:50:44 phase=1 note=Paradox: Kids need joyful, tactile, non-slop Al-Mathurat Subuh/Asar counter with authentic Sughra/Kubra fidelity on static GitHub Pages within 5.8Gi RAM dev constraints.
+- 2026-12-30T09:50:44 phase=2 note=Combinatory play: H1 static Vite+React+TS+IndexedDB PWA; H2 vanilla JS+HTML+CSS zero-build; H3 Next.js SSR (rejected: GitHub Pages static + RAM heavy).
+- 2026-12-30T09:50:44 phase=3 note=Break dogma: No backend DB or heavy SaaS framework required; GitHub Pages static hosting + local-first IndexedDB/localStorage + JSON export delivers instant offline reliability.
+- 2026-12-30T09:50:44 phase=4 note=Asymmetry: Al-Mathurat-JAKIM.pdf has 44 pages (Kubra full, 38 TOC sections) + JAKIM copyright notice on p.2; Sughra omits mid-Quranic passages (Taha..An-Nasr) and shortens zikir.
+- 2026-12-30T09:50:44 phase=5 note=Principle theory: Single canonical recitation schema with mode tags (sughra|kubra) and slot variants (subuh|asar) drives counter state, progress, streaks, and dawn/dusk themes.
+- 2026-12-30T09:50:59 phase=6 note=Postulates + operational definitions: 4 mandatory plan pillars, Subuh/Asar only, Sughra/Kubra toggle, kids cheerful non-slop design, 4-phase workflow, i5-8350U/5.8Gi RAM budgets.
+- 2026-12-30T09:55:03 phase=7 note=Laborious formalization: exported 870-line / 75KB implementation plan docs/plan/alMathurat_tracker_plan_v1.md with all 4 pillars, 41-row JAKIM table, TS interfaces, IDB schema, and i5-8350U guardrails.
+- 2026-12-30T09:57:50 phase=8 note=Empirical validation: Round 2 fresh agy-reviewer returned VERDICT: PASS on docs/plan/alMathurat_tracker_plan_v1.md (872 lines) after resolving 3 verified Round 1 consistency findings.
+- 2026-12-30T09:57:50 phase=9 note=Sustain: Enforce exact row-count vs prose cross-check and NFR-ID cross-check before Reviewer dispatch on large planning documents.

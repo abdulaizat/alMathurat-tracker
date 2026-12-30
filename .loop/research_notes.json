@@ -1,0 +1,31 @@
+{
+  "hypotheses": [
+    {
+      "id": "H1",
+      "text": "Static React+Vite+TypeScript+IndexedDB PWA deployed to GitHub Pages satisfies Subuh/Asar Al-Sughra & Al-Kubra recitation tracking with <1.5GiB dev RAM.",
+      "confidence": 0.9
+    },
+    {
+      "id": "H2",
+      "text": "JAKIM PDF copyright restricts verbatim reproduction of its Malay translation, requiring open-licensed Arabic/translation text while preserving JAKIM canonical structure.",
+      "confidence": 0.95
+    }
+  ],
+  "claims": [
+    {
+      "text": "Al-Mathurat-JAKIM.pdf is copyright JAKIM 2013 Edisi Baru and restricts unauthorized reproduction.",
+      "quote": "Hakcipta terpelihara. Tidak dibenarkan mengeluar ulang mana-mana bahagian artikel, ilustrasi, dan isi kandungan buku ini... sebelum mendapat izin bertulis daripada Ketua Pengarah, Jabatan Kemajuan Islam Malaysia",
+      "status": "supported"
+    },
+    {
+      "text": "Al-Mathurat-JAKIM.pdf contains both Surah passages (Al-Fatihah through An-Naas) and morning/evening Doa & Zikir through Doa Rabitah.",
+      "quote": "Surah Al-Fatihah 9 ... Surah Taha 15 ... Surah An-Naas 28 ... Doa Pujian Kepada Allah SWT 30 ... Doa Rabitah 42",
+      "status": "supported"
+    },
+    {
+      "text": "Morning vs evening recitation switches phrasing between pagi (asbahna) and petang (amsaina).",
+      "quote": "Sesungguhnya kami terjaga di pagi hari (di petang hari) dengan (kesedaran bahawa) Kerajaan (bumi dan segala isinya) ini seluruhnya adalah milik Allah. (3x)",
+      "status": "supported"
+    }
+  ]
+}

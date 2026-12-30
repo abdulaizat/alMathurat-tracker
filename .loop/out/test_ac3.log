@@ -1,0 +1,6 @@
+=== verify_agy_transcript.py --selftest ===
+AGY-TRANSCRIPT SELFTEST PASS (allowed=4 hydrogen=0 helium_xhigh=0 mismatch=0)
+EXIT=0
+=== verify_agy_transcript.py (live/default) ===
+AGY-TRANSCRIPT SKIP: no transcript.jsonl found under ~/.gemini/antigravity* (pass --path or --selftest)
+EXIT=0

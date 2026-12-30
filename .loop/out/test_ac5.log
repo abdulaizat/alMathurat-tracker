@@ -1,0 +1,31 @@
+=== rsi_loop.py --dry-run --max-iter 1 ===
+RSI IMPROVED iterations=1
+EXIT=0
+=== rsi_loop.py timeout/avo/IMPROVED check ===
+5:The loop runs bounded commands (timeout=60s, output capped) on the harness:
+7:(`scripts/avo/avo.py`), tests it, deploys only when evaluation and AVO
+23:sys.path.insert(0, os.path.join(ROOT, "scripts", "avo"))
+24:import avo
+27:def run_cmd(cmd, timeout=DEFAULT_TIMEOUT):
+35:            timeout=timeout,
+39:            out = out[:MAX_OUTPUT_CHARS] + "\n...[truncated]"
+42:        return 124, "TIMEOUT after %ds: %s" % (timeout, exc.cmd)
+51:def _avo_candidate_check(iteration, passed):
+57:    cands = avo.generate(pop, n=2)
+58:    valid = bool(cands) and all(c.get("op") in avo.OPERATORS and len(c.get("candidate", ())) > 0 for c in cands)
+62:def loop(max_iter=1, cmd="bash scripts/check_arch_staleness.sh --selftest", dry=False, timeout=DEFAULT_TIMEOUT):
+66:        code, out = run_cmd(cmd, timeout=timeout)
+69:        avo_ok, ops = _avo_candidate_check(i + 1, eval_ok)
+71:            log("iter=%d evaluate=%s code=%d avo=%s ops=%s" % (
+72:                i + 1, "PASS" if eval_ok else "FAIL", code, "OK" if avo_ok else "FAIL", ",".join(ops)))
+74:        keep = eval_ok and avo_ok and (not history or history[-1]["passed"])
+77:                i + 1, ",".join(ops), "PASS" if (eval_ok and avo_ok) else "FAIL", "KEEP" if keep else "DISCARD"))
+80:            "passed": eval_ok and avo_ok,
+82:            "avo_ok": avo_ok,
+93:        "final": "IMPROVED" if improved else "NO-CHANGE",
+101:    ap.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT)
+106:        res_ok = loop(1, "bash scripts/check_arch_staleness.sh --selftest", dry=True, timeout=a.timeout)
+107:        assert res_ok["final"] == "IMPROVED", "expected IMPROVED on passing cmd"
+108:        res_fail = loop(1, "false", dry=True, timeout=a.timeout)
+112:    res = loop(a.max_iter, a.cmd, a.dry_run, timeout=a.timeout)
+114:    return 0 if res["final"] in ("IMPROVED", "NO-CHANGE") else 1

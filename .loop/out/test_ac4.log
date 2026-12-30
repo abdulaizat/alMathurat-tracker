@@ -1,0 +1,36 @@
+=== einstein_workflow.py phases | wc -l ===
+9
+EXIT=0
+=== einstein_workflow.py phases ===
+1. Incubate the paradox
+2. Combinatory play
+3. Break dogma
+4. Find the asymmetry
+5. Shift to principle theory
+6. Postulates and operational definitions
+7. Laborious formalization
+8. Empirical validation
+9. Sustain
+=== restore_from_ledger.sh nonexistent probe (expect non-zero) ===
+RESTORE-FAIL: no backup nonexistent_probe
+EXIT=1
+=== mailbox.py send + recv ===
+SENT 1798594540965-8777df
+[{"id": "1798594540965-8777df", "from": "t1", "to": "t2", "body": "ok", "ts": 1798594540.9651074}]
+EXIT=0
+=== bash -n syntax checks ===
+EXIT=0
+=== auto_commit_push.sh --allow-offline check ===
+3:# Usage: auto_commit_push.sh ["message"] [--no-push] [--allow-offline]
+6:cd "$ROOT" || exit 1
+13:    --allow-offline) ALLOW_OFFLINE=1 ;;
+18:git add -A || exit 1
+23:  git commit -m "$MSG" || exit 1
+28:      echo "push skipped/failed (--allow-offline)"
+30:      echo "PUSH-FAIL: git push origin HEAD failed (pass --allow-offline to permit offline mode)" >&2
+31:      exit 1
+=== check_arch_staleness.sh trap & grep -F check ===
+24:trap cleanup_tmp EXIT
+51:  stats="$(awk -v now="$now" -v out_idx="$tmp_idx" -v out_chg="$tmp_chg" '
+125:  awk -F'\t' '
+131:      | awk -v now="$now" '{ sp=index($0, "  "); if (sp>0) printf "%s\t%s\t%s\n", substr($0,1,sp-1), substr($0,sp+2), now }' \

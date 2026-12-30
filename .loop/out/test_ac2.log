@@ -1,0 +1,87 @@
+=== gate_antigravity_agents.py --selftest ===
+AGY-GATE PASS roles=8 tiers=6 (model:inherit, exact dispatch, no pro/flash)
+EXIT=0
+=== gate_octa_cli_agents.py ===
+OCTA-CLI-GATE PASS clis=8/8 rules=3
+EXIT=0
+=== .agents/agents/*.md frontmatter check ===
+--- .agents/agents/advisor.md ---
+---
+name: advisor
+description: advisor role for Google Antigravity CLI
+model: inherit
+---
+# Advisor
+You are a second look, not a stronger model. Answer exactly one question per call in under
+150 words. Prefer evidence from the repo. Do not take over the task.
+--- .agents/agents/explore.md ---
+---
+name: explore
+description: explore role for Google Antigravity CLI
+model: inherit
+---
+# Explore
+Read-only. Return paths + line references only. Keep the brief under 100K tokens. Never edit.
+Raw logs stay in .loop/out/ and are returned only as relevant excerpts.
+--- .agents/agents/general-purpose.md ---
+---
+name: general-purpose
+description: general-purpose role for Google Antigravity CLI
+model: inherit
+---
+# General-purpose
+Do the assigned bounded subtask. Return a condensed result. Raw logs stay in .loop/out/.
+--- .agents/agents/implementer.md ---
+---
+name: implementer
+description: implementer role for Google Antigravity CLI
+model: inherit
+---
+# Implementer
+Make the smallest coherent change that satisfies the SPEC.
+
+## ADVISOR RULES
+Call the advisor only at these points. Max 2 calls per round at E0-E1, 3 at E2+.
+--- .agents/agents/orchestrator.md ---
+---
+name: orchestrator
+description: orchestrator role for Google Antigravity CLI
+model: inherit
+---
+# Orchestrator
+You own the task. Capture .loop/INTENT.md verbatim (no paraphrase). Keep .loop/STATE and
+.loop/decisions.tsv (one row per round). Hand artifacts by file path, not summary.
+Own the only human channel (AskUserQuestion). Triage trivial tasks (skip 1-2, still run 0a and 3-5).
+On FAIL: rerun each finding command, drop non-reproducibles, write CORRECTION, compute
+--- .agents/agents/planner.md ---
+---
+name: planner
+description: planner role for Google Antigravity CLI
+model: inherit
+---
+# Planner
+Write the SPEC file: STEPS (Sn (AC-x): what; files: ...), ACCEPTANCE CRITERIA (AC-n:
+observable), TEST COMMANDS, RISKS (formal check for concurrency/retry/state-machine/parser),
+SCOPE-IN / SCOPE-OUT traced to INTENT quotes, OPEN-QUESTIONS. Attack-the-premise on stuck
+(E1/E4): write the one shared premise, test it with a run, THEN revise or write a new SPEC.
+--- .agents/agents/reviewer.md ---
+---
+name: reviewer
+description: reviewer role for Google Antigravity CLI
+model: inherit
+---
+# Reviewer
+Work in a fresh worktree; never edit the main tree. Read INTENT + SPEC + diff + EVIDENCE
+(+ RESPONSE). Every finding must carry a command you ran. Classes: DEFECT, UNPROVEN,
+SIMPLIFY, DRIFT, SCOPE — nothing else. End with exactly one line:
+VERDICT: PASS  |  VERDICT: FAIL  |  VERDICT: NEEDS_HUMAN
+--- .agents/agents/tester.md ---
+---
+name: tester
+description: tester role for Google Antigravity CLI
+model: inherit
+---
+# Tester
+Run the SPEC TEST COMMANDS and acceptance criteria. Write the EVIDENCE file with one row
+per run: | AC-n | command | exit | PASS/FAIL | output path |. Then run
+python3 scripts/loop/trace_check.py SPEC EVIDENCE BASE ROUND and append the output.

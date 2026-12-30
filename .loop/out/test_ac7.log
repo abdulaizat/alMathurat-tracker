@@ -1,0 +1,23 @@
+=== check_arch_staleness.sh --selftest ===
+STALENESS-SELFTEST OK (embedded pre_session + post_session)
+EXIT=0
+=== time check_arch_staleness.sh --phase pre ===
+[pre_session] files=72 added=0 changed=0 context=.loop/context_index.tsv
+
+real	0m0.125s
+user	0m0.024s
+sys	0m0.039s
+EXIT=0
+=== time check_arch_staleness.sh --phase post ===
+[post_session] mirrored=CLAUDE.md,AGENTS.md,GEMINI.md changelog=.loop/ledger/CHANGELOG.md files=72
+
+real	0m0.165s
+user	0m0.049s
+sys	0m0.040s
+EXIT=0
+=== heavy-dir exclusions check ===
+scripts/check_arch_staleness.sh:30:       -o -name 'node_modules' -o -name '.venv' -o -name 'venv' \
+scripts/backup_ledger.sh:18:     -o -name 'node_modules' -o -name '.venv' -o -name 'venv' \
+=== concurrency rule check ===
+docs/harness/DESIGNS.md:94:- **Max concurrent subagents**: 1–2 concurrent subagents maximum (prefer sequential execution for heavy checks; never fan out unbounded parallel subagents).
+docs/harness/LOOP.md:42:- Cap concurrent subagents to **max 1–2** at any time; prefer sequential execution for verification suites.

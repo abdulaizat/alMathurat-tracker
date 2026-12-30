@@ -1,0 +1,14 @@
+=== harness_grounding.py ===
+GROUNDING PASS REQ=28 DES=28 POC=28 TASKLIST=28
+EXIT=0
+=== grep ave/avo.py docs/harness/DESIGNS.md (expect 0 matches) ===
+GREP_EXIT=1
+=== 5 weakness vectors check across grounding docs ===
+--- docs/harness/REQUIREMENTS.md ---
+5
+--- docs/harness/DESIGNS.md ---
+5
+--- docs/harness/PROOFS_OF_CONCEPT.md ---
+5
+--- docs/harness/HARNESS_PLAN_28.md ---
+5

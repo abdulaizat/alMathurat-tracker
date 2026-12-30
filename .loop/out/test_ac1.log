@@ -1,0 +1,50 @@
+=== loop_core.py selftest ===
+loop_core selftest OK
+EXIT=0
+=== loop_core.py stack --cli antigravity --tier E0 ===
+{"cli": "antigravity", "tier": "E0", "fresh": [], "roles": {"Orchestrator": {"subagent_type": "agy-orchestrator", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-orchestrator\", Model=\"Gemini Neon (Medium)\")"}, "Planner": {"subagent_type": "agy-planner", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-planner\", Model=\"Gemini Neon (Medium)\")"}, "General-purpose": {"subagent_type": "agy-general-purpose", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-general-purpose\", Model=\"Gemini Helium (Medium)\")"}, "Explore": {"subagent_type": "agy-explore", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-explore\", Model=\"Gemini Helium (Medium)\")"}, "Implementer": {"subagent_type": "agy-implementer", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-implementer\", Model=\"Gemini Neon (Medium)\")"}, "Tester": {"subagent_type": "agy-tester", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-tester\", Model=\"Gemini Helium (Medium)\")"}, "Reviewer": {"subagent_type": "agy-reviewer", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-reviewer\", Model=\"Gemini Neon (Medium)\")"}, "Advisor": {"subagent_type": "agy-advisor", "model": "Gemini Neon (Medium)", "effort": "", "dispatch": "invoke_subagent(TypeName=\"agy-advisor\", Model=\"Gemini Neon (Medium)\")"}}}
+EXIT=0
+=== loop_core.py stack --cli antigravity --tier E3 ===
+{"cli": "antigravity", "tier": "E3", "fresh": [], "roles": {"Orchestrator": {"subagent_type": "agy-orchestrator", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-orchestrator\", Model=\"Gemini Neon (Medium)\")"}, "Planner": {"subagent_type": "agy-planner", "model": "Gemini Neon (High)", "effort": "high", "dispatch": "invoke_subagent(TypeName=\"agy-planner\", Model=\"Gemini Neon (High)\")"}, "General-purpose": {"subagent_type": "agy-general-purpose", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-general-purpose\", Model=\"Gemini Helium (Medium)\")"}, "Explore": {"subagent_type": "agy-explore", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-explore\", Model=\"Gemini Helium (Medium)\")"}, "Implementer": {"subagent_type": "agy-implementer", "model": "Gemini Neon (XHigh)", "effort": "xhigh", "dispatch": "invoke_subagent(TypeName=\"agy-implementer\", Model=\"Gemini Neon (XHigh)\")"}, "Tester": {"subagent_type": "agy-tester", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-tester\", Model=\"Gemini Helium (Medium)\")"}, "Reviewer": {"subagent_type": "agy-reviewer", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-reviewer\", Model=\"Gemini Neon (Medium)\")"}, "Advisor": {"subagent_type": "agy-advisor", "model": "Gemini Neon (Medium)", "effort": "", "dispatch": "invoke_subagent(TypeName=\"agy-advisor\", Model=\"Gemini Neon (Medium)\")"}}}
+EXIT=0
+=== grep Gemini 4 Neon (expect 0 matches in AC-1 files) ===
+scripts/gate_antigravity_agents.py:55:    if "Gemini 4 Neon (" in stxt:
+scripts/gate_antigravity_agents.py:56:        bad.append("STACK.md uses stale 'Gemini 4 Neon (...)' instead of exact 'Gemini Neon (...)'")
+=== STACK.md excerpt ===
+# Antigravity Role Stack (point 16 / G31)
+
+Static role files MUST use `model: inherit`. Antigravity's file loader ignores
+`invoke_subagent(Model=...)`, so each role is registered once per session and invoked by type:
+
+```
+define_subagent(Name="agy-orchestrator", ...)
+define_subagent(Name="agy-planner", ...)
+define_subagent(Name="agy-general-purpose", ...)
+define_subagent(Name="agy-explore", ...)
+define_subagent(Name="agy-implementer", ...)
+define_subagent(Name="agy-tester", ...)
+define_subagent(Name="agy-reviewer", ...)
+define_subagent(Name="agy-advisor", ...)
+```
+
+Dispatch with exact display strings (never pro/flash). Example calls:
+
+```
+invoke_subagent(TypeName="agy-explore", Model="Gemini Helium (Medium)")
+invoke_subagent(TypeName="agy-tester", Model="Gemini Helium (Medium)")
+invoke_subagent(TypeName="agy-orchestrator", Model="Gemini Neon (Medium)")
+invoke_subagent(TypeName="agy-planner", Model="Gemini Neon (Medium)")
+invoke_subagent(TypeName="agy-planner", Model="Gemini Neon (High)")
+invoke_subagent(TypeName="agy-implementer", Model="Gemini Neon (Medium)")
+invoke_subagent(TypeName="agy-implementer", Model="Gemini Neon (High)")
+invoke_subagent(TypeName="agy-implementer", Model="Gemini Neon (XHigh)")
+invoke_subagent(TypeName="agy-reviewer", Model="Gemini Neon (Medium)")
+invoke_subagent(TypeName="agy-advisor", Model="Gemini Neon (Medium)")
+```
+
+Display mapping:
+
+- Gemini Neon (Medium)     -> agy-orchestrator, agy-planner E0, agy-implementer E0, agy-reviewer, agy-advisor
+- Gemini Neon (High)       -> agy-planner E1/E2/E3, agy-implementer E2
+- Gemini Neon (XHigh)      -> agy-planner E4/E5, agy-implementer E3/E4/E5
+- Gemini Helium (Medium)   -> agy-general-purpose, agy-explore, agy-tester

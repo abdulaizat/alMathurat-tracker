@@ -1,0 +1,106 @@
+=== 1. FORMAL ===
+loop_core selftest OK
+{"cli": "antigravity", "tier": "E0", "fresh": [], "roles": {"Orchestrator": {"subagent_type": "agy-orchestrator", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-orchestrator\", Model=\"Gemini Neon (Medium)\")"}, "Planner": {"subagent_type": "agy-planner", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-planner\", Model=\"Gemini Neon (Medium)\")"}, "General-purpose": {"subagent_type": "agy-general-purpose", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-general-purpose\", Model=\"Gemini Helium (Medium)\")"}, "Explore": {"subagent_type": "agy-explore", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-explore\", Model=\"Gemini Helium (Medium)\")"}, "Implementer": {"subagent_type": "agy-implementer", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-implementer\", Model=\"Gemini Neon (Medium)\")"}, "Tester": {"subagent_type": "agy-tester", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-tester\", Model=\"Gemini Helium (Medium)\")"}, "Reviewer": {"subagent_type": "agy-reviewer", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-reviewer\", Model=\"Gemini Neon (Medium)\")"}, "Advisor": {"subagent_type": "agy-advisor", "model": "Gemini Neon (Medium)", "effort": "", "dispatch": "invoke_subagent(TypeName=\"agy-advisor\", Model=\"Gemini Neon (Medium)\")"}}}
+{"cli": "antigravity", "tier": "E3", "fresh": [], "roles": {"Orchestrator": {"subagent_type": "agy-orchestrator", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-orchestrator\", Model=\"Gemini Neon (Medium)\")"}, "Planner": {"subagent_type": "agy-planner", "model": "Gemini Neon (High)", "effort": "high", "dispatch": "invoke_subagent(TypeName=\"agy-planner\", Model=\"Gemini Neon (High)\")"}, "General-purpose": {"subagent_type": "agy-general-purpose", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-general-purpose\", Model=\"Gemini Helium (Medium)\")"}, "Explore": {"subagent_type": "agy-explore", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-explore\", Model=\"Gemini Helium (Medium)\")"}, "Implementer": {"subagent_type": "agy-implementer", "model": "Gemini Neon (XHigh)", "effort": "xhigh", "dispatch": "invoke_subagent(TypeName=\"agy-implementer\", Model=\"Gemini Neon (XHigh)\")"}, "Tester": {"subagent_type": "agy-tester", "model": "Gemini Helium (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-tester\", Model=\"Gemini Helium (Medium)\")"}, "Reviewer": {"subagent_type": "agy-reviewer", "model": "Gemini Neon (Medium)", "effort": "medium", "dispatch": "invoke_subagent(TypeName=\"agy-reviewer\", Model=\"Gemini Neon (Medium)\")"}, "Advisor": {"subagent_type": "agy-advisor", "model": "Gemini Neon (Medium)", "effort": "", "dispatch": "invoke_subagent(TypeName=\"agy-advisor\", Model=\"Gemini Neon (Medium)\")"}}}
+=== 2. GATES ===
+AGY-GATE PASS roles=8 tiers=6 (model:inherit, exact dispatch, no pro/flash)
+OCTA-CLI-GATE PASS clis=8/8 rules=3
+=== 3. TRANSCRIPT ===
+AGY-TRANSCRIPT SELFTEST PASS (allowed=4 hydrogen=0 helium_xhigh=0 mismatch=0)
+AGY-TRANSCRIPT SKIP: no transcript.jsonl found under ~/.gemini/antigravity* (pass --path or --selftest)
+=== 4. SCRIPTS & RSI ===
+einstein_phases_count=9
+restore_missing_exit=1
+SENT 1798594393461-afa9ea
+[{"id": "1798594393461-afa9ea", "from": "t1", "to": "t2", "body": "ok", "ts": 1798594393.4616838}]
+RSI selftest OK
+RSI IMPROVED iterations=1
+bash_syntax=OK
+=== 5. GROUNDING ===
+GROUNDING PASS REQ=28 DES=28 POC=28 TASKLIST=28
+ave_typo_count=0
+=== 6. LATENCY ===
+STALENESS-SELFTEST OK (embedded pre_session + post_session)
+[pre_session] files=72 added=2 changed=24 context=.loop/context_index.tsv
+pre_elapsed=0.15s
+[post_session] mirrored=CLAUDE.md,AGENTS.md,GEMINI.md changelog=.loop/ledger/CHANGELOG.md files=72
+post_elapsed=0.16s
+=== 7. FULL HARNESS & MIRROR ===
+PASS P1 — orchestrator role defined for all CLIs
+PASS P2 — implementer role + advisor rules
+PASS P3 — reviewer + verdict gate + correction loop
+PASS P4 — all 8 Sync Octa CLI agents wired
+PASS P5 — context auto-update pre+post embedded
+PASS P6 — edit one mirrors to all three
+PASS P7 — git + pre-commit hook + changelog
+PASS P8 — plan/tasklist ledger IDs + handoff
+PASS P9 — backup + restore roundtrip
+PASS P10 — deleted file restored 100%
+PASS P11 — handoff guardrail rejects incomplete handoff
+PASS P12 — mailbox send/recv roundtrip
+PASS P13 — raw logs isolated, main context is control plane
+PASS P14 — anti-overthinking rules verbatim in CLAUDE.md
+PASS P15 — Claude Code effort-scoped stack E0-E5 exact
+PASS P16 — Antigravity G31 model:inherit + exact dispatch
+PASS P17 — REQUIREMENTS/DESIGNS/PROOFS cross-linked 1..28
+PASS P18 — other-CLI loop tree + trace + verdict gates
+PASS P19 — hard phase gates validate sections
+PASS P20 — context reset writes canonical 8-field handoff
+PASS P21 — auto-commit/push helper present
+PASS P22 — AVO operators selftest
+PASS P23 — self-improve records/recalls lesson
+PASS P24 — RSI loop evaluate->test->deploy
+PASS P25 — Einstein 9-phase workflow present + callable
+PASS P26 — lossless memory + 5 pillars
+PASS P27 — hypotheses + confidence + quotes enforced
+PASS P28 — 4-phase workflow state machine
+SCORE 28/28
+== bash scripts/score_octa_harness.sh ==
+PASS P1 — orchestrator role defined for all CLIs
+PASS P2 — implementer role + advisor rules
+PASS P3 — reviewer + verdict gate + correction loop
+PASS P4 — all 8 Sync Octa CLI agents wired
+PASS P5 — context auto-update pre+post embedded
+PASS P6 — edit one mirrors to all three
+PASS P7 — git + pre-commit hook + changelog
+PASS P8 — plan/tasklist ledger IDs + handoff
+PASS P9 — backup + restore roundtrip
+PASS P10 — deleted file restored 100%
+PASS P11 — handoff guardrail rejects incomplete handoff
+PASS P12 — mailbox send/recv roundtrip
+PASS P13 — raw logs isolated, main context is control plane
+PASS P14 — anti-overthinking rules verbatim in CLAUDE.md
+PASS P15 — Claude Code effort-scoped stack E0-E5 exact
+PASS P16 — Antigravity G31 model:inherit + exact dispatch
+PASS P17 — REQUIREMENTS/DESIGNS/PROOFS cross-linked 1..28
+PASS P18 — other-CLI loop tree + trace + verdict gates
+PASS P19 — hard phase gates validate sections
+PASS P20 — context reset writes canonical 8-field handoff
+PASS P21 — auto-commit/push helper present
+PASS P22 — AVO operators selftest
+PASS P23 — self-improve records/recalls lesson
+PASS P24 — RSI loop evaluate->test->deploy
+PASS P25 — Einstein 9-phase workflow present + callable
+PASS P26 — lossless memory + 5 pillars
+PASS P27 — hypotheses + confidence + quotes enforced
+PASS P28 — 4-phase workflow state machine
+SCORE 28/28
+== python3 scripts/gate_octa_cli_agents.py ==
+OCTA-CLI-GATE PASS clis=8/8 rules=3
+== python3 scripts/gate_antigravity_agents.py --selftest ==
+AGY-GATE PASS roles=8 tiers=6 (model:inherit, exact dispatch, no pro/flash)
+== python3 scripts/harness_grounding.py ==
+GROUNDING PASS REQ=28 DES=28 POC=28 TASKLIST=28
+== python3 scripts/loop/loop_core.py selftest ==
+loop_core selftest OK
+== bash scripts/check_arch_staleness.sh --selftest ==
+STALENESS-SELFTEST OK (embedded pre_session + post_session)
+VERIFY PASS failures=0
+MIRROR-OK (already identical)
+  104 CLAUDE.md
+  104 AGENTS.md
+  104 GEMINI.md
+  312 total
+PHASE-GATE PASS sections=5
+HANDOFF PASS fields=8
+HANDOFF PASS fields=8
