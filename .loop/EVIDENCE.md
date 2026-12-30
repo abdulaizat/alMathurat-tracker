@@ -31,3 +31,7 @@ Notes:
 - Command: `npm run verify:all` (log `.loop/out/clock_icon_verify_all.log`), exit 0.
 - Result: TypeScript/ESLint clean, 60 tests in 16 files pass, aesthetics PASS, build OK (dist/sw.js + 33 precache entries).
 - Icons: `public/favicon.svg` and `public/icons/{icon-192,icon-512,icon-maskable-512,apple-touch-icon}.png` regenerated with crescent moon + 5-point star; visually checked `icon-512.png` and `icon-maskable-512.png`.
+
+## Copy fix Malay settings label (ID: TASK-20261230-123300-SETELAN)
+- Changed `settings` and `settingsTitle` from `Setelan` to `Tetapan`; grep shows no `Setelan` left in `src`.
+- `npx vitest run src/components/__tests__/PreferencesModal.test.tsx src/i18n/__tests__/dualLanguageMode.test.tsx` -> 2 files, 6 tests passed; `npm run typecheck` exit 0; strings gz 3980 B.

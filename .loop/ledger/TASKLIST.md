@@ -56,3 +56,6 @@
 - [x] C-002: Replace TopBar brand mark with crescent moon and 5-point star SVG.
 - [x] C-003: Replace favicon.svg and all PNG app icons with crescent moon and star design.
 - [x] C-004: Update tests, run verify:all, commit, push, and verify live deploy.
+
+## Copy fix Malay settings label (ID: TASK-20261230-123300-SETELAN)
+- [x] D-001: Replace Malay UI text "Setelan" with "Tetapan" in strings and tests; verify and deploy.

@@ -20,7 +20,7 @@ describe('PreferencesModal', () => {
   it('switches translation language mode and exports a V2 JSON payload', async () => {
     render(<App />);
     await screen.findByTestId('counter-button');
-    fireEvent.click(screen.getByRole('button', { name: /Setelan/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Tetapan/ }));
     const modal = await screen.findByTestId('preferences-modal');
     expect(modal).toBeInTheDocument();
 

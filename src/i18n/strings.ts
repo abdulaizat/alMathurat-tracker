@@ -21,7 +21,7 @@ export const STRINGS = {
     navTracker: 'Kaunter',
     navProgress: 'Istiqamah',
     navGuide: 'Panduan',
-    settings: '⚙️ Setelan',
+    settings: '⚙️ Tetapan',
     chipQuran: 'Al-Quran',
     chipZikir: 'Zikir',
     chipDoa: 'Doa',
@@ -86,7 +86,7 @@ export const STRINGS = {
     guideEtiquetteTitle: 'Adab Membaca',
     guideEtiquetteBody:
       'Baca dengan tenang, fokus, dan hati yang hadir. Tekan kaunter setiap kali selesai satu bacaan.',
-    settingsTitle: 'Setelan',
+    settingsTitle: 'Tetapan',
     prefLanguage: 'Bahasa Terjemahan',
     prefLanguageHint: 'Bahasa Arab Uthmani sentiasa dipaparkan.',
     prefLangMsOption: 'Arab + Bahasa Malaysia',

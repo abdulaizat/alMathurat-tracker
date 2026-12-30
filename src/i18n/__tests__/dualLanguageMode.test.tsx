@@ -106,7 +106,7 @@ describe('Dual Translation Language Mode (PoC-6)', () => {
     expect(screen.queryByTestId('rumi-text')).not.toBeNull();
 
     // Turn off Rumi via preferences modal.
-    fireEvent.click(screen.getByRole('button', { name: /Setelan|Setelan|⚙/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Tetapan|⚙/ }));
     const rumiToggle = await screen.findByTestId('pref-rumi');
     fireEvent.click(rumiToggle);
     fireEvent.click(screen.getByRole('button', { name: 'Tutup' }));
