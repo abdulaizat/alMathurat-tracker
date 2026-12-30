@@ -66,11 +66,7 @@ jobs:
           heap-size: 512M
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: |
-            python3 scripts/android_emulator_smoke.py \
-              --apk release-artifacts/alMathurat-tracker_v1.apk \
-              --sha256 release-artifacts/alMathurat-tracker_v1.apk.sha256 \
-              --out-dir emulator-artifacts
+          script: python3 scripts/android_emulator_smoke.py --apk release-artifacts/alMathurat-tracker_v1.apk --sha256 release-artifacts/alMathurat-tracker_v1.apk.sha256 --out-dir emulator-artifacts
 
       - name: Upload emulator smoke artifacts
         if: always()
