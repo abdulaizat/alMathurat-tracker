@@ -646,3 +646,6 @@
 - src/types/mathurat.ts changed (pre-session 2026-12-30T11:34:06)
 - tsconfig.json changed (pre-session 2026-12-30T11:34:06)
 - vite.config.ts changed (pre-session 2026-12-30T11:34:06)
+- .github/workflows/deploy-pages.yml changed (pre-session 2026-12-30T11:55:06)
+- src/components/__tests__/TopBar.test.tsx changed (pre-session 2026-12-30T11:55:06)
+- src/i18n/__tests__/dualLanguageMode.test.tsx changed (pre-session 2026-12-30T11:55:06)

@@ -88,7 +88,7 @@
 - Implemented plan v2 (Dual Translation Language Mode ar-ms default / ar-en alternate).
 - Built full Vite 6 + React 19 + TS 5 app: 41-item bilingual dataset, i18n dictionary (<4 KB gz), v1->v2 migration, IndexedDB repository, backup V2, streak/badge engine, kids UI, offline PWA.
 - Verified: 59/59 tests, 0 TS/ESLint errors, aesthetics PASS, build 8.99 s, RSS 298 MiB, bundle 116.5 KB gz, preview smoke PASS.
-- Open: T-032 remote push + live GitHub Pages deploy (needs user consent; live URL currently 404).
+- T-032 complete: repo renamed to `alMathurat-tracker` to match base `/alMathurat-tracker/`; live GitHub Pages deploy verified HTTP 200 with working assets, SW, manifest, and fonts.
 ## Session unknown -> 2026-12-30T11:34:06
 - files changed: .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/backups/LATEST .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md .loop/lessons.jsonl .loop/research_notes.json README.md .github/ .gitignore LICENSE docs/DATA_PROVENANCE.md eslint.config.js index.html package-lock.json package.json public/ scripts/benchmark_resources.sh scripts/preview_local.sh scripts/verify_aesthetics_tokens.sh src/ tsconfig.json vite.config.ts vitest.config.ts 
 - context index: .loop/context_index.tsv
@@ -107,3 +107,11 @@
 - context index: .loop/context_index.tsv
 - restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T11:34:42
 - restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T11:34:42
+## Session unknown -> 2026-12-30T11:55:05
+- files changed: .loop/EVIDENCE.md .loop/ledger/CHANGELOG.md .loop/ledger/TASKLIST.md 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T11:55:06 -> 2026-12-30T11:55:07
+- files changed: .loop/EVIDENCE.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/CHANGELOG.md .loop/ledger/TASKLIST.md .loop/session.lock 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T11:55:07
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T11:55:07

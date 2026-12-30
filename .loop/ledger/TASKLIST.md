@@ -3,7 +3,7 @@
 - ID: TASKLIST-20261230-104500-ALMATHURAT-V2-IMPL
 - Timestamp: 2026-12-30T10:45:00+08:00
 - Closed: 2026-12-30T11:35:00+08:00
-- Result: 34/35 tasks PASS locally; T-032 (remote push + live GitHub Pages deploy) awaits user consent.
+- Result: 35/35 tasks PASS. T-032 deployed live after renaming repo to alMathurat-tracker (GitHub Pages workflow build, HTTP 200, assets/sw/manifest/font 200).
 
 - [x] T-001: Scaffold Vite 6 + React 19 + TS 5 files, base `/alMathurat-tracker/`, anti-OOM scripts.
 - [x] T-002: Created `scripts/benchmark_resources.sh` and `scripts/preview_local.sh`. Evidence: `.loop/out/build_rss.log`.
@@ -39,4 +39,4 @@
 - [x] T-029: Final benchmark: peak RSS 298 MiB, wall 8.99 s < 15 s, JS+CSS gzip 116,513 B < 150 KB, i18n gz 4,015 B < 4 KB.
 - [x] T-030: `.github/workflows/deploy-pages.yml` YAML valid, targets `github-pages`.
 - [x] T-031: Bilingual `.github/ISSUE_TEMPLATE/bug_report.md` and `translation_review.md` present and linked from `BrandFooter.tsx`.
-- [ ] T-032: Push to `main` and verify live `https://abdulaizat.github.io/alMathurat-tracker/` — BLOCKED on user consent for `git push`/deploy. Live URL currently returns HTTP 404.
+- [x] T-032: Pushed to `main` (renamed repo `alMathurat_tracker` -> `alMathurat-tracker` to match plan base path). GitHub Actions run 52674498655 success. Live `https://abdulaizat.github.io/alMathurat-tracker/` HTTP 200; `assets/index-BhGP7xqE.js` 200; `sw.js` 200; `manifest.webmanifest` 200; `fonts/scheherazade-400.woff2` 200.
