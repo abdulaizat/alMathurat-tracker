@@ -719,3 +719,6 @@
 - android/app/src/main/assets/public/apk-release.json changed (pre-session 2026-12-30T19:35:55)
 - android/app/src/main/assets/public/index.html changed (pre-session 2026-12-30T19:35:55)
 - eslint.config.js changed (pre-session 2026-12-30T19:35:55)
+- .github/workflows/verify-android-emulator.yml added (pre-session 2026-12-30T21:11:07)
+- scripts/android_emulator_smoke.py added (pre-session 2026-12-30T21:11:07)
+- scripts/test_android_emulator_smoke.py added (pre-session 2026-12-30T21:11:07)

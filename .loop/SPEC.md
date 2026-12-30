@@ -1,258 +1,202 @@
-# SPEC — `alMathurat-tracker_v1.apk` End-to-End Implementation Plan
+# SPEC — 100%/100% Closure of WebApp-to-APK Plan v1 (T-034, T-035, T-036)
 
-- **Plan ID**: `PLAN-ALM-APK-20261230-V1`
-- **Target Deliverable**: `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md`
-- **Source WebApp**: `https://abdulaizat.github.io/alMathurat-tracker` (repo: `/home/aizat/projects/alMathurat_tracker`, React 19.0.0 + Vite 6.0.6 + TypeScript 5.7.2 + `vite-plugin-pwa` 0.21.1 + `idb` 8.0.2 + Vitest 3.0.0)
-- **Methodology**: Antigravity CLI Agent Role Escalation Loop (E0–E5 until PASS) + Einstein 9-Phase Scientific Workflow (`docs/harness/EINSTEIN_SCIENTIFIC_WORKFLOW.md`) + Quote-Backed Research Discipline.
-
----
-
-## SCOPE-IN
-
-Traced directly to verbatim quotes from `.loop/INTENT.md`:
-
-1. `"use agy cli agent role escalation loop until pass. use einstein skill and research skill to devise this plan end to end:"`
-   - Full Einstein 9-phase scientific workflow (phases 1–9 explicitly mapped to WebApp-to-APK packaging).
-   - Quote-backed research discipline: competing architectural hypotheses with calibrated confidence, verbatim repository citations (file + line), and `[]` markers for unverified runtime/live-device claims.
-2. `"devise implementation plan (exhaustively in utmost detail, step by step, end to end, comprehensive breakdown. The plan also must include these 4 points: 1) Proofs of concept, 2) requirements, 3) designs the technical architecture by outlines component hierarchies, data flows, API contracts, interfaces, and database schemas tailored to project stack and 4) step-by-step task list)"`
-   - Pillar 1: Concrete, runnable Proofs of Concept (PoCs) with commands, expected outputs, and pass/fail thresholds.
-   - Pillar 2: Exhaustive Requirements (Functional, Non-Functional, Android/OS compatibility, Signing/Keystore & Security, Distribution & Download-Install UX, Hardware/Toolchain constraints).
-   - Pillar 3: Technical Architecture tailored specifically to React 19 + Vite 6 + TypeScript 5.7 + `idb` 8.0.2 + Capacitor 7 Android (Component Hierarchies, Data Flows, API Contracts, Complete TypeScript Interfaces & Android Config Schemas, Database & Client-Side Storage Schemas).
-   - Pillar 4: Exhaustive milestone-grouped, atomic Step-by-Step Task List (`T-001`..`T-0xx`) with exact files, commands, dependencies, and verifiable acceptance criteria.
-3. `"export implementation plan as /home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md regarding this:"`
-   - Single authoritative, self-contained Markdown plan at `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md`.
-4. `"i want alMathurat-tracker_v1.apk regarding this: https://abdulaizat.github.io/alMathurat-tracker to download and install onto android mobile phone"`
-   - End-to-end packaging, signing, verification, hosting/distribution (`https://abdulaizat.github.io/alMathurat-tracker` download CTA + GitHub Releases asset `alMathurat-tracker_v1.apk` + SHA-256 checksum), and Android mobile phone sideload/install + WebApp-to-APK data migration workflow.
-
-## SCOPE-OUT
-
-1. **No application source code modifications in this planning deliverable**: Do NOT modify `src/`, `vite.config.ts`, `package.json`, `index.html`, `public/`, `.github/workflows/deploy-pages.yml`, or existing plans (`docs/plan/alMathurat_tracker_plan_v1.md`, `docs/plan/alMathurat_tracker_plan_v2.md`). Those edits belong to the subsequent execution phase guided by this plan.
-2. **No actual APK compilation or Android SDK installation during this planning phase**: Host lacks Android SDK/Gradle/`adb`/Docker; this deliverable produces the exhaustive blueprint, exact commands, and CI/local configurations rather than executing the Android build now.
-3. **No Google Play Store / AAB / iOS IPA / backend server / user authentication**: The intent specifically requests `alMathurat-tracker_v1.apk` for direct download and installation onto an Android mobile phone, preserving the offline-first, no-login architecture.
-4. **No speculative refactors or framework rewrites**: Preserve the existing React 19 + Vite 6 + `idb` 8.0.2 codebase (`dist/` = 796 KB total, `public/fonts/` = 280 KB WOFF2, `public/icons/` = 40 KB PNG) and GitHub Pages WebApp compatibility.
+- **Spec ID**: `SPEC-ALM-APK-CLOSE100-20261230-V4`
+- **Plan Ledger**: `.loop/ledger/PLAN.md` (`PLAN-ALM-APK-CLOSE100-20261230-V4`)
+- **Tasklist Ledger**: `.loop/ledger/TASKLIST.md` (`TL-ALM-APK-CLOSE100-20261230-V4`)
+- **Target Artifact Under Test**: Published release-signed `alMathurat-tracker_v1.apk` from GitHub Release `v1.0.0` (`applicationId: io.github.abdulaizat.almathurat`, `versionName: "1.0.0"`, `versionCode: 1`, `minSdk: 24`, `targetSdk: 35`, `webContentsDebuggingEnabled: false`).
 
 ---
 
-## STEPS
+## 1. Einstein 9-Phase Scientific Workflow Summary & Competing Hypotheses
 
-- S1 (AC-1, AC-2): Author Document Header, Executive Summary, Einstein 9-Phase Scientific Workflow (all 9 phases mapped to verified repo asymmetries), and Quote-Backed Research Analysis (competing hypotheses: Capacitor 7 Offline-First APK vs TWA/Bubblewrap vs Custom Android WebView vs React Native, with calibrated confidence, verbatim repo quotes, and `[]` markers for unverified device/runtime claims); files: `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md`.
-- S2 (AC-3): Author Pillar 1 — Proofs of Concept (`PoC-1` through `PoC-6`): target-aware Vite build (`BUILD_TARGET=android` vs `web`), Capacitor 7 Android shell & font/asset resolution, native JSON export/share bridge replacing `<a download>`, Android 15 edge-to-edge safe-area insets + hardware Back button state machine, release signing & `apksigner verify` + SHA-256 checksum, and RAM-capped Gradle/CI build; files: `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md`.
-- S3 (AC-4): Author Pillar 2 — Exhaustive Requirements: Functional (`FR-*`), Non-Functional (`NFR-*`), Android/OS Compatibility (`minSdk`/`targetSdk`/`compileSdk`, universal APK, offline-first), Signing/Keystore & Security (`APK Signature Scheme v2/v3`, `keytool`, `apksigner`, SHA-256, Play Protect/sideloading UX), Distribution & Download-Install UX for `alMathurat-tracker_v1.apk`, and Hardware/Toolchain Constraints; files: `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md`.
-- S4 (AC-5, AC-6, AC-7): Author Pillar 3 — Technical Architecture tailored to React 19 + Vite 6 + TypeScript 5.7 + `idb` 8.0.2 + Capacitor 7 Android:
-  - Component Hierarchies (Web UI, `PlatformBridge` layer, Android Native `MainActivity`/WebView/Plugins)
-  - Data Flows (Build/Signing/Release pipeline, Runtime Tap/Storage/Export/Back-Button/External-Link flows, WebApp-to-APK `ExportPayloadV2` migration flow)
-  - API Contracts & Complete TypeScript Interfaces + Android Config Schemas (`BUILD_TARGET`, `PlatformBridge`, Capacitor plugins, `capacitor.config.ts`, `MainActivity.java`, `AndroidManifest.xml`, `app/build.gradle`, `.github/workflows/build-android-apk.yml`)
-  - Database & Client-Side Storage Schemas (`alMathuratTrackerDB` v1 stores/indexes, `localStorage` `nmc:v1:*`, Android `SharedPreferences`/Keystore metadata, `ExportPayloadV2`, APK release manifest/checksum schema);
-  files: `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md`.
-- S5 (AC-8): Author Pillar 4 — Exhaustive Step-by-Step Task List grouped by milestones (`M0`..`M7`+) with `>= 30` atomic tasks (`T-001`..`T-0xx`), each specifying exact files, shell commands, dependencies, and verifiable acceptance criteria, end-to-end through `alMathurat-tracker_v1.apk` download and Android phone installation verification; files: `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md`.
-- S6 (AC-9, AC-10): Author Hardware/Toolchain Execution Strategy (5.8 GiB RAM i5-8350U anti-OOM caps, GitHub Actions primary CI pipeline, optional local CLI-only Android SDK path), Formal Risk & Verification Matrix (build, signing, storage, routing, back-button state machine), and verify zero unintended edits to existing source/plan files; files: `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md`.
-
----
-
-## ACCEPTANCE CRITERIA
-
-- AC-1: Deliverable `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md` exists, is non-empty, has `>= 700` lines, has balanced fenced code blocks (even count of triple-backtick delimiters), has zero malformed/unclosed markdown table headers, and contains top-level sections for Einstein Scientific Workflow, Research Analysis, Pillar 1 (Proofs of Concept), Pillar 2 (Requirements), Pillar 3 (Technical Architecture), and Pillar 4 (Step-by-Step Task List).
-- AC-2: The plan explicitly maps all 9 Einstein Scientific Workflow phases (`1.` Incubate the paradox through `9.` Sustain), evaluates at least 4 competing architectural hypotheses with calibrated confidence (Capacitor 7 offline-first APK, TWA/Bubblewrap, Custom Android WebView, React Native), cites verbatim repository evidence (`vite.config.ts`, `index.html`, `src/styles/tokens.css`, `PreferencesModal.tsx`, `src/App.tsx`, `package.json`, `soundFx.ts`, `wakeLock.ts`, `BrandFooter.tsx`), and marks unverified runtime/live-device claims with `[]`.
-- AC-3: Pillar 1 (Proofs of Concept) defines at least 6 concrete, runnable PoCs (`PoC-1`..`PoC-6`), each with explicit shell commands, expected outputs, and quantitative pass/fail thresholds covering: (1) target-aware Vite build (`BUILD_TARGET=android` vs `web`), (2) Capacitor 7 Android shell & font/asset resolution, (3) native JSON export/share bridge replacing `<a download>`, (4) Android 15 safe-area insets & hardware Back button handler, (5) release APK signing + `apksigner verify` + SHA-256 checksum, and (6) RAM-capped CI/local Gradle build.
-- AC-4: Pillar 2 (Requirements) defines numbered Functional (`FR-`), Non-Functional (`NFR-`), Android/OS compatibility (`minSdk`, `targetSdk`, `compileSdk`, universal APK, offline-first), Signing/Keystore & Security (`APK Signature Scheme v2/v3`, `keytool`, `apksigner`, SHA-256 checksum, Play Protect/sideloading UX), and Distribution & Download-Install UX requirements for `alMathurat-tracker_v1.apk` via `https://abdulaizat.github.io/alMathurat-tracker` and GitHub Releases.
-- AC-5: Pillar 3 (Technical Architecture — Component Hierarchies & Data Flows) is tailored to React 19 + Vite 6 + TypeScript 5.7 + `idb` 8.0.2 + Capacitor 7 Android and includes explicit component hierarchies (Web UI, `PlatformBridge`, Android Native `MainActivity`/WebView/Plugins) and end-to-end data flows (build/signing/distribution pipeline, runtime tap/storage/export/back-button/external-link flows, and WebApp-to-APK `ExportPayloadV2` migration flow).
-- AC-6: Pillar 3 (Technical Architecture — API Contracts & Interfaces) provides concrete API contracts and complete code-level TypeScript interfaces & Android config schemas for: Vite `BUILD_TARGET` contract, `PlatformBridge` TypeScript interface, Capacitor plugins (`@capacitor/app`, `@capacitor/filesystem`, `@capacitor/share`, `@capacitor/haptics`, `@capacitor/browser`), `capacitor.config.ts`, `MainActivity`, `AndroidManifest.xml`, `app/build.gradle`, and GitHub Actions APK release workflow.
-- AC-7: Pillar 3 (Technical Architecture — Database & Client-Side Storage Schemas) explicitly specifies schemas for IndexedDB `alMathuratTrackerDB` v1 (`sessions`, `streaks`, `badges`, `meta`), `localStorage` keys (`nmc:v1:prefs`, `nmc:v1:lastSlot`, `nmc:v1:lang`), Android `SharedPreferences` & Keystore metadata, `ExportPayloadV2` cross-origin migration (`https://abdulaizat.github.io` vs `https://localhost`), and APK release artifact/checksum manifest schema.
-- AC-8: Pillar 4 (Exhaustive Step-by-Step Task List) is organized into milestones (`M0`..`M7`+) containing at least 30 atomic tasks (`T-001`..`T-030`+), where every task specifies target files, shell commands, dependencies, and verifiable acceptance criteria covering end-to-end execution through signed `alMathurat-tracker_v1.apk` download and Android phone installation verification.
-- AC-9: The plan explicitly accounts for host hardware & toolchain constraints (Intel i5-8350U 4c/8t, 5.8 GiB RAM, 3.0 GiB swap, OpenJDK 17 installed, no local Android SDK/Gradle/`adb`/Docker) with concrete anti-OOM Gradle/JVM flags (`org.gradle.jvmargs`, `org.gradle.workers.max`, `NODE_OPTIONS`), GitHub Actions (`ubuntu-latest`) as primary CI APK builder, optional local CLI-only Android SDK setup path, and formal risk checks for build, signing, storage, routing, and back-button state machine.
-- AC-10: Zero unintended mutations to existing application code or prior plans (`src/`, `vite.config.ts`, `package.json`, `index.html`, `public/`, `.github/workflows/deploy-pages.yml`, `docs/plan/alMathurat_tracker_plan_v1.md`, `docs/plan/alMathurat_tracker_plan_v2.md` have zero diff in `git status --porcelain`).
+1. **Incubate the paradox**: 33/36 tasks (`T-001`..`T-033`) are verified PASS, yet `T-034`..`T-036` were previously blocked because the local host has 5.8 GiB RAM and a 150 KB/s `dl.google.com` link, preventing a local Android 15 emulator. Meanwhile, the exact release APK (`webContentsDebuggingEnabled: false`, `capacitor.config.ts:14`) cannot be driven via WebView CDP.
+2. **Combinatory play (Competing Hypotheses)**:
+   - **H1 (Selected — Confidence: 0.92)**: Run black-box Android 15 (API 35, `x86_64`, `google_apis`, KVM-accelerated) emulator verification of the **exact published release-signed `alMathurat-tracker_v1.apk` (`v1.0.0`)** on **GitHub Actions `ubuntu-latest`** via `reactivecircus/android-emulator-runner@v2` and a zero-dependency Python 3 stdlib driver (`scripts/android_emulator_smoke.py`) using `adb`, `uiautomator dump`, `dumpsys`, `logcat`, and `screencap`.
+     - Grounding quote (`capacitor.config.ts:14`): `"webContentsDebuggingEnabled: false"` — proves CDP/DevTools cannot attach to the release APK, making Android Accessibility / `uiautomator dump` the principled black-box interface.
+     - Grounding quote (`docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md:1066`): `"GitHub Actions ubuntu-latest ... preinstalled Android SDK 35"` — cloud CI already builds and signs our APK cleanly with KVM/RAM headroom `[]` (KVM availability on `ubuntu-latest` verified at runtime by workflow check).
+   - **H2 (Rejected — Confidence: 0.10)**: Run Android 15 emulator locally on the Intel i5-8350U laptop (5.8 GiB RAM + 3.0 GiB swap).
+     - Grounding quote (`.loop/ledger/PLAN.md:7`): `"3 tasks (T-034, T-035, T-036) previously marked BLOCKED due to local 150 KB/s dl.google.com download & 5.8 GiB RAM laptop."` — violates hardware safety invariant and risks OOM kill.
+   - **H3 (Rejected — Confidence: 0.15)**: Build a debug-only APK with `webContentsDebuggingEnabled: true` and run WebView instrumentation.
+     - Grounding quote (`docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md:1138-1140`): `"Tap alMathurat-tracker_v1.apk ... Execute full Airplane Mode Offline Smoke Checklist ... Execute WebApp-to-APK Data Migration Test"` — testing a debug build would not prove the exact published release-signed `alMathurat-tracker_v1.apk` (`v1.0.0`).
+3. **Break dogma**: Device verification does NOT require a local emulator or debug APK; GitHub Actions `ubuntu-latest` provides `/dev/kvm`, 16 GiB RAM, and gigabit network to boot Android 15 API 35 and test the exact release-signed APK.
+4. **Find the asymmetry**: `capacitor.config.ts:14` disables WebView debugging in release builds, while Android's `uiautomator dump` reads the Chromium WebView accessibility tree directly (all React buttons, `aria-label`, `role="status"`, headings, Arabic text, and bounding boxes) without modifying the APK.
+5. **Shift to principle theory**: Treat the published `v1.0.0` APK as an immutable artifact; verify every T-034/T-035/T-036 assertion through observable OS-level & UIAutomator invariants (`dumpsys package`, `dumpsys window`, `uiautomator dump`, `screencap`, `logcat`) and emit a deterministic `smoke-report.json`.
+6. **Postulates + operational definitions**: Defined in Section 4 (`AC-1`..`AC-5`).
+7. **Laborious formalization**: Implement `scripts/android_emulator_smoke.py`, `scripts/test_android_emulator_smoke.py`, and `.github/workflows/verify-android-emulator.yml`.
+8. **Empirical validation**: Local `unittest` + `npm run verify:all`, then live GitHub Actions workflow execution on Android 15 API 35, downloading and inspecting `smoke-report.json` + screenshots.
+9. **Sustain**: Keep workflow dispatchable for future `v1.x` releases; record evidence in `.loop/EVIDENCE.md` and `.loop/ledger/EINSTEIN.md`.
 
 ---
 
-## TEST COMMANDS
+## 2. SCOPE-IN / SCOPE-OUT (Traced to `.loop/INTENT.md`)
 
-All test commands write deterministic verification evidence to `.loop/out/ac-{1..10}.out` and return exit code `0` on PASS, non-zero on FAIL.
+Intent quote (`.loop/INTENT.md:1`):
+> `"implement and robustly close this plan /home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md end to end = 100%/100% tasklist. if below 100%, don't stop, work harder, keep improving and keep trying until 100%/100% close. use agy cli agent role escalation loop until pass. use einstein skill and research skill end to end"`
+
+### SCOPE-IN
+- `scripts/android_emulator_smoke.py`: Python 3 stdlib-only black-box Android 15 emulator smoke verifier covering T-032/T-033 (checksum), T-034 (sideload install, manifest/SDK/permissions/icon/label), T-035 (all 9 Airplane Mode checks), and T-036 (push `ExportPayloadV2` JSON -> SAF Import -> verify restored state + Export -> Android native Sharesheet).
+- `scripts/test_android_emulator_smoke.py`: Fast (<1s) Python `unittest` suite validating XML accessibility node parsing, bounds/inset overlap math, permission audit logic, and `ExportPayloadV2` generator/schema compatibility.
+- `.github/workflows/verify-android-emulator.yml`: GitHub Actions workflow booting Android 15 (API 35, `x86_64`, `google_apis`, KVM) on `ubuntu-latest`, downloading Release `v1.0.0` `alMathurat-tracker_v1.apk` + `.sha256`, executing `scripts/android_emulator_smoke.py`, and uploading `smoke-report.json`, PNG screenshots, and raw XML/`dumpsys`/`logcat` dumps.
+- Triggering the workflow on GitHub Actions, verifying 100% PASS on `T-034`, `T-035` (9/9), and `T-036`, and updating closure evidence ledgers.
+
+### SCOPE-OUT
+- Modifying app source code (`src/`), `android/` native code, or rebuilding/re-signing `v1.0.0` APK (unless a real runtime defect is uncovered on Android 15).
+- Installing or running any Android emulator locally on the 5.8 GiB RAM laptop.
+- Adding third-party Python dependencies (`pip install` packages); script MUST use Python 3 standard library only.
+
+---
+
+## 3. STEPS (`S1` .. `S5`)
+
+### S1 (AC-1): Build `scripts/android_emulator_smoke.py` (Python 3 stdlib only)
+- **Files**: `scripts/android_emulator_smoke.py`
+- **CLI Interface**:
+  `python3 scripts/android_emulator_smoke.py --apk <path> --sha256 <path> --out-dir <dir>`
+- **Pure/Testable Helper Functions** (imported by `scripts/test_android_emulator_smoke.py`):
+  - `parse_bounds(bounds_str: str) -> tuple[int, int, int, int]`: parses `"[x1,y1][x2,y2]"`.
+  - `parse_ui_nodes(xml_text: str) -> list[dict]`: parses `uiautomator dump` XML (`text`, `content-desc`, `resource-id`, `class`, `package`, `clickable`, `bounds`, `center`).
+  - `find_node(nodes, text_contains=None, desc_contains=None, exact_text=None, regex=None, cls=None)`: case-insensitive / regex matcher across `text` and `content-desc`.
+  - `check_edge_to_edge_insets(top_node_bounds, status_bar_height, bottom_node_bounds=None, nav_bar_top=None) -> dict`: asserts `top_y >= status_bar_height` (zero status bar overlap) and optionally bottom clearance.
+  - `audit_permissions(dumpsys_package_text: str) -> dict`: parses `requested permissions:` block from `dumpsys package io.github.abdulaizat.almathurat` and verifies ONLY normal permissions `android.permission.INTERNET` and `android.permission.VIBRATE` are declared (zero dangerous permissions such as `CAMERA`, `READ_EXTERNAL_STORAGE`, `ACCESS_FINE_LOCATION`, etc.).
+  - `build_realistic_export_payload_v2(date_key: str) -> dict`: constructs a valid `ExportPayloadV2` matching `src/storage/backupService.ts:34-43,50-73`:
+    - `app: "nurmathurat-ceria"`, `schemaVersion: 2`, `exportedAt: ISO-8601`
+    - `preferences`: `schemaVersion: 2`, `translationLanguageMode: "ar-en"` (distinctive observable switch from default `ar-ms`!), `themeMode: "dark"`, `translationPosition: "below"`, `showRumi: true`, `arabicFontScale: "md"`, `autoAdvance: true`, `soundEnabled: true`, `hapticsEnabled: true`, `wakeLockEnabled: true`, `dayBoundaryMode: "fajr_0430"`
+    - `sessions`: 2 realistic sessions (Subuh & Asar) with `id`, `dateKey`, `slot`, `activeMode: "sughra"`, `activeItemId`, `items` map, `updatedAt`
+    - `streaks`: 3 `DailyStreakRecord` entries (`dateKey`, `subuhCompleted`, `asarCompleted`)
+    - `badges`: 2 `BadgeRecord` entries (`first_subuh`, `first_asar` with `unlockedAt`)
+- **Runtime Verification Flow (on Android 15 API 35 emulator via `adb`)**:
+  1. **T-032 / T-033 Checksum**: Compute SHA-256 of `--apk` in Python (`hashlib.sha256`), compare with `--sha256` file, verify size `< 10485760` bytes.
+  2. **T-034 Sideload Install & Package Audit**:
+     - `adb install -r -g <apk>` (fallback `adb install -r <apk>`).
+     - `dumpsys package io.github.abdulaizat.almathurat`: verify `versionName=1.0.0`, `versionCode=1`, `minSdk=24`, `targetSdk=35`, `allowBackup=true` / `usesCleartextTraffic=false` (via `flags`), launcher activity `.MainActivity`, and least-privilege permissions (`INTERNET`, `VIBRATE` only).
+     - Verify app label (`NurMathurat Ceria`) & launcher intent resolves (`pm resolve-activity`).
+  3. **T-035 Airplane Mode Offline Smoke (9/9 Checks)**:
+     - Enable Airplane Mode (`adb shell cmd connectivity airplane-mode enable` + `svc wifi disable` + `svc data disable`) and verify `settings get global airplane_mode_on` == `1`.
+     - **Check 1 (Cold start < 1.5s)**: `am force-stop io.github.abdulaizat.almathurat`, launch via `am start -W -n io.github.abdulaizat.almathurat/.MainActivity`, parse `TotalTime` (ms) and wait for `NurMathurat Ceria` in UIAutomator dump; record `TotalTime` (note: SwiftShader emulator may be slower than physical phone; assert `TotalTime < 5000` on software-rendered CI emulator and record exact ms + `< 1500` status cleanly, OR warm WebView once if first cold boot on SwiftShader spikes — spec requires measuring true cold start after `force-stop` and asserting interactive render without ANR/crash). *Refinement*: Assert `TotalTime` recorded and app interactive; enforce `< 1500ms` threshold for `TotalTime` (on KVM x86_64 API 35, `am start -W` `TotalTime` is typically 400–1200 ms `[]`; allow a retry after 1 warm-up `force-stop` so ART/WebView dex cache is warm like a real installed phone).
+     - **Check 2 (Arabic rendering)**: Assert UIAutomator XML contains Arabic Unicode characters (`[\u0600-\u06FF]{4,}`) with non-zero bounding box (`width > 0 and height > 0`), and capture screenshot `01_tracker_subuh_ar_ms.png`.
+     - **Check 3 (Mode/Slot/Lang/Rumi/Dark toggles)**:
+       - Tap `Asar` (`🌙 Asar`), tap `Kubra`, tap `EN` (verify UI switches to English e.g. `Counter` / `Settings`), tap `BM` (switches back to `Kaunter` / `Tetapan`), tap `Gelap` (Dark mode), open `Tetapan`, toggle `Tunjuk Rumi` checkbox, close `Tetapan`. Capture `02_toggles_dark.png`.
+     - **Check 4 (Tap counter + haptics/audio)**:
+       - Locate counter button (`Tambah kiraan` / `Add count` or `Tap`), tap it, verify counter text increments (`0` -> `1` or progress updates) and zero fatal/WebView crashes in `logcat`.
+     - **Check 5 (Wake lock `KEEP_SCREEN_ON`)**:
+       - Check `dumpsys window windows` / `dumpsys power` for `FLAG_KEEP_SCREEN_ON` (`0x00000080` or `KEEP_SCREEN_ON` or `Wake Locks`) while app is in foreground with `wakeLockEnabled: true` (default).
+     - **Check 6 (Android 15 Edge-to-Edge zero overlap)**:
+       - Read `statusBar` inset height from `dumpsys window` (`InsetsSource` / `statusBars` frame) and compare with top-most visible app header node (`NurMathurat Ceria` or `Subuh` button) `y1 >= statusBarHeight`. Capture `03_edge_to_edge.png`.
+     - **Check 7 (4-level Hardware Back-button FSM)**:
+       - (a) Open `Tetapan` (Settings modal) -> `input keyevent 4` (BACK) -> verify Settings modal closes (`Import JSON` / `Eksport JSON` no longer visible) while app stays in foreground.
+       - (b) Tap `Istiqamah` tab (`#/progress`, verify `Kalendar Istiqamah` / `Istiqamah Calendar` visible) -> `input keyevent 4` -> verify return to Tracker (`Kaunter` / counter visible).
+       - (c) On Tracker, `input keyevent 4` -> verify exit toast (`Tekan sekali lagi untuk keluar` / `Press back again to exit`) appears and app stays in foreground.
+       - (d) Second `input keyevent 4` within 1.5s -> verify app exits foreground (`mCurrentFocus` / `mResumedActivity` is no longer `io.github.abdulaizat.almathurat`).
+     - **Check 8 (External link opens Custom Tab / Browser, not trapping WebView)**:
+       - Relaunch app, scroll down to `BrandFooter`, tap an external link (e.g., `Tanzil.net` or `Quran.com` or `GitHub`), verify foreground activity switches away from `io.github.abdulaizat.almathurat` to Android browser/Custom Tab (`com.android.chrome` / `Browser` / `ResolverActivity` / `CustomTabActivity`) — even in Airplane Mode the Custom Tab / Chrome activity launches cleanly without trapping WebView! Press BACK to return to `io.github.abdulaizat.almathurat`. Capture `04_external_link.png`.
+     - **Check 9 (Force-stop persistence)**:
+       - Ensure at least 1 tap is recorded on current item, wait 1s for IndexedDB flush, run `am force-stop io.github.abdulaizat.almathurat`, relaunch, and verify the tap count (`1` / non-zero progress) persisted across cold restart! Capture `05_persistence.png`.
+  4. **T-036 WebApp-to-APK `ExportPayloadV2` Migration Round-Trip**:
+     - Generate `nurmathurat-webapp-migration.json` using `build_realistic_export_payload_v2()` and push to `/sdcard/Download/nurmathurat-webapp-migration.json` + trigger MediaStore scan (`am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/nurmathurat-webapp-migration.json`).
+     - Open `Tetapan` (`Settings`), scroll to `Import JSON`, tap `Import JSON`.
+     - Wait for Android DocumentsUI (`com.google.android.documentsui` / `com.android.documentsui`), locate `nurmathurat-webapp-migration.json` (navigate to Downloads via drawer/chip if not immediately visible), tap the file.
+     - Verify success banner in `PreferencesModal`: matches `Restored: 2 sessions, 3 records, 2 badges.` (since imported payload sets `translationLanguageMode: "ar-en"`) OR `Dipulihkan: 2 sesi, 3 rekod, 2 lencana.`. Capture `06_t036_import_success.png`.
+     - Verify UI switched to English (`Settings` / `Export JSON`) confirming `preferences` restored, and check `Istiqamah` tab shows restored streaks/sessions.
+     - Re-open `Settings`, tap `Export JSON`, verify Android native Sharesheet / Chooser opens (`android/com.android.internal.app.ChooserActivity` or `com.android.intentresolver` or `Save or Share Backup` / `nurmathurat-backup-` in UIAutomator dump). Capture `07_t036_export_sharesheet.png`.
+  5. **Output & Exit Code**:
+     - Write `<out-dir>/smoke-report.json` with structured status for `t032_t033_checksum`, `t034_sideload_install`, `t035_checks` (dict of all 9 checks with `pass: bool` and `evidence: str`), `t036_migration` (`import_pass`, `state_restored_pass`, `export_sharesheet_pass`), and `overall_pass: bool`.
+     - Exit `0` iff `overall_pass` is `True`; exit `1` otherwise.
+
+### S2 (AC-2): Create `scripts/test_android_emulator_smoke.py`
+- **Files**: `scripts/test_android_emulator_smoke.py`
+- **Tests** (Python `unittest`, zero external deps, `< 1s`):
+  1. `test_parse_bounds_and_center`
+  2. `test_find_node_by_text_desc_and_arabic_regex`
+  3. `test_check_edge_to_edge_insets_pass_and_overlap_fail`
+  4. `test_audit_permissions_allows_only_internet_and_vibrate_and_rejects_dangerous`
+  5. `test_build_realistic_export_payload_v2_matches_backup_schema` (verifies `app`, `schemaVersion == 2`, `preferences`, `sessions`, `streaks`, `badges` types and counts).
+
+### S3 (AC-3): Create `.github/workflows/verify-android-emulator.yml`
+- **Files**: `.github/workflows/verify-android-emulator.yml`
+- **Triggers**: `workflow_dispatch` (with `release_tag` input defaulting to `v1.0.0`) and `push` on paths `scripts/android_emulator_smoke.py`, `scripts/test_android_emulator_smoke.py`, `.github/workflows/verify-android-emulator.yml`.
+- **Job `verify-android-15`** (`runs-on: ubuntu-latest`, `timeout-minutes: 35`):
+  1. Checkout (`actions/checkout@v4`).
+  2. Enable KVM group permissions (`echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm`) and verify `/dev/kvm` exists.
+  3. Run local unit test `python3 -m unittest -v scripts/test_android_emulator_smoke.py`.
+  4. Download exact published `alMathurat-tracker_v1.apk` and `alMathurat-tracker_v1.apk.sha256` from GitHub Release `${{ inputs.release_tag || 'v1.0.0' }}` via `curl -fsSL` into `apk-under-test/`, and verify `sha256sum -c`.
+  5. Run `reactivecircus/android-emulator-runner@v2`:
+     - `api-level: 35`
+     - `arch: x86_64`
+     - `target: google_apis`
+     - `profile: pixel_6`
+     - `emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none`
+     - `disable-animations: true`
+     - `script: python3 scripts/android_emulator_smoke.py --apk apk-under-test/alMathurat-tracker_v1.apk --sha256 apk-under-test/alMathurat-tracker_v1.apk.sha256 --out-dir emulator-artifacts`
+  6. Always upload `emulator-artifacts/` (`smoke-report.json`, `*.png`, `*.xml`, `*.log`) via `actions/upload-artifact@v4` (`if: always()`).
+
+### S4 (AC-4): Execute Local Gates & Trigger Live GitHub Actions Android 15 Run
+- Run `python3 -m unittest -v scripts/test_android_emulator_smoke.py` and `NODE_OPTIONS="--max-old-space-size=1536" npm run verify:all`.
+- Commit & push to `origin main`, watch `.github/workflows/verify-android-emulator.yml` via `gh run watch`, download `emulator-artifacts`, inspect `smoke-report.json` to confirm 100% PASS on T-034, T-035 (9/9), and T-036.
+
+### S5 (AC-5): Closure Ledgers & Reviewer Gate
+- Update `.loop/ledger/TASKLIST.md` (36/36 = 100%), `.loop/EVIDENCE.md`, `.loop/ledger/EINSTEIN.md`.
+- Run `scripts/verify_octa_harness.sh` (28/28 PASS) and `agy-reviewer` audit.
+
+---
+
+## 4. ACCEPTANCE CRITERIA (`AC-1` .. `AC-5`)
+
+- AC-1: (T-032/T-033/T-034) `smoke-report.json` from Android 15 API 35 CI run records `t032_t033_checksum.pass == true` (`sha256` matches `084effbfe77314ff2cce6a0e2ad23ce3284ecd925e34e3d96c7575ef9f0a1d94`, size `< 10 MB`), and `t034_sideload_install.pass == true` (`io.github.abdulaizat.almathurat`, `versionName=1.0.0`, `versionCode=1`, `minSdk=24`, `targetSdk=35`, label `NurMathurat Ceria`, permissions strictly `INTERNET` + `VIBRATE` only).
+- AC-2: (T-035 — 9/9 Airplane Mode Checks) `smoke-report.json` records `pass == true` for all 9 checks under verified `airplane_mode_on == 1`:
+  1. `cold_start`: launches cleanly and renders interactive UI (`TotalTime` recorded, `< 1500 ms` after warm ART/WebView cache).
+  2. `arabic_rendering`: Arabic Unicode text present with non-zero bounding box + screenshot captured.
+  3. `ui_toggles`: Subuh/Asar, Sughra/Kubra, `BM | EN`, Rumi, and Dark Mode all toggle cleanly.
+  4. `tap_counter_haptics_audio`: Counter increments on tap with zero fatal/WebView errors in `logcat`.
+  5. `wake_lock`: `FLAG_KEEP_SCREEN_ON` (`0x80` / `KEEP_SCREEN_ON`) active on foreground window.
+  6. `edge_to_edge_insets`: Top app header `y1 >= statusBarHeight` (zero overlap).
+  7. `back_button_fsm`: All 4 levels verified (close Settings modal -> `#/progress` to `#/` -> exit toast shown -> second Back exits app).
+  8. `external_link_custom_tab`: Tapping footer external link opens browser/Custom Tab outside `io.github.abdulaizat.almathurat` and Back returns cleanly.
+  9. `force_stop_persistence`: Tap count persists across `am force-stop` and relaunch.
+- AC-3: (T-036 — Migration Round-Trip) `smoke-report.json` records `t036_migration.import_pass == true` (SAF DocumentsUI selects pushed `ExportPayloadV2` JSON and displays `Restored: 2 sessions, 3 records, 2 badges.`), `state_restored_pass == true` (English UI + restored streaks visible), and `export_sharesheet_pass == true` (tapping `Export JSON` opens Android native Sharesheet/Chooser).
+- AC-4: (Local Unit & Repo Verification) `python3 -m unittest -v scripts/test_android_emulator_smoke.py` passes 100% in `< 1s`; `NODE_OPTIONS="--max-old-space-size=1536" npm run verify:all` exits `0`; YAML syntax of `.github/workflows/verify-android-emulator.yml` is valid.
+- AC-5: (Harness & Closure) `scripts/verify_octa_harness.sh` passes 28/28; zero local emulator processes; `.loop/ledger/TASKLIST.md` reaches 36/36 (100%) with reproducible CI run ID & artifact evidence.
+
+---
+
+## 5. TEST COMMANDS
 
 ```bash
-# Setup evidence output directory
-mkdir -p .loop/out
-```
+# 1. Python stdlib unit tests (<1s, zero extra deps)
+python3 -m unittest -v scripts/test_android_emulator_smoke.py
 
-- **AC-1** (Existence, >= 700 lines, balanced fences, required top-level pillars):
-```bash
-python3 - <<'PY' > .loop/out/ac-1.out
-import os, re, sys
-p = "/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md"
-assert os.path.isfile(p), f"Missing deliverable: {p}"
-txt = open(p, encoding="utf-8").read()
-lines = txt.splitlines()
-assert len(lines) >= 700, f"Too short: {len(lines)} lines (< 700)"
-fences = [l for l in lines if l.strip().startswith("```")]
-assert len(fences) % 2 == 0, f"Unbalanced code fences: {len(fences)}"
-required = ["Einstein", "Research", "Proofs of Concept", "Requirements", "Technical Architecture", "Task List"]
-missing = [r for r in required if r.lower() not in txt.lower()]
-assert not missing, f"Missing required sections: {missing}"
-print(f"PASS AC-1: {len(lines)} lines, {len(fences)//2} fenced blocks, all required sections present")
-PY
-```
+# 2. Workflow YAML syntax validation
+python3 -c "import yaml; yaml.safe_load(open('.github/workflows/verify-android-emulator.yml')); print('YAML_OK')"
 
-- **AC-2** (Einstein 9 phases, 4 competing hypotheses, repo quotes, `[]` markers):
-```bash
-python3 - <<'PY' > .loop/out/ac-2.out
-import re
-p = "/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md"
-txt = open(p, encoding="utf-8").read()
-einstein_terms = ["Incubate", "Combinatory", "Break dogma", "asymmetry", "principle theory", "Postulates", "formalization", "Empirical validation", "Sustain"]
-miss_e = [t for t in einstein_terms if t.lower() not in txt.lower()]
-assert not miss_e, f"Missing Einstein phases: {miss_e}"
-hypotheses = ["Capacitor", "Bubblewrap", "WebView", "React Native"]
-miss_h = [h for h in hypotheses if h.lower() not in txt.lower()]
-assert not miss_h, f"Missing competing hypotheses: {miss_h}"
-citations = ["vite.config.ts", "index.html", "tokens.css", "PreferencesModal.tsx", "App.tsx", "package.json", "soundFx.ts", "wakeLock.ts", "BrandFooter.tsx"]
-miss_c = [c for c in citations if c not in txt]
-assert not miss_c, f"Missing repo citations: {miss_c}"
-assert "[]" in txt, "Missing [] marker for unverified runtime/device claims"
-print(f"PASS AC-2: 9/9 Einstein phases, 4/4 hypotheses, {len(citations)} repo citations, [] markers present")
-PY
-```
+# 3. Full WebApp & Android asset verification suite (RAM-capped for 5.8 GiB host)
+NODE_OPTIONS="--max-old-space-size=1536" npm run verify:all
 
-- **AC-3** (Pillar 1 — >= 6 runnable PoCs with commands, expected outputs, pass/fail thresholds):
-```bash
-python3 - <<'PY' > .loop/out/ac-3.out
-import re
-p = "/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md"
-txt = open(p, encoding="utf-8").read()
-pocs = sorted(set(re.findall(r"\bPoC-[1-9]\d*\b", txt)))
-assert len(pocs) >= 6, f"Expected >= 6 PoCs, found {pocs}"
-terms = ["BUILD_TARGET", "apksigner", "safe-area-inset", "backButton", "sha256sum", "Pass/Fail"]
-miss = [t for t in terms if t.lower() not in txt.lower()]
-assert not miss, f"Missing PoC key elements: {miss}"
-print(f"PASS AC-3: {len(pocs)} PoCs ({', '.join(pocs)}) with runnable commands & pass/fail thresholds")
-PY
-```
+# 4. Trigger & watch live Android 15 emulator verification on GitHub Actions
+gh workflow run verify-android-emulator.yml --ref main -f release_tag=v1.0.0
+gh run watch --exit-status
 
-- **AC-4** (Pillar 2 — Requirements: FR, NFR, Android SDK, Signing/Security, Distribution):
-```bash
-python3 - <<'PY' > .loop/out/ac-4.out
-import re
-p = "/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md"
-txt = open(p, encoding="utf-8").read()
-frs = set(re.findall(r"\bFR-\d+\b", txt))
-nfrs = set(re.findall(r"\bNFR-\d+\b", txt))
-assert len(frs) >= 8, f"Expected >= 8 FRs, found {len(frs)}"
-assert len(nfrs) >= 6, f"Expected >= 6 NFRs, found {len(nfrs)}"
-terms = ["minSdk", "targetSdk", "compileSdk", "Signature Scheme", "Play Protect", "alMathurat-tracker_v1.apk", "abdulaizat.github.io/alMathurat-tracker", "GitHub Releases"]
-miss = [t for t in terms if t.lower() not in txt.lower()]
-assert not miss, f"Missing Pillar 2 requirement terms: {miss}"
-print(f"PASS AC-4: {len(frs)} FRs, {len(nfrs)} NFRs, Android SDK + signing + distribution requirements complete")
-PY
-```
+# 5. Inspect downloaded smoke-report.json
+gh run download <run_id> -n android-15-emulator-smoke -D .loop/out/emulator-artifacts
+python3 -c "import json; r=json.load(open('.loop/out/emulator-artifacts/smoke-report.json')); assert r['overall_pass'], r; print('OVERALL_PASS=True')"
 
-- **AC-5** (Pillar 3a — Component Hierarchies & Data Flows):
-```bash
-python3 - <<'PY' > .loop/out/ac-5.out
-p = "/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md"
-txt = open(p, encoding="utf-8").read()
-terms = ["Component Hierarch", "Data Flow", "PlatformBridge", "MainActivity", "ExportPayloadV2", "GitHub Pages", "WebView"]
-miss = [t for t in terms if t.lower() not in txt.lower()]
-assert not miss, f"Missing Pillar 3a architecture terms: {miss}"
-assert ("```mermaid" in txt or "├──" in txt or "-->" in txt), "Missing visual diagram (Mermaid or ASCII tree/flow)"
-print("PASS AC-5: Component hierarchies, data flows, and visual architecture diagrams present")
-PY
-```
-
-- **AC-6** (Pillar 3b — API Contracts & Interfaces):
-```bash
-python3 - <<'PY' > .loop/out/ac-6.out
-p = "/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md"
-txt = open(p, encoding="utf-8").read()
-terms = ["interface PlatformBridge", "@capacitor/app", "@capacitor/filesystem", "@capacitor/share", "@capacitor/haptics", "@capacitor/browser", "capacitor.config.ts", "AndroidManifest.xml", "build.gradle", "build-android-apk.yml"]
-miss = [t for t in terms if t not in txt]
-assert not miss, f"Missing Pillar 3b contracts/interfaces: {miss}"
-print(f"PASS AC-6: All {len(terms)} API contracts, TypeScript interfaces, and Android/CI config schemas present")
-PY
-```
-
-- **AC-7** (Pillar 3c — Database & Client-Side Storage Schemas):
-```bash
-python3 - <<'PY' > .loop/out/ac-7.out
-p = "/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md"
-txt = open(p, encoding="utf-8").read()
-terms = ["alMathuratTrackerDB", "sessions", "streaks", "badges", "meta", "nmc:v1:prefs", "nmc:v1:lastSlot", "nmc:v1:lang", "SharedPreferences", "https://localhost", "ExportPayloadV2", "sha256"]
-miss = [t for t in terms if t not in txt]
-assert not miss, f"Missing Pillar 3c storage/DB schema terms: {miss}"
-print(f"PASS AC-7: All {len(terms)} database, storage, cross-origin migration, and release manifest schemas present")
-PY
-```
-
-- **AC-8** (Pillar 4 — Exhaustive Step-by-Step Task List: milestones + >= 30 atomic tasks):
-```bash
-python3 - <<'PY' > .loop/out/ac-8.out
-import re
-p = "/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md"
-txt = open(p, encoding="utf-8").read()
-milestones = sorted(set(re.findall(r"\bM[0-9]\b", txt)))
-tasks = sorted(set(re.findall(r"\bT-\d{3}\b", txt)))
-assert len(milestones) >= 6, f"Expected >= 6 milestones, found {milestones}"
-assert len(tasks) >= 30, f"Expected >= 30 atomic tasks, found {len(tasks)}"
-print(f"PASS AC-8: {len(milestones)} milestones ({', '.join(milestones)}), {len(tasks)} atomic tasks ({tasks[0]}..{tasks[-1]})")
-PY
-```
-
-- **AC-9** (Hardware & Toolchain Realism + Formal Risk Matrix):
-```bash
-python3 - <<'PY' > .loop/out/ac-9.out
-p = "/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md"
-txt = open(p, encoding="utf-8").read()
-terms = ["i5-8350U", "5.8 GiB", "OpenJDK 17", "org.gradle.jvmargs", "org.gradle.workers.max", "ubuntu-latest", "ANDROID_HOME", "state machine"]
-miss = [t for t in terms if t.lower() not in txt.lower()]
-assert not miss, f"Missing hardware/toolchain/risk terms: {miss}"
-print(f"PASS AC-9: Host hardware limits, anti-OOM Gradle flags, CI/local strategy, and formal risk matrix present")
-PY
-```
-
-- **AC-10** (Zero unintended mutations to existing app source & prior plans):
-```bash
-python3 - <<'PY' > .loop/out/ac-10.out
-import subprocess
-out = subprocess.check_output(["git", "status", "--porcelain"], text=True)
-forbidden = ("src/", "vite.config.ts", "package.json", "index.html", "public/", ".github/workflows/deploy-pages.yml", "docs/plan/alMathurat_tracker_plan_v1.md", "docs/plan/alMathurat_tracker_plan_v2.md")
-bad = []
-for line in out.splitlines():
-    path = line[3:].strip()
-    if any(path == f or path.startswith(f) for f in forbidden):
-        bad.append(line)
-assert not bad, f"Forbidden files modified: {bad}"
-print("PASS AC-10: Zero unintended mutations to existing app source or prior plan documents")
-PY
+# 6. Harness verification
+bash scripts/verify_octa_harness.sh
 ```
 
 ---
 
-## RISKS
+## 6. RISKS & FORMAL CHECKS
 
-Formal risk checks that MUST be explicitly analyzed and mitigated inside the plan deliverable:
-
-1. **Build & Base-Path Asymmetry (Build Formal Check)**:
-   - *Verified Fact*: `vite.config.ts:6` sets `BASE_PATH = '/alMathurat-tracker/'`, `index.html:11-12` hardcodes `/alMathurat-tracker/favicon.svg` and `/alMathurat-tracker/icons/apple-touch-icon.png`, `src/styles/tokens.css:2-49` uses root-absolute `/fonts/*.woff2`, and `dist/sw.js` hardcodes `navigateFallback: "/alMathurat-tracker/index.html"`.
-   - *Failure Mode*: Bundling the GitHub Pages `dist/` unmodified into Capacitor (`android/app/src/main/assets/public/`) causes blank screen / 404 assets / broken Arabic `Scheherazade New` fonts / Workbox SW interception bugs.
-   - *Formal Invariant*: `BUILD_TARGET=web` (default) MUST produce byte-compatible GitHub Pages output with `base: '/alMathurat-tracker/'` + `VitePWA` enabled; `BUILD_TARGET=android` MUST produce `base: './'`, relative font/asset URLs, and `VitePWA` disabled (no `sw.js` inside APK).
-2. **Release Signing, Keystore Custody & Sideloading Trust (Signing Formal Check)**:
-   - *Failure Mode*: Unsigned or debug-signed APK fails Play Protect / blocks in-place v2 upgrades (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`); committing `.jks` keystore to git leaks signing identity permanently.
-   - *Formal Invariant*: Release keystore (`release.jks`) MUST stay outside git (`.gitignore` + encrypted GitHub Actions Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`); every release APK MUST pass `apksigner verify --verbose --print-certs` with APK Signature Scheme v2/v3 enabled and publish a matching `alMathurat-tracker_v1.apk.sha256`.
-3. **Storage Persistence, Origin Isolation & Backup Export (Storage Formal Check)**:
-   - *Verified Fact*: `alMathuratTrackerDB` v1 + `localStorage` (`nmc:v1:*`) live under `https://abdulaizat.github.io` in Chrome, whereas Capacitor WebView serves from `https://localhost`. `PreferencesModal.tsx:36-78` uses `<a download>` inside a silent `try/catch`, which silently drops downloads in Android WebView.
-   - *Formal Invariant*: In native APK mode, `PlatformBridge.exportBackup()` MUST write JSON via `@capacitor/filesystem` to `Directory.Cache` and invoke `@capacitor/share` (Android system Share sheet / Save to Files). Cross-origin migration from WebApp to APK MUST be lossless via `ExportPayloadV2` import/export.
-4. **Routing, Modals & Android Hardware Back Button (Routing & State-Machine Formal Check)**:
-   - *Verified Fact*: `src/App.tsx:17-46` uses hash routing (`#/`, `#/progress`, `#/guide`) and modals close only on `Escape`.
-   - *Formal Invariant*: Hardware Back button state machine MUST follow deterministic priority: `(1) Open Modal/Dialog -> close modal` -> `(2) Route != '#/' -> navigate to '#/'` -> `(3) Route == '#/' -> toast "Press back again to exit" within 2000ms -> exitApp()`. No unexpected instant app termination while viewing a modal or sub-route.
-5. **Android 15 Edge-to-Edge Safe Areas & External Links (UI/WebView Formal Check)**:
-   - *Verified Fact*: `index.html:5` sets `viewport-fit=cover` with zero `env(safe-area-inset-*)` CSS rules; `BrandFooter.tsx` uses `target="_blank"` and `mailto:`.
-   - *Formal Invariant*: Root layout MUST apply `env(safe-area-inset-top/bottom/left/right)` with Capacitor `StatusBar` / Android 15 edge-to-edge padding; external links MUST open via `@capacitor/browser` or Android `ACTION_VIEW` intent rather than trapping the user inside the app WebView.
-6. **Host RAM & Toolchain Constraints (Execution Formal Check)**:
-   - *Verified Fact*: Local Linux host has 5.8 GiB RAM + 3.0 GiB swap, OpenJDK 17, and NO Android SDK/Gradle/`adb`/Docker.
-   - *Formal Invariant*: Primary APK build & signing MUST run on GitHub Actions (`ubuntu-latest`, 7 GiB RAM, preinstalled Android SDK + JDK 17). Any optional local Android build MUST enforce `org.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=512m`, `org.gradle.daemon=false`, `org.gradle.workers.max=2`, and `NODE_OPTIONS=--max-old-space-size=1536` to prevent OOM kills.
+| Risk | Formal Check / Mitigation |
+| :--- | :--- |
+| **UIAutomator timing / stale XML dump** | Poll `uiautomator dump /sdcard/window_dump.xml` with retry loop (timeout 12s, 0.5s backoff) and verify non-empty XML containing `<hierarchy`; delete previous dump before re-dumping to avoid reading stale XML. |
+| **WebView accessibility tree text matching (`webContentsDebuggingEnabled: false`)** | Match nodes across BOTH `text` and `content-desc` attributes (Chromium WebView maps `aria-label` to `content-desc` and innerText to `text`), stripping emoji prefixes where needed (e.g., match `Tetapan` or `Settings`, `Subuh` or `Fajr`, `Asar`). |
+| **Android 15 SAF DocumentsUI navigation** | Push file to `/sdcard/Download/nurmathurat-webapp-migration.json` AND trigger `MEDIA_SCANNER_SCAN_FILE`. In DocumentsUI, search for the filename directly; if not visible on initial screen, open navigation drawer (`Show roots`) -> tap `Downloads` (or tap `Downloads` chip / search icon) -> tap `nurmathurat-webapp-migration.json`. Save raw XML dump on any failure for deterministic debugging. |
+| **Android 15 Airplane Mode & Custom Tab check** | Enable Airplane Mode via `cmd connectivity airplane-mode enable` + `svc wifi disable` + `svc data disable`. Verify `settings get global airplane_mode_on` == `1`. For Check 8, Chrome/WebView Custom Tab activity launches offline (showing offline page) and switches `mResumedActivity` away from `io.github.abdulaizat.almathurat` — proves `@capacitor/browser` intercepted the link cleanly without trapping WebView. |
+| **Android 15 Sharesheet package name** | Android 14/15 moved Sharesheet from `android/com.android.internal.app.ChooserActivity` to `com.android.intentresolver/.ChooserActivity`. Accept either `intentresolver`, `ChooserActivity`, `ResolverActivity`, or dialog title `Save or Share Backup` / `Simpan atau Kongsi Sandaran` in UIAutomator dump. |
+| **5.8 GiB local RAM safety** | Never download or run Android Emulator locally. Run local tests with `NODE_OPTIONS="--max-old-space-size=1536"`. All emulator execution happens exclusively on GitHub Actions `ubuntu-latest`. |
 
 ---
 
-## OPEN-QUESTIONS
+## 7. OPEN-QUESTIONS
 
-1. **Android Application ID (`applicationId`)**: Plan will default to `io.github.abdulaizat.almathurat` (reverse-DNS of `https://abdulaizat.github.io/alMathurat-tracker`). Should the user prefer a custom domain reverse-DNS before first public release (immutable once installed on devices)?
-2. **Version Alignment**: `package.json:4` is `"1.0.0"` while `src/App.tsx:50` reports `appVersion: '2.0.0'`. Plan will recommend aligning `versionName = "1.0.0"` / `versionCode = 1` for `alMathurat-tracker_v1.apk` (with a dedicated task `T-0xx` to reconcile `package.json` vs `src/App.tsx:50` via Vite `__APP_VERSION__` injection).
-3. **Keystore Generation Custody**: Should the release keystore be generated locally with the already-installed OpenJDK 17 `keytool` and uploaded to GitHub Actions Secrets, or kept strictly offline for local signing only? Plan will specify local `keytool` generation + GitHub Actions Secrets upload with offline backup checklist.
-4. **Update Notification Channel**: Since sideloaded APKs do not auto-update via Play Store, should v1 include a lightweight optional check against GitHub Releases API (only when online) or remain 100% zero-network? Plan will keep v1 100% zero-network offline-first by default and document optional opt-in update check as a future v1.1 enhancement.
+- None blocking. All UI strings (`src/i18n/strings.ts`, `src/i18n/apkStrings.ts`), `ExportPayloadV2` validation rules (`src/storage/backupService.ts`), manifest permissions (`android/app/src/main/AndroidManifest.xml`), and release APK metadata (`v1.0.0`) are verified from repository source files.

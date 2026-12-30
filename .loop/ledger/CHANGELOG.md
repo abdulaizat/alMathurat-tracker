@@ -198,3 +198,21 @@
 - context index: .loop/context_index.tsv
 - restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T19:35:56
 - restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T19:35:56
+## Session 2026-12-30T21:11:07 -> 2026-12-30T21:11:07
+- files changed: .loop/INTENT.md .loop/SPEC.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md .loop/session.lock scripts/__pycache__/ 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T21:11:08
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T21:11:09
+## Session 2026-12-30T21:13:11 -> 2026-12-30T21:13:12
+- files changed: .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md .loop/session.lock scripts/__pycache__/ 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T21:13:13
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T21:13:14
+## Session unknown -> 2026-12-30T21:14:34
+- files changed: .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md scripts/__pycache__/ 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T21:14:35 -> 2026-12-30T21:14:35
+- files changed: .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md .loop/session.lock scripts/__pycache__/ 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T21:14:36
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T21:14:37
