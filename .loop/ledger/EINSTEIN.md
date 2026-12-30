@@ -25,3 +25,10 @@
 - 2026-12-30T17:51:10 phase=7 note=Laborious formalization: authored docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md (1,178 lines, commit be1f2ac) covering all 4 pillars, 6 PoCs, 40 requirements, full technical architecture/contracts/schemas, and 36 atomic tasks.
 - 2026-12-30T17:58:44 phase=8 note=Empirical validation: Round 1 Reviewer caught 5 real toolchain/manifest/pin defects (JDK 21 vs 17, Node 20 vs 18.19.1, INTERNET loopback, PoC-4 CSS path, Capacitor 7 pins); Round 2 Tester achieved 10/10 AC PASS + TRACE-CHECK PASS and fresh-worktree Reviewer returned VERDICT: PASS.
 - 2026-12-30T17:58:44 phase=9 note=Sustain: Keep Capacitor 7 toolchain requirements (JDK 21 + Node >= 20) explicitly separated from local keytool (JDK 17) and retain android.permission.INTERNET for WebViewLocalServer loopback alongside strict CSP.
+
+## Implementation Session — PLAN-ALM-APK-IMPL-20261230-V2 (2026-12-30T18:09+08:00)
+- Phase 7/8 (formalization -> empirical validation): implemented dual-target Vite build, PlatformBridge, BackButton FSM, Capacitor 7 Android scaffold, signing keystore, CI APK pipeline.
+- Evidence: GitHub Actions run 52734740020 success; apksigner v2/v3 true; APK 2,650,037 B; SHA-256 084effbfe77314ff2cce6a0e2ad23ce3284ecd925e34e3d96c7575ef9f0a1d94;  OK.
+- Live: https://abdulaizat.github.io/alMathurat-tracker/apk-release.json HTTP 200; Release v1.0.0 assets downloadable.
+- Unverified on physical hardware: T-034 sideload install, T-035 Airplane Mode smoke, T-036 on-device migration (no Android phone in this environment).
+- Phase 9 (sustain): reuse keystore + increment versionCode for v1.1.0; keystore stored at ~/.keys (outside git), secrets in GitHub Actions.

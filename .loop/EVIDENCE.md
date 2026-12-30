@@ -21,7 +21,7 @@ Tasklist ID: `TL-ALM-APK-IMPL-20261230-V2`
 | T-028 | `gh release view v1.0.0` | Release v1.0.0: `alMathurat-tracker_v1.apk` (2,650,037 bytes) + `.apk.sha256`; CI `apksigner`: v2=true, v3=true | CI verified |
 | T-029 | `public/apk-release.json` + `src/data/apkRelease.ts` | size 2650037, sha256 `084effbf...f0a1d94`, release 2026-12-30T10:55:09Z | verified |
 | T-030 | `npx vitest run src/components/__tests__/ApkDownloadBanner.test.tsx` | web BM/EN render, hidden on Android (3/3 pass) | unit-tested |
-| T-031 | push main -> Deploy to GitHub Pages run; `curl -fsSL https://abdulaizat.github.io/alMathurat-tracker/apk-release.json` | pending final push verification (recorded below) | pending |
+| T-031 | push main (`825ec6f`) -> Deploy to GitHub Pages run `52736119712`; `curl -fsSL https://abdulaizat.github.io/alMathurat-tracker/apk-release.json`; `curl -sIL .../alMathurat-tracker_v1.apk` | HTTP 200 JSON with sha256 `084effbf...`; APK URL 302->200 content-length 2650037; site HTTP 200 | verified live |
 | T-032 | `gh release download v1.0.0 ...` | `alMathurat-tracker_v1.apk` 2,650,037 bytes < 10 MB; APK has 8 WOFF2, 0 sw.js, 0 `.so` | verified (host) |
 | T-033 | `cd release-artifacts && sha256sum -c alMathurat-tracker_v1.apk.sha256` | `alMathurat-tracker_v1.apk: OK` | verified (host) |
 | T-034 | Sideload install on physical Android phone | BLOCKED: no physical Android device in this environment | not executed |

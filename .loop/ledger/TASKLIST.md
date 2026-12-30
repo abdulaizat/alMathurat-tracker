@@ -1,7 +1,8 @@
 # Step Task List — Implement WebApp-to-APK Plan v1 (T-001..T-036)
 
+- ID: TASKLIST-20261230-180919
+- Date/time: 2026-12-30T18:09:19+08:00
 - **Tasklist ID**: `TL-ALM-APK-IMPL-20261230-V2`
-- **Created**: `2026-12-30T18:09:19+08:00`
 - **Snapshot**: 31/36 automated tasks PASS; T-027 optional local build not run; T-034..T-036 require a physical Android phone.
 
 ## M0 — Pre-flight
