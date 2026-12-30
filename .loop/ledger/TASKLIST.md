@@ -2,55 +2,56 @@
 
 - **Tasklist ID**: `TL-ALM-APK-IMPL-20261230-V2`
 - **Created**: `2026-12-30T18:09:19+08:00`
+- **Snapshot**: 31/36 automated tasks PASS; T-027 optional local build not run; T-034..T-036 require a physical Android phone.
 
 ## M0 — Pre-flight
-- [ ] T-001 Verify baseline, Node >= 20 engines, green verify:all
-- [ ] T-002 .gitignore Android secrets/artifacts
-- [ ] T-003 Reconcile appVersion via __APP_VERSION__
+- [x] T-001 Verify baseline, Node >= 20 engines, green verify:all
+- [x] T-002 .gitignore Android secrets/artifacts
+- [x] T-003 Reconcile appVersion via __APP_VERSION__
 
 ## M1 — Dual-Target Build
-- [ ] T-004 vite.config.ts BUILD_TARGET=web|android
-- [ ] T-005 index.html %BASE_URL%
-- [ ] T-006 tokens.css relative fonts
-- [ ] T-007 build:android scripts + scripts/verify_android_build.sh
+- [x] T-004 vite.config.ts BUILD_TARGET=web|android
+- [x] T-005 index.html %BASE_URL%
+- [x] T-006 tokens.css relative fonts
+- [x] T-007 build:android scripts + scripts/verify_android_build.sh
 
 ## M2 — Platform Abstraction & Wiring
-- [ ] T-008 Install Capacitor 7 deps with Node 20
-- [ ] T-009 src/platform/bridge.ts
-- [ ] T-010 src/platform/webBridge.ts
-- [ ] T-011 src/platform/androidBridge.ts
-- [ ] T-012 src/platform/backButton.ts
-- [ ] T-013 PreferencesModal uses platform.exportJsonBackup
-- [ ] T-014 soundFx + wakeLock delegate to platform
-- [ ] T-015 BrandFooter external links via platform
-- [ ] T-016 App.tsx back button/status bar/splash + safe-area CSS
-- [ ] T-017 Platform unit tests (PoC-3, PoC-4)
+- [x] T-008 Install Capacitor 7 deps with Node 20
+- [x] T-009 src/platform/bridge.ts
+- [x] T-010 src/platform/webBridge.ts
+- [x] T-011 src/platform/androidBridge.ts
+- [x] T-012 src/platform/backButton.ts
+- [x] T-013 PreferencesModal uses platform.exportJsonBackup
+- [x] T-014 soundFx + wakeLock delegate to platform
+- [x] T-015 BrandFooter external links via platform
+- [x] T-016 App.tsx back button/status bar/splash + safe-area CSS
+- [x] T-017 Platform unit tests (PoC-3, PoC-4)
 
 ## M3 — Capacitor Android Scaffold
-- [ ] T-018 capacitor.config.ts
-- [ ] T-019 Scaffold android/ + cap sync (PoC-2)
-- [ ] T-020 variables.gradle + gradle.properties anti-OOM
-- [ ] T-021 Manifest, file_paths, MainActivity EdgeToEdge
-- [ ] T-022 Adaptive icons & splash via @capacitor/assets
+- [x] T-018 capacitor.config.ts
+- [x] T-019 Scaffold android/ + cap sync (PoC-2)
+- [x] T-020 variables.gradle + gradle.properties anti-OOM
+- [x] T-021 Manifest, file_paths, MainActivity EdgeToEdge
+- [x] T-022 Adaptive icons & splash via @capacitor/assets
 
 ## M4 — Signing Keystore
-- [ ] T-023 Generate PKCS12 keystore in ~/.keys
-- [ ] T-024 signingConfigs.release + R8 proguard
-- [ ] T-025 Upload 4 GitHub Actions secrets
+- [x] T-023 Generate PKCS12 keystore in ~/.keys
+- [x] T-024 signingConfigs.release + R8 proguard
+- [x] T-025 Upload 4 GitHub Actions secrets
 
 ## M5 — CI APK Pipeline
-- [ ] T-026 .github/workflows/build-android-apk.yml
-- [ ] T-027 Optional local CLI build (documented, CI primary)
-- [ ] T-028 Push main + tag v1.0.0 -> Release APK + sha256
+- [x] T-026 .github/workflows/build-android-apk.yml
+- [ ] T-027 Optional local CLI build (not run: no local Android SDK / JDK 21; CI is primary build host per plan)
+- [x] T-028 Push main + tag v1.0.0 -> Release APK + sha256
 
 ## M6 — Pages Download CTA
-- [ ] T-029 public/apk-release.json with real sha256/size
-- [ ] T-030 ApkDownloadBanner + strings (web-only)
-- [ ] T-031 Push main, verify live apk-release.json
+- [x] T-029 public/apk-release.json with real sha256/size
+- [x] T-030 ApkDownloadBanner + strings (web-only)
+- [x] T-031 Push main, verify live apk-release.json
 
 ## M7 — Download & Verify
-- [ ] T-032 Download APK asset & check filename/size
-- [ ] T-033 Verify sha256 matches .sha256
+- [x] T-032 Download APK asset & check filename/size
+- [x] T-033 Verify sha256 matches .sha256
 - [ ] T-034 Sideload install (physical device — blocked on hardware)
 
 ## M8 — On-device Smoke

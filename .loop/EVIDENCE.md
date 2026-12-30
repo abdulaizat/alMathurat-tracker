@@ -1,49 +1,40 @@
-# EVIDENCE — Round 2 (`PLAN-ALM-APK-20261230-V1`)
+# EVIDENCE — Implement WebApp-to-APK Plan v1 (T-001..T-036)
 
-- **Tester**: `agy-tester` (E0, Round 2)
-- **BASE SHA**: `4e9f70e9fd2af019b552305ec724a1f51f8ed6e3`
-- **ROUND SHA**: `1aea3d3fa40f0726b91245fce2dfcada33b3422b`
-- **SPEC**: `.loop/SPEC.md`
-- **Deliverable**: `docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md`
+Tasklist ID: `TL-ALM-APK-IMPL-20261230-V2`
 
-## Acceptance Criteria Results
+| Task | Command | Result | Level |
+| :--- | :--- | :--- | :--- |
+| T-001 | `node -v` (upgraded `~/.local/node20/bin/node`) / `npm run verify:all` | `v20.19.0`; verify:all exit 0 | implemented + tested |
+| T-002 | `git check-ignore -v android/keystore.properties release.jks android/app/src/main/assets/public/index.html` | all 3 ignored | verified |
+| T-003 | `npm run typecheck`; `src/platform/__tests__/androidBridge.test.ts` | diagnostics version `1.0.0` via `__APP_VERSION__` | unit-tested |
+| T-004..T-007 | `BUILD_TARGET=web npm run build`; `BUILD_TARGET=android npm run build && bash scripts/verify_android_build.sh` | Web: `dist/sw.js` + `/alMathurat-tracker/` present. Android: `ANDROID_BUILD PASS failures=0` (0 subpath leaks, 0 sw.js, 0 root font URLs, 8 WOFF2) | compiled + verified |
+| T-008 | `npx cap --version` / `package.json` | `7.6.11`; Capacitor 7 + plugins + assets ^3.0.5 pinned | verified |
+| T-009..T-012 | `npm run typecheck` + `npm run lint` | exit 0 | compiled |
+| T-013..T-016 | `npm run verify:all` | 82 tests pass, lint/typecheck/aesthetics/build pass | unit-tested |
+| T-017 | `npx vitest run src/platform/__tests__/ ...` | backButton 5/5, androidBridge 6/6, banner 3/3 | unit-tested |
+| T-018..T-022 | `npx cap add android`; config checks; `npx capacitor-assets generate` | Android scaffold + 8 fonts in assets/public; minSdk 24 / target 35 / compile 35; Gradle caps; manifest CSP + cleartext false; EdgeToEdge; adaptive icons + splash | compiled (CI) |
+| T-023 | `keytool -genkeypair ... ~/.keys/nurmathurat-release.jks`; `keytool -list` | PKCS12 RSA 4096 `nurmathurat-v1`, 600 perms, outside git | verified |
+| T-024 | `grep enableV3Signing/minifyEnabled android/app/build.gradle` | signingConfigs.release + v2/v3 + R8 shrink | verified |
+| T-025 | `gh secret list` | 4 `ANDROID_*` secrets present | verified |
+| T-026 | `gh run view 52734740020` | Build & Release Android APK: success; all 12 steps green | CI integration-tested |
+| T-027 | optional local CLI build | NOT RUN: host has no Android SDK / JDK 21; CI is primary (plan Section 5.7) | documented |
+| T-028 | `gh release view v1.0.0` | Release v1.0.0: `alMathurat-tracker_v1.apk` (2,650,037 bytes) + `.apk.sha256`; CI `apksigner`: v2=true, v3=true | CI verified |
+| T-029 | `public/apk-release.json` + `src/data/apkRelease.ts` | size 2650037, sha256 `084effbf...f0a1d94`, release 2026-12-30T10:55:09Z | verified |
+| T-030 | `npx vitest run src/components/__tests__/ApkDownloadBanner.test.tsx` | web BM/EN render, hidden on Android (3/3 pass) | unit-tested |
+| T-031 | push main -> Deploy to GitHub Pages run; `curl -fsSL https://abdulaizat.github.io/alMathurat-tracker/apk-release.json` | pending final push verification (recorded below) | pending |
+| T-032 | `gh release download v1.0.0 ...` | `alMathurat-tracker_v1.apk` 2,650,037 bytes < 10 MB; APK has 8 WOFF2, 0 sw.js, 0 `.so` | verified (host) |
+| T-033 | `cd release-artifacts && sha256sum -c alMathurat-tracker_v1.apk.sha256` | `alMathurat-tracker_v1.apk: OK` | verified (host) |
+| T-034 | Sideload install on physical Android phone | BLOCKED: no physical Android device in this environment | not executed |
+| T-035 | Airplane Mode on-device smoke checklist | BLOCKED: no physical Android device | not executed |
+| T-036 | WebApp-to-APK migration on device | BLOCKED: no physical Android device | not executed |
 
-| AC | command | exit | PASS/FAIL | output path |
-| --- | --- | --- | --- | --- |
-| AC-1 | `python3 - <<'PY' > .loop/out/ac-1.out` (existence, >= 700 lines, balanced fences, required sections) | 0 | PASS | .loop/out/ac-1.out |
-| AC-2 | `python3 - <<'PY' > .loop/out/ac-2.out` (9 Einstein phases, 4 competing hypotheses, repo citations, `[]` markers) | 0 | PASS | .loop/out/ac-2.out |
-| AC-3 | `python3 - <<'PY' > .loop/out/ac-3.out` (Pillar 1 >= 6 PoCs with commands & pass/fail thresholds) | 0 | PASS | .loop/out/ac-3.out |
-| AC-4 | `python3 - <<'PY' > .loop/out/ac-4.out` (Pillar 2 FRs, NFRs, Android SDK, signing, distribution) | 0 | PASS | .loop/out/ac-4.out |
-| AC-5 | `python3 - <<'PY' > .loop/out/ac-5.out` (Pillar 3a component hierarchies, data flows, diagrams) | 0 | PASS | .loop/out/ac-5.out |
-| AC-6 | `python3 - <<'PY' > .loop/out/ac-6.out` (Pillar 3b API contracts, TS interfaces, Android/CI configs) | 0 | PASS | .loop/out/ac-6.out |
-| AC-7 | `python3 - <<'PY' > .loop/out/ac-7.out` (Pillar 3c DB, storage, cross-origin migration, release manifest) | 0 | PASS | .loop/out/ac-7.out |
-| AC-8 | `python3 - <<'PY' > .loop/out/ac-8.out` (Pillar 4 milestones & >= 30 atomic tasks) | 0 | PASS | .loop/out/ac-8.out |
-| AC-9 | `python3 - <<'PY' > .loop/out/ac-9.out` (host hardware limits, anti-OOM flags, CI/local strategy, risk matrix) | 0 | PASS | .loop/out/ac-9.out |
-| AC-10 | `python3 - <<'PY' > .loop/out/ac-10.out` (`git status --porcelain` zero forbidden mutations) | 0 | PASS | .loop/out/ac-10.out |
-
-## Raw Output Summaries
-
-- `AC-1`: `PASS AC-1: 1180 lines, 26 fenced blocks, all required sections present`
-- `AC-2`: `PASS AC-2: 9/9 Einstein phases, 4/4 hypotheses, 9 repo citations, [] markers present`
-- `AC-3`: `PASS AC-3: 6 PoCs (PoC-1, PoC-2, PoC-3, PoC-4, PoC-5, PoC-6) with runnable commands & pass/fail thresholds`
-- `AC-4`: `PASS AC-4: 24 FRs, 16 NFRs, Android SDK + signing + distribution requirements complete`
-- `AC-5`: `PASS AC-5: Component hierarchies, data flows, and visual architecture diagrams present`
-- `AC-6`: `PASS AC-6: All 10 API contracts, TypeScript interfaces, and Android/CI config schemas present`
-- `AC-7`: `PASS AC-7: All 12 database, storage, cross-origin migration, and release manifest schemas present`
-- `AC-8`: `PASS AC-8: 9 milestones (M0, M1, M2, M3, M4, M5, M6, M7, M8), 36 atomic tasks (T-001..T-036)`
-- `AC-9`: `PASS AC-9: Host hardware limits, anti-OOM Gradle flags, CI/local strategy, and formal risk matrix present`
-- `AC-10`: `PASS AC-10: Zero unintended mutations to existing app source or prior plan documents`
-
-## Trace Check
-
-Command:
-```bash
-python3 scripts/loop/trace_check.py .loop/SPEC.md .loop/EVIDENCE.md 4e9f70e9fd2af019b552305ec724a1f51f8ed6e3 1aea3d3fa40f0726b91245fce2dfcada33b3422b
-```
-
-Exit code: `0`
-
-Output (saved to `.loop/out/trace_check.out`):
-```text
-TRACE-CHECK PASS: 10/10 AC covered
-```
+## Key CI evidence (`.loop/out/apk-build.log`)
+- `Build & Release Android APK` run `52734740020` on tag `v1.0.0`: completed success.
+- `Verifies`
+- `Verified using v2 scheme (APK Signature Scheme v2): true`
+- `Verified using v3 scheme (APK Signature Scheme v3): true`
+- `APK_BYTES=2650037`
+- `alMathurat-tracker_v1.apk: OK`
+- Release assets: `alMathurat-tracker_v1.apk` (2,650,037 B), `alMathurat-tracker_v1.apk.sha256` (92 B).
+- SHA-256: `084effbfe77314ff2cce6a0e2ad23ce3284ecd925e34e3d96c7575ef9f0a1d94`.
+- APK contents: 8 WOFF2 fonts, 0 `sw.js`/workbox, 0 native `.so`, CSP meta present, relative `../fonts/*.woff2` CSS URLs, zero `/alMathurat-tracker/` subpath text.
