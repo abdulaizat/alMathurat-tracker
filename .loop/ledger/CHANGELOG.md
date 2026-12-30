@@ -160,3 +160,14 @@
 - context index: .loop/context_index.tsv
 - restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T14:22:43
 - restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T14:22:43
+## Session unknown -> 2026-12-30T15:24:46
+- files changed: .loop/EVIDENCE.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md src/components/Recitation/RecitationCard.tsx src/components/Settings/PreferencesModal.tsx src/components/__tests__/PreferencesModal.test.tsx src/components/__tests__/RecitationCard.test.tsx src/i18n/strings.ts src/storage/backupService.ts src/storage/db.ts src/storage/migration.ts src/storage/repository.ts src/styles/global.css src/types/mathurat.ts 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T15:24:46 -> 2026-12-30T15:24:47
+- files changed: .loop/EVIDENCE.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md src/components/Recitation/RecitationCard.tsx src/components/Settings/PreferencesModal.tsx src/components/__tests__/PreferencesModal.test.tsx src/components/__tests__/RecitationCard.test.tsx src/i18n/strings.ts src/storage/backupService.ts src/storage/db.ts src/storage/migration.ts src/storage/repository.ts src/styles/global.css src/types/mathurat.ts .loop/session.lock 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T15:24:47
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T15:24:47
+## Session unknown -> 2026-12-30T15:33:54
+- files changed: .loop/EVIDENCE.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/TASKLIST.md 
+- context index: .loop/context_index.tsv

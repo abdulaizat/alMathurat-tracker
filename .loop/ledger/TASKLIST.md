@@ -81,4 +81,4 @@
 - [x] P-003: Add 2-mode toggle in PreferencesModal with Malay/English labels; keep strings.ts gzip < 4 KB.
 - [x] P-004: Add unit tests and run verify:all.
 - [x] P-005: Browser visual verification loop until pass; fix issues.
-- [ ] P-006: Commit, push, verify live deploy and live visual loop.
+- [x] P-006: Commit, push, verify live deploy and live visual loop.
