@@ -6,6 +6,8 @@ import { TopBar } from '../Header/TopBar';
 describe('TopBar', () => {
   beforeEach(() => {
     localStorage.clear();
+    // Pin slot so assertions are deterministic at any CI wall-clock time.
+    localStorage.setItem('nmc:v1:lastSlot', 'subuh');
   });
 
   it('renders slot, mode, BM|EN pill and status pills with ARIA states', async () => {
