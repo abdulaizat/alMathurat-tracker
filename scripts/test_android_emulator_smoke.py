@@ -235,6 +235,20 @@ TASK 9:
         self.assertEqual(res2["component"], "com.android.intentresolver/.ChooserActivity")
         self.assertEqual(res2["source"], "top_last")
 
+    def test_find_node_respects_viewport_min_y_and_max_y(self) -> None:
+        clipped_xml = """<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy rotation="0">
+  <node index="0" text="Import JSON" resource-id="" class="android.widget.Button"
+        package="io.github.abdulaizat.almathurat" content-desc="" clickable="true"
+        bounds="[459,2265][784,2394]" />
+</hierarchy>
+"""
+        nodes = smoke.parse_ui_nodes(clipped_xml)
+        self.assertIsNotNone(smoke.find_node(nodes, text_contains="Import JSON"))
+        self.assertIsNone(
+            smoke.find_node(nodes, text_contains="Import JSON", min_y=340, max_y=2180)
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
