@@ -122,7 +122,8 @@ export function getPreferences(): UserPreferences {
       schemaVersion: 2,
       translationLanguageMode:
         parsed.translationLanguageMode === 'ar-en' ? 'ar-en' : 'ar-ms',
-      themeMode: parsed.themeMode === 'dark' ? 'dark' : 'light'
+      themeMode: parsed.themeMode === 'dark' ? 'dark' : 'light',
+      translationPosition: parsed.translationPosition === 'inline' ? 'inline' : 'below'
     };
   } catch {
     return { ...DEFAULT_PREFERENCES };

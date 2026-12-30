@@ -212,5 +212,6 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   wakeLockEnabled: true,
   tapDebounceMs: 80,
   dayBoundaryMode: 'fajr_0430',
-  themeMode: 'light'
+  themeMode: 'light',
+  translationPosition: 'below'
 };

@@ -4,6 +4,7 @@ export type ArabicFontScale = 'sm' | 'md' | 'lg' | 'xl';
 export type TranslationLanguageMode = 'ar-ms' | 'ar-en';
 export type UiLocale = 'ms' | 'en';
 export type ThemeMode = 'light' | 'dark';
+export type TranslationPosition = 'below' | 'inline';
 
 export interface QuranAyah {
   number: number;
@@ -117,6 +118,7 @@ export interface UserPreferences {
   tapDebounceMs: number;
   dayBoundaryMode: 'fajr_0430' | 'midnight_0000';
   themeMode: ThemeMode;
+  translationPosition: TranslationPosition;
 }
 
 /** Legacy v1 preferences — retained only for deterministic v1 -> v2 migration. */

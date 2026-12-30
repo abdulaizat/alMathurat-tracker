@@ -34,9 +34,22 @@ export function RecitationCard({ item, slot, preferences }: Props): ReactNode {
   const translationLabel =
     view.translationLang === 'ms' ? t('labelTranslationMs', lang) : t('labelTranslationEn', lang);
   const ayahs = view.ayahs && view.ayahs.length > 0 ? view.ayahs : null;
+  const inlinePosition = preferences.translationPosition === 'inline';
+
+  const rumiBlock = preferences.showRumi ? (
+    <p className="translation-block" data-testid="rumi-text">
+      <span className="translation-label">{t('labelRumi', lang)}</span>
+      {view.rumi}
+    </p>
+  ) : null;
 
   return (
-    <article className="recitation-card reveal" style={{ ['--stagger-index' as string]: 1 }}>
+    <article
+      className="recitation-card reveal"
+      data-testid="recitation-card"
+      data-position={inlinePosition ? 'inline' : 'below'}
+      style={{ ['--stagger-index' as string]: 1 }}
+    >
       <div className="item-meta">
         <span className="item-chip">{t('itemNo', lang, { n: item.order + 1 })}</span>
         <span className="item-chip">{item.sourceRef}</span>
@@ -51,7 +64,49 @@ export function RecitationCard({ item, slot, preferences }: Props): ReactNode {
         {view.title}
       </h2>
 
-      {ayahs ? (
+      {ayahs && inlinePosition ? (
+        <div
+          className="arabic-text ayah-list ayah-inline"
+          dir="rtl"
+          lang="ar"
+          data-testid="arabic-text"
+          data-scale={preferences.arabicFontScale}
+        >
+          {ayahs.map((ayah) => (
+            <div className="ayah-pair" key={ayah.number}>
+              <p className="arabic-ayah" data-testid={`arabic-ayah-${ayah.number}`}>
+                {ayah.arabicUthmani}{' '}
+                <span
+                  className="ayah-number"
+                  aria-label={`${t('ayah', lang)} ${ayah.number}`}
+                  data-testid={`arabic-ayah-number-${ayah.number}`}
+                >
+                  {toArabicDigits(ayah.number)}
+                </span>
+              </p>
+              <div
+                className="translation-ayah"
+                lang={view.translationLang}
+                dir="ltr"
+                data-testid={`translation-ayah-${ayah.number}`}
+              >
+                <span
+                  className="ayah-number"
+                  aria-label={`${t('ayah', lang)} ${ayah.number}`}
+                  data-testid={`translation-ayah-number-${ayah.number}`}
+                >
+                  {ayah.number}
+                </span>
+                <span>
+                  {view.translationLang === 'ms'
+                    ? ayah.malayChildFriendly
+                    : ayah.englishChildFriendly}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : ayahs ? (
         <div
           className="arabic-text ayah-list"
           dir="rtl"
@@ -84,44 +139,41 @@ export function RecitationCard({ item, slot, preferences }: Props): ReactNode {
         </p>
       )}
 
-      {preferences.showRumi && (
-        <p className="translation-block" data-testid="rumi-text">
-          <span className="translation-label">{t('labelRumi', lang)}</span>
-          {view.rumi}
-        </p>
-      )}
+      {!inlinePosition && rumiBlock}
 
       {ayahs ? (
-        <div
-          className="translation-block quran-translation"
-          lang={view.translationLang}
-          data-testid="translation-text"
-        >
-          <span className="translation-label">{translationLabel}</span>
-          {ayahs.map((ayah) => (
-            <div
-              className="translation-ayah"
-              key={ayah.number}
-              data-testid={`translation-ayah-${ayah.number}`}
-            >
-              <span
-                className="ayah-number"
-                aria-label={`${t('ayah', lang)} ${ayah.number}`}
-                data-testid={`translation-ayah-number-${ayah.number}`}
+        !inlinePosition && (
+          <div
+            className="translation-block quran-translation"
+            lang={view.translationLang}
+            data-testid="translation-text"
+          >
+            <span className="translation-label">{translationLabel}</span>
+            {ayahs.map((ayah) => (
+              <div
+                className="translation-ayah"
+                key={ayah.number}
+                data-testid={`translation-ayah-${ayah.number}`}
               >
-                {ayah.number}
-              </span>
-              <span>
-                {view.translationLang === 'ms'
-                  ? ayah.malayChildFriendly
-                  : ayah.englishChildFriendly}
-              </span>
-            </div>
-          ))}
-        </div>
+                <span
+                  className="ayah-number"
+                  aria-label={`${t('ayah', lang)} ${ayah.number}`}
+                  data-testid={`translation-ayah-number-${ayah.number}`}
+                >
+                  {ayah.number}
+                </span>
+                <span>
+                  {view.translationLang === 'ms'
+                    ? ayah.malayChildFriendly
+                    : ayah.englishChildFriendly}
+                </span>
+              </div>
+            ))}
+          </div>
+        )
       ) : (
         <p
-          className="translation-block"
+          className={inlinePosition ? 'translation-block translation-inline' : 'translation-block'}
           lang={view.translationLang}
           data-testid="translation-text"
         >
@@ -129,6 +181,9 @@ export function RecitationCard({ item, slot, preferences }: Props): ReactNode {
           {view.translation}
         </p>
       )}
+
+      {inlinePosition && rumiBlock}
+
       {view.virtueTip && (
         <p className="virtue-tip" data-testid="virtue-tip">
           💡 {view.virtueTip}

@@ -106,4 +106,30 @@ describe('PreferencesModal', () => {
     await waitFor(() => expect(document.documentElement.getAttribute('data-theme')).toBe('dark'));
     expect(JSON.parse(localStorage.getItem('nmc:v1:prefs') || '{}').themeMode).toBe('dark');
   });
+
+  it('switches translation position mode and applies it to the recitation card', async () => {
+    render(<App />);
+    await screen.findByTestId('counter-button');
+    expect(screen.getByTestId('recitation-card')).toHaveAttribute('data-position', 'below');
+    fireEvent.click(screen.getByRole('button', { name: /Tetapan/ }));
+    await screen.findByTestId('preferences-modal');
+    const below = screen.getByTestId('pref-position-below');
+    const inline = screen.getByTestId('pref-position-inline');
+    expect(below).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(inline);
+    await waitFor(() =>
+      expect(screen.getByTestId('recitation-card')).toHaveAttribute('data-position', 'inline')
+    );
+    expect(inline).toHaveAttribute('aria-pressed', 'true');
+    expect(JSON.parse(localStorage.getItem('nmc:v1:prefs') || '{}').translationPosition).toBe(
+      'inline'
+    );
+    fireEvent.click(below);
+    await waitFor(() =>
+      expect(screen.getByTestId('recitation-card')).toHaveAttribute('data-position', 'below')
+    );
+    expect(JSON.parse(localStorage.getItem('nmc:v1:prefs') || '{}').translationPosition).toBe(
+      'below'
+    );
+  });
 });

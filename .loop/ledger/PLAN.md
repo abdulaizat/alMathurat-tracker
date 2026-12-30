@@ -47,3 +47,10 @@
 - Objective: Show the correct surah verse number for every Quran ayah in both the Arabic text and the Malay/English translation, including multi-ayah items; fix the missing Ar-Rum 26 verse so numbering matches the stated 17-26 range.
 - Deliverable: Per-ayah structured data (`ayahs`) for all 18 Quran items, numbered Arabic and translation rendering with accessible labels, tests, live deployment, and browser visual loop until pass.
 - Constraints: Keep aggregate content fields, backup schema v2, and i18n gzip < 4 KB; do not alter non-Quran items.
+
+# Feature request: translation positioning modes
+- Date/time: 2026-12-30T14:42:00+08:00
+- ID: PLAN-20261230-144200-TRANSLATION-POSITION
+- Objective: Add a saved 2-mode toggle for translation position. Mode 1 keeps the current layout (Arabic block, Rumi, then translation block). Mode 2 puts each translation directly below its Arabic line/ayah (Rumi moves below in this mode).
+- Deliverable: `translationPosition` preference (`below` default, `inline` alternate), settings 2-button toggle, inline paired Arabic+translation rendering for Quran ayahs and single-block items, CSS, tests, live deploy, browser visual loop until pass.
+- Constraints: Keep `src/i18n/strings.ts` gzipped under 4 KB, schema v2 compatibility, keep existing test ids and default behavior, no unrelated changes.

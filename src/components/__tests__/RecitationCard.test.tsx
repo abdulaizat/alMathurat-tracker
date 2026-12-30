@@ -95,4 +95,71 @@ describe('RecitationCard', () => {
     expect(screen.getByTestId('arabic-text').textContent).toContain('أَمْسَيْنَا');
     expect(screen.getByTestId('translation-text').textContent).toContain('Evening');
   });
+
+  it('keeps the current block layout by default and pairs each ayah translation inline when selected', () => {
+    const quranItem = ALL_ITEMS.find((entry) => entry.id === 'alm-03-baqarah-255-257')!;
+    const { rerender } = render(
+      <RecitationCard
+        item={quranItem}
+        slot="subuh"
+        preferences={prefs({ translationPosition: 'below', showRumi: true })}
+      />
+    );
+    expect(screen.getByTestId('recitation-card')).toHaveAttribute('data-position', 'below');
+    expect(screen.getByTestId('arabic-text')).not.toHaveClass('ayah-inline');
+    const arabicBlock = screen.getByTestId('arabic-text');
+    const rumiBlock = screen.getByTestId('rumi-text');
+    const translationBlock = screen.getByTestId('translation-text');
+    expect(
+      arabicBlock.compareDocumentPosition(rumiBlock) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      rumiBlock.compareDocumentPosition(translationBlock) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+
+    rerender(
+      <RecitationCard
+        item={quranItem}
+        slot="subuh"
+        preferences={prefs({ translationPosition: 'inline', showRumi: true })}
+      />
+    );
+    expect(screen.getByTestId('recitation-card')).toHaveAttribute('data-position', 'inline');
+    expect(screen.getByTestId('arabic-text')).toHaveClass('ayah-inline');
+    expect(screen.queryByTestId('translation-text')).toBeNull();
+    for (const number of [255, 256, 257]) {
+      const arabicAyah = screen.getByTestId(`arabic-ayah-${number}`);
+      const translationAyah = screen.getByTestId(`translation-ayah-${number}`);
+      expect(arabicAyah.parentElement).toBe(translationAyah.parentElement);
+      expect(translationAyah).toHaveAttribute('dir', 'ltr');
+      expect(translationAyah).toHaveAttribute('lang', 'ms');
+      expect(
+        arabicAyah.compareDocumentPosition(translationAyah) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+    }
+    expect(
+      screen.getByTestId('translation-ayah-257').compareDocumentPosition(rumiBlock) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
+  it('puts single-block translation directly below Arabic and above Rumi in inline mode', () => {
+    render(
+      <RecitationCard
+        item={item}
+        slot="subuh"
+        preferences={prefs({ translationPosition: 'inline', showRumi: true })}
+      />
+    );
+    const arabic = screen.getByTestId('arabic-text');
+    const translation = screen.getByTestId('translation-text');
+    const rumi = screen.getByTestId('rumi-text');
+    expect(translation).toHaveClass('translation-inline');
+    expect(
+      arabic.compareDocumentPosition(translation) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      translation.compareDocumentPosition(rumi) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
 });

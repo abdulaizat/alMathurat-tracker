@@ -89,7 +89,8 @@ function buildV2Preferences(raw: unknown): UserPreferences {
     schemaVersion: 2,
     translationLanguageMode:
       rawPrefs.translationLanguageMode === 'ar-en' ? 'ar-en' : 'ar-ms',
-    themeMode: rawPrefs.themeMode === 'dark' ? 'dark' : 'light'
+    themeMode: rawPrefs.themeMode === 'dark' ? 'dark' : 'light',
+    translationPosition: rawPrefs.translationPosition === 'inline' ? 'inline' : 'below'
   };
 }
 

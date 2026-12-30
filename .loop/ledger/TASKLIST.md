@@ -74,3 +74,11 @@
 - [x] A-003: Add dataset and component tests; run verify:all.
 - [x] A-004: Browser visual verification loop until pass; fix issues.
 - [x] A-005: Commit, push, verify live deploy and live visual loop.
+
+## Translation positioning modes (ID: TASK-20261230-144200-TRANSLATION-POSITION)
+- [x] P-001: Add translationPosition preference with default, storage sanitization, migration, and backup handling.
+- [x] P-002: Render inline translation mode in RecitationCard with paired Arabic ayah + translation rows and CSS.
+- [x] P-003: Add 2-mode toggle in PreferencesModal with Malay/English labels; keep strings.ts gzip < 4 KB.
+- [x] P-004: Add unit tests and run verify:all.
+- [x] P-005: Browser visual verification loop until pass; fix issues.
+- [ ] P-006: Commit, push, verify live deploy and live visual loop.

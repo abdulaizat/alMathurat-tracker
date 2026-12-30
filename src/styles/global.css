@@ -388,12 +388,45 @@ button {
   margin-top: 8px;
 }
 
-.quran-translation .translation-ayah .ayah-number {
+.quran-translation .translation-ayah .ayah-number,
+.ayah-inline .translation-ayah .ayah-number {
   min-width: 1.65rem;
   height: 1.65rem;
   padding: 0 0.35rem;
   font-size: 0.74rem;
   margin-top: 1px;
+}
+
+.arabic-text.ayah-inline {
+  gap: 12px;
+}
+
+.ayah-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border-card);
+}
+
+.ayah-pair:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.ayah-inline .translation-ayah {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  direction: ltr;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  background: var(--surface-muted);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
 }
 
 .translation-block {

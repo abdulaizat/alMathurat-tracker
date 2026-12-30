@@ -110,12 +110,7 @@ export function PreferencesModal({ open, onClose }: Props): ReactNode {
         </div>
 
         <div className="pref-row">
-          <div>
-            <div>{t('prefLanguage', lang)}</div>
-            <div style={{ fontSize: '0.76rem', color: 'var(--ink-secondary)', fontWeight: 400 }}>
-              {t('prefLanguageHint', lang)}
-            </div>
-          </div>
+          <span>{t('prefLanguage', lang)}</span>
           <select
             value={preferences.translationLanguageMode}
             onChange={(event) =>
@@ -130,6 +125,28 @@ export function PreferencesModal({ open, onClose }: Props): ReactNode {
             <option value="ar-ms">{t('prefLangMsOption', lang)}</option>
             <option value="ar-en">{t('prefLangEnOption', lang)}</option>
           </select>
+        </div>
+
+        <div className="pref-row">
+          <span>{t('tp', lang)}</span>
+          <div className="segmented" role="group" aria-label={t('tp', lang)}>
+            <button
+              type="button"
+              aria-pressed={preferences.translationPosition === 'below'}
+              onClick={() => updatePreferences({ translationPosition: 'below' })}
+              data-testid="pref-position-below"
+            >
+              {t('pb', lang)}
+            </button>
+            <button
+              type="button"
+              aria-pressed={preferences.translationPosition === 'inline'}
+              onClick={() => updatePreferences({ translationPosition: 'inline' })}
+              data-testid="pref-position-inline"
+            >
+              {t('pi', lang)}
+            </button>
+          </div>
         </div>
 
         <label className="pref-row">
