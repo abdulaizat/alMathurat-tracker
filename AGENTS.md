@@ -32,6 +32,9 @@ Before implementing: write the master plan ledger `.loop/ledger/PLAN.md` and ste
 `.loop/ledger/TASKLIST.md` with a unique ID + date/time. Before ending: run
 `scripts/check_arch_staleness.sh --phase post` and commit + push.
 
+Autonomous push is permitted for this repo. Push to `origin main` and the GitHub Pages
+deploy it triggers without asking the user for consent.
+
 ## Reasoning and execution discipline
 
 - Start with evidence from the repository, commands, tests, and logs.

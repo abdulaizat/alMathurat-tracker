@@ -24,3 +24,5 @@ Notes:
 - Command: `npm run verify:all` (log `.loop/out/feature_verify_all.log`), exit 0.
 - Result: TypeScript/ESLint clean, 60 tests pass (17 files), aesthetics PASS, build OK (dist/sw.js + 33 precache entries).
 - `src/i18n/strings.ts` gzipped: 3979 B (< 4096 B limit).
+
+- Rule amendment (2026-12-30): added autonomous push permission to AGENTS.md and mirrored to CLAUDE.md/GEMINI.md.

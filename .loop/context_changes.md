@@ -655,3 +655,6 @@
 - src/components/__tests__/TopBar.test.tsx changed (pre-session 2026-12-30T12:12:19)
 - src/i18n/strings.ts changed (pre-session 2026-12-30T12:12:19)
 - src/styles/global.css changed (pre-session 2026-12-30T12:12:19)
+- AGENTS.md changed (pre-session 2026-12-30T12:14:20)
+- CLAUDE.md changed (pre-session 2026-12-30T12:14:20)
+- GEMINI.md changed (pre-session 2026-12-30T12:14:20)

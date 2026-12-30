@@ -125,3 +125,11 @@
 - context index: .loop/context_index.tsv
 - restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T12:12:20
 - restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T12:12:20
+## Session unknown -> 2026-12-30T12:14:19
+- files changed: .loop/EVIDENCE.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md AGENTS.md CLAUDE.md GEMINI.md 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T12:14:20 -> 2026-12-30T12:14:20
+- files changed: .loop/EVIDENCE.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md AGENTS.md CLAUDE.md GEMINI.md .loop/session.lock 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T12:14:20
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T12:14:21

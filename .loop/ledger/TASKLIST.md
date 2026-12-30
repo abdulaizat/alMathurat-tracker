@@ -47,3 +47,5 @@
 - [x] F-002: Replace 30-day rolling grid with monthly calendar (month navigation, weekday labels, today and selected day styles).
 - [x] F-003: Add selected-day detail showing Subuh/Asar status.
 - [x] F-004: Add/update tests and run verify:all + i18n size check (PASS; strings.ts 3979 B gz < 4 KB).
+
+- Rule amendment: AGENTS.md/CLAUDE.md/GEMINI.md now permit autonomous push to origin main and the triggered GitHub Pages deploy without asking consent. Mirrored with scripts/sync_context_mirror.sh.
