@@ -13,7 +13,7 @@
 | T-026 PWA | `ls -la dist/sw.js dist/manifest.webmanifest` | 0 | PASS (33 precache entries) | .loop/out/impl_verify_final.log |
 | T-027 smoke | `bash scripts/preview_local.sh --smoke` | 0 | PASS (`SMOKE PASS http=200 base=/alMathurat-tracker/`) | .loop/out/impl_verify_final.log |
 | T-030 workflow | `python3 -c "import yaml; yaml.safe_load(open('.github/workflows/deploy-pages.yml'))"` | 0 | PASS | yaml ok |
-| T-032 live | `curl -sI https://abdulaizat.github.io/alMathurat-tracker/` | 0 | FAIL (HTTP 404, not deployed) | shell output |
+| T-032 live | `curl -sI https://abdulaizat.github.io/alMathurat-tracker/` | 0 | PENDING re-deploy after repo rename to alMathurat-tracker | shell output |
 
 Notes:
 - Node 18.19.1 needs `--experimental-global-webcrypto` in `NODE_OPTIONS` for `vite-plugin-pwa`'s Workbox bundler (serialize-javascript uses global `crypto`). All package scripts include it.
