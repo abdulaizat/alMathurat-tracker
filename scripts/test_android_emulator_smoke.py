@@ -187,6 +187,32 @@ class TestAndroidEmulatorSmoke(unittest.TestCase):
         app_nodes = smoke.parse_ui_nodes(SAMPLE_XML)
         self.assertFalse(smoke.is_system_anr_dialog(app_nodes))
 
+    def test_find_node_excludes_webview_root(self) -> None:
+        webview_xml = """<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy rotation="0">
+  <node index="0" text="NurMathurat Ceria — Al-Mathurat Tracker" resource-id=""
+        class="android.webkit.WebView" package="io.github.abdulaizat.almathurat"
+        content-desc="" clickable="false" bounds="[0,0][1080,2400]">
+    <node index="0" text="NurMathurat Ceria" resource-id=""
+          class="android.widget.TextView" package="io.github.abdulaizat.almathurat"
+          content-desc="" clickable="false" bounds="[183,199][1042,262]" />
+  </node>
+</hierarchy>
+"""
+        nodes = smoke.parse_ui_nodes(webview_xml)
+        header = smoke.find_node(
+            nodes,
+            text_contains="NurMathurat Ceria",
+            exclude_cls="android.webkit.WebView",
+        )
+        self.assertIsNotNone(header)
+        assert header is not None
+        self.assertEqual(header["class"], "android.widget.TextView")
+        self.assertEqual(header["bounds"], (183, 199, 1042, 262))
+        insets = smoke.check_edge_to_edge_insets(header["bounds"], status_bar_height=128)
+        self.assertTrue(insets["pass"])
+        self.assertEqual(insets["top_clearance_px"], 71)
+
 
 if __name__ == "__main__":
     unittest.main()
