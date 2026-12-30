@@ -171,3 +171,6 @@
 ## Session unknown -> 2026-12-30T15:33:54
 - files changed: .loop/EVIDENCE.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/TASKLIST.md 
 - context index: .loop/context_index.tsv
+## Session 2026-12-30T17:41:38 -> 2026-12-30T17:58:54
+- files changed: .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md .loop/lessons.jsonl .loop/CORRECTION.md .loop/RESPONSE.md .loop/session.lock 
+- context index: .loop/context_index.tsv
