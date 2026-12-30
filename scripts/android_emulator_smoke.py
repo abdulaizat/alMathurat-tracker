@@ -1145,10 +1145,11 @@ def verify_t035_airplane_mode(adb: AdbDriver) -> dict[str, Any]:
     # Level 2: Open Istiqamah (#/progress) -> Back returns to Tracker (#/)
     adb.scroll_to_top(steps=2)
     _, nodes = adb.dump_ui()
-    prog_btn = find_node(
-        nodes, text_contains="Istiqamah", exclude_cls="android.webkit.WebView", min_y=120, max_y=2200
-    ) or find_node(
-        nodes, text_contains="Progress", exclude_cls="android.webkit.WebView", min_y=120, max_y=2200
+    prog_btn = (
+        find_node(nodes, exact_text="Istiqamah", cls="android.widget.Button", min_y=120, max_y=2200)
+        or find_node(nodes, exact_text="Progress", cls="android.widget.Button", min_y=120, max_y=2200)
+        or find_node(nodes, exact_text="Istiqamah", exclude_cls="android.webkit.WebView", min_y=120, max_y=2200)
+        or find_node(nodes, exact_text="Progress", exclude_cls="android.webkit.WebView", min_y=120, max_y=2200)
     )
     if prog_btn:
         adb.tap_node(prog_btn, settle=1.5)
@@ -1212,8 +1213,11 @@ def verify_t035_airplane_mode(adb: AdbDriver) -> dict[str, Any]:
     adb.scroll_to_top(steps=3)
     _collapse_wirid_drawer_if_expanded(adb)
     ext_node = None
-    ext_re = re.compile(r"Tanzil\.net|Quran\.com|islam\.gov\.my|GitHub|Sumber", re.IGNORECASE)
-    for _ in range(13):
+    ext_re = re.compile(
+        r"^(?:Quran\.com \(CC-BY\)|Sumber Teks Al-Quran|Kod Sumber & Maklum Balas|Source Code & Feedback|Uthmani Quran Text)",
+        re.IGNORECASE,
+    )
+    for step in range(17):
         _, e_nodes = adb.dump_ui()
         ext_node = find_node(
             e_nodes,
@@ -1224,8 +1228,9 @@ def verify_t035_airplane_mode(adb: AdbDriver) -> dict[str, Any]:
         )
         if ext_node is not None:
             break
-        adb.swipe(540, 1900, 540, 500, 260)
-        time.sleep(0.45)
+        if step < 16:
+            adb.swipe(540, 1900, 540, 500, 260)
+            time.sleep(0.45)
 
     opened_external = False
     returned_to_app = False
