@@ -33,3 +33,47 @@
 ## Session unknown -> 2026-12-30T09:14:31
 - files changed: .agents/agents/implementer.md .claude/agents/implementer.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/TASKLIST.md scripts/loop/__pycache__/loop_core.cpython-312.pyc scripts/loop/loop_core.py scripts/score_octa_harness.sh .loop/EVIDENCE.review.md 
 - context index: .loop/context_index.tsv
+## Session 2026-12-30T09:20:41 -> 2026-12-30T09:20:42
+- files changed: .loop/context_changes.md .loop/context_index.tsv .loop/session.lock 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T09:20:46
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T09:20:49
+## Session 2026-12-30T09:21:03 -> 2026-12-30T09:21:04
+- files changed: .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/out/ .loop/session.lock 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T09:21:09
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T09:21:13
+## Session 2026-12-30T09:33:13 -> 2026-12-30T09:33:13
+- files changed: .agents/agents/STACK.md .agents/agents/advisor.md .agents/agents/explorer.md .agents/agents/general-purpose.md .agents/agents/implementer.md .agents/agents/orchestrator.md .agents/agents/planner.md .agents/agents/reviewer.md .agents/agents/tester.md .loop/PHASE_GATE.md .loop/backups/LATEST .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md docs/harness/DESIGNS.md docs/harness/HARNESS_PLAN_28.md docs/harness/LOOP.md docs/harness/PROOFS_OF_CONCEPT.md docs/harness/REQUIREMENTS.md scripts/auto_commit_push.sh scripts/backup_ledger.sh scripts/check_arch_staleness.sh scripts/einstein_workflow.py scripts/gate_antigravity_agents.py scripts/gate_octa_cli_agents.py scripts/loop/__pycache__/loop_core.cpython-312.pyc scripts/loop/loop_core.py scripts/mailbox.py scripts/restore_from_ledger.sh scripts/rsi_loop.py scripts/score_octa_harness.sh .agents/agents/explore.md .loop/INTENT.md .loop/SPEC.md .loop/STATE .loop/backups/20261230-092910/ .loop/decisions.tsv .loop/out/ .loop/session.lock scripts/avo/__pycache__/ scripts/verify_agy_transcript.py 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T09:33:14 -> 2026-12-30T09:33:14
+- files changed: .agents/agents/STACK.md .agents/agents/advisor.md .agents/agents/explorer.md .agents/agents/general-purpose.md .agents/agents/implementer.md .agents/agents/orchestrator.md .agents/agents/planner.md .agents/agents/reviewer.md .agents/agents/tester.md .loop/PHASE_GATE.md .loop/backups/LATEST .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md docs/harness/DESIGNS.md docs/harness/HARNESS_PLAN_28.md docs/harness/LOOP.md docs/harness/PROOFS_OF_CONCEPT.md docs/harness/REQUIREMENTS.md scripts/auto_commit_push.sh scripts/backup_ledger.sh scripts/check_arch_staleness.sh scripts/einstein_workflow.py scripts/gate_antigravity_agents.py scripts/gate_octa_cli_agents.py scripts/loop/__pycache__/loop_core.cpython-312.pyc scripts/loop/loop_core.py scripts/mailbox.py scripts/restore_from_ledger.sh scripts/rsi_loop.py scripts/score_octa_harness.sh .agents/agents/explore.md .loop/INTENT.md .loop/SPEC.md .loop/STATE .loop/backups/20261230-092910/ .loop/decisions.tsv .loop/out/ .loop/session.lock scripts/avo/__pycache__/ scripts/verify_agy_transcript.py 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T09:33:15
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T09:33:15
+## Session 2026-12-30T09:33:17 -> 2026-12-30T09:33:17
+- files changed: .agents/agents/STACK.md .agents/agents/advisor.md .agents/agents/explorer.md .agents/agents/general-purpose.md .agents/agents/implementer.md .agents/agents/orchestrator.md .agents/agents/planner.md .agents/agents/reviewer.md .agents/agents/tester.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md docs/harness/DESIGNS.md docs/harness/HARNESS_PLAN_28.md docs/harness/LOOP.md docs/harness/PROOFS_OF_CONCEPT.md docs/harness/REQUIREMENTS.md scripts/auto_commit_push.sh scripts/backup_ledger.sh scripts/check_arch_staleness.sh scripts/einstein_workflow.py scripts/gate_antigravity_agents.py scripts/gate_octa_cli_agents.py scripts/loop/__pycache__/loop_core.cpython-312.pyc scripts/loop/loop_core.py scripts/mailbox.py scripts/restore_from_ledger.sh scripts/rsi_loop.py scripts/score_octa_harness.sh .agents/agents/explore.md .loop/INTENT.md .loop/SPEC.md .loop/STATE .loop/backups/20261230-092910/ .loop/decisions.tsv .loop/out/ .loop/session.lock scripts/avo/__pycache__/ scripts/verify_agy_transcript.py 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T09:33:18
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T09:33:18
+## Session 2026-12-30T09:35:54 -> 2026-12-30T09:35:54
+- files changed: .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md scripts/loop/__pycache__/loop_core.cpython-312.pyc .loop/INTENT.md .loop/SPEC.md .loop/STATE .loop/backups/20261230-092910/ .loop/decisions.tsv .loop/out/ .loop/session.lock scripts/avo/__pycache__/ 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T09:35:59 -> 2026-12-30T09:35:59
+- files changed: .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md scripts/loop/__pycache__/loop_core.cpython-312.pyc .loop/INTENT.md .loop/SPEC.md .loop/STATE .loop/backups/20261230-092910/ .loop/decisions.tsv .loop/out/ .loop/session.lock scripts/avo/__pycache__/ 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T09:36:00
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T09:36:00
+## Session 2026-12-30T09:36:02 -> 2026-12-30T09:36:02
+- files changed: .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md scripts/loop/__pycache__/loop_core.cpython-312.pyc .loop/INTENT.md .loop/SPEC.md .loop/STATE .loop/backups/20261230-092910/ .loop/decisions.tsv .loop/out/ .loop/session.lock scripts/avo/__pycache__/ 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T09:36:02
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T09:36:03
+## Session unknown -> 2026-12-30T09:39:54
+- files changed: .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md scripts/loop/__pycache__/loop_core.cpython-312.pyc .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/STATE .loop/backups/20261230-092910/ .loop/decisions.tsv .loop/lessons.jsonl .loop/out/ scripts/avo/__pycache__/ 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T09:39:54 -> 2026-12-30T09:39:54
+- files changed: .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md scripts/loop/__pycache__/loop_core.cpython-312.pyc .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/STATE .loop/backups/20261230-092910/ .loop/decisions.tsv .loop/lessons.jsonl .loop/out/ .loop/session.lock scripts/avo/__pycache__/ 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T09:39:55
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T09:39:55

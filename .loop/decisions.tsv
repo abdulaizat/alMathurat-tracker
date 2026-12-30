@@ -1,0 +1,2 @@
+round	tier	decision	why	evidence_path	result	finding_signatures
+1	E0	PASS	All 8 ACs + 28/28 harness probes + live AGY transcripts verified	.loop/EVIDENCE.md	PASS	NONE
