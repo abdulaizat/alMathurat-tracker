@@ -23,6 +23,8 @@ describe('TopBar', () => {
     expect(screen.getByTestId('lang-ms')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('brand-tagline').textContent).toContain('Pagi Subuh');
     expect(screen.getByTestId('today-date').textContent?.length).toBeGreaterThan(5);
+    expect(screen.getByTestId('live-clock').textContent).toMatch(/\d{2}:\d{2}:\d{2}/);
+    expect(screen.getByTestId('brand-mark').querySelector('svg')).not.toBeNull();
     expect(screen.getByTestId('pill-subuh').textContent).toContain('Belum');
   });
 

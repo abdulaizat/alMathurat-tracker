@@ -133,6 +133,17 @@ button {
   box-shadow: 0 4px 0 var(--brand-primary-shadow);
 }
 
+.brand-mark-icon {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.live-clock {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
 .brand-title {
   font-family: var(--font-display);
   font-weight: 700;

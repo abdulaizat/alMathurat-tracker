@@ -133,3 +133,12 @@
 - context index: .loop/context_index.tsv
 - restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T12:14:20
 - restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T12:14:21
+- Added live local clock with seconds in the header; replaced the 4-point star with a crescent moon and 5-point star in favicon, PWA icons, and brand mark.
+## Session unknown -> 2026-12-30T12:22:52
+- files changed: .loop/EVIDENCE.md .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md public/favicon.svg public/icons/apple-touch-icon.png public/icons/icon-192.png public/icons/icon-512.png public/icons/icon-maskable-512.png src/components/Header/TopBar.tsx src/components/__tests__/TopBar.test.tsx src/styles/global.css 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T12:22:53 -> 2026-12-30T12:22:53
+- files changed: .loop/EVIDENCE.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md public/favicon.svg public/icons/apple-touch-icon.png public/icons/icon-192.png public/icons/icon-512.png public/icons/icon-maskable-512.png src/components/Header/TopBar.tsx src/components/__tests__/TopBar.test.tsx src/styles/global.css .loop/session.lock 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T12:22:54
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T12:22:54

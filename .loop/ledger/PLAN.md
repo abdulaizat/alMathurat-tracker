@@ -23,3 +23,11 @@
 - Objective: Add a visible localized date in the header and upgrade the Istiqamah calendar to a full monthly calendar with month navigation, today highlight, and selected-day Subuh/Asar status view.
 - Deliverable: `TopBar` today date, `IstiqamahCalendar` month grid + navigation + day detail, matching CSS, updated tests, no change to stored data schema.
 - Constraints: Keep `src/i18n/strings.ts` gzipped under 4 KB (reuse existing strings, use Intl for month/weekday names).
+
+
+# Feature request: live clock and moon-star app icon
+- Date/time: 2026-12-30T12:28:00+08:00
+- ID: PLAN-20261230-122800-CLOCK-ICON
+- Objective: Add a live local time clock with seconds in the header, and replace the cross-like 4-point star icon with a crescent moon and 5-point star icon in the favicon, PWA icons, and brand mark.
+- Deliverable: `TopBar` live clock (`data-testid="live-clock"`), new crescent+star brand mark, regenerated `public/favicon.svg`, `public/icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, matching tests.
+- Constraints: Keep `src/i18n/strings.ts` gzipped under 4 KB (no new strings needed), no data schema change.

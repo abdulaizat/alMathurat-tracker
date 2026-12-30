@@ -49,3 +49,10 @@
 - [x] F-004: Add/update tests and run verify:all + i18n size check (PASS; strings.ts 3979 B gz < 4 KB).
 
 - Rule amendment: AGENTS.md/CLAUDE.md/GEMINI.md now permit autonomous push to origin main and the triggered GitHub Pages deploy without asking consent. Mirrored with scripts/sync_context_mirror.sh.
+
+
+## Live clock and moon-star icon (ID: TASK-20261230-122800-CLOCK-ICON)
+- [x] C-001: Add live local time clock with seconds in TopBar, localized, updates every second.
+- [x] C-002: Replace TopBar brand mark with crescent moon and 5-point star SVG.
+- [x] C-003: Replace favicon.svg and all PNG app icons with crescent moon and star design.
+- [x] C-004: Update tests, run verify:all, commit, push, and verify live deploy.

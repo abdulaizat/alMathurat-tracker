@@ -26,3 +26,8 @@ Notes:
 - `src/i18n/strings.ts` gzipped: 3979 B (< 4096 B limit).
 
 - Rule amendment (2026-12-30): added autonomous push permission to AGENTS.md and mirrored to CLAUDE.md/GEMINI.md.
+
+## Live clock and moon-star icon (ID: TASK-20261230-122800-CLOCK-ICON)
+- Command: `npm run verify:all` (log `.loop/out/clock_icon_verify_all.log`), exit 0.
+- Result: TypeScript/ESLint clean, 60 tests in 16 files pass, aesthetics PASS, build OK (dist/sw.js + 33 precache entries).
+- Icons: `public/favicon.svg` and `public/icons/{icon-192,icon-512,icon-maskable-512,apple-touch-icon}.png` regenerated with crescent moon + 5-point star; visually checked `icon-512.png` and `icon-maskable-512.png`.

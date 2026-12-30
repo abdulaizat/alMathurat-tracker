@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTracker } from '../../context/TrackerContext';
 import { DailyStatusPills } from './DailyStatusPills';
 import { getUiLocale, t } from '../../i18n/i18n';
@@ -23,11 +23,35 @@ export function TopBar({ view, onNavigate, onOpenSettings }: Props): ReactNode {
     month: 'long',
     year: 'numeric'
   }).format(parseDateKey(dateKey));
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const clockLabel = new Intl.DateTimeFormat(localeTag, {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23'
+  }).format(now);
   return (
     <header className="topbar reveal" style={{ ['--stagger-index' as string]: 0 }}>
       <div className="brand">
-        <div className="brand-mark" aria-hidden="true">
-          ✦
+        <div className="brand-mark" aria-hidden="true" data-testid="brand-mark">
+          <svg className="brand-mark-icon" viewBox="0 0 64 64" focusable="false">
+            <defs>
+              <mask id="nmc-brand-crescent">
+                <rect width="64" height="64" fill="#000" />
+                <circle cx="29" cy="35" r="17" fill="#fff" />
+                <circle cx="38" cy="28" r="14" fill="#000" />
+              </mask>
+            </defs>
+            <rect width="64" height="64" fill="#FFF6DC" mask="url(#nmc-brand-crescent)" />
+            <path
+              d="M46 10.5L47.88 15.41L53.13 15.68L49.04 18.99L50.41 24.07L46 21.2L41.59 24.07L42.96 18.99L38.87 15.68L44.12 15.41Z"
+              fill="#FFF6DC"
+            />
+          </svg>
         </div>
         <div>
           <h1 className="brand-title">NurMathurat Ceria</h1>
@@ -36,6 +60,10 @@ export function TopBar({ view, onNavigate, onOpenSettings }: Props): ReactNode {
           </p>
           <p className="today-date" data-testid="today-date">
             {todayLabel}
+            {' · '}
+            <time className="live-clock" data-testid="live-clock" dateTime={now.toISOString()}>
+              {clockLabel}
+            </time>
           </p>
         </div>
       </div>
