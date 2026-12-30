@@ -5,11 +5,19 @@ export type TranslationLanguageMode = 'ar-ms' | 'ar-en';
 export type UiLocale = 'ms' | 'en';
 export type ThemeMode = 'light' | 'dark';
 
+export interface QuranAyah {
+  number: number;
+  arabicUthmani: string;
+  malayChildFriendly: string;
+  englishChildFriendly: string;
+}
+
 export interface SlotLocalizedText {
   arabicUthmani: string;
   rumi: string;
   malayChildFriendly: string;
   englishChildFriendly: string;
+  ayahs?: QuranAyah[];
 }
 
 export interface ResolvedItemView {
@@ -19,6 +27,7 @@ export interface ResolvedItemView {
   rumi: string;
   translation: string;
   translationLang: UiLocale;
+  ayahs?: QuranAyah[];
   virtueTip?: string;
 }
 

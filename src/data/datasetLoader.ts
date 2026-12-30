@@ -43,6 +43,7 @@ export function resolveItemContent(
     rumi: text.rumi,
     translation: locale === 'ms' ? text.malayChildFriendly : text.englishChildFriendly,
     translationLang: locale,
+    ayahs: text.ayahs,
     virtueTip: locale === 'ms' ? item.virtueTipMalay : item.virtueTipEnglish
   };
 }

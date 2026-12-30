@@ -151,3 +151,12 @@
 - context index: .loop/context_index.tsv
 - restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T13:50:01
 - restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T13:50:01
+- Added surah verse numbers to all Quran ayat in Arabic and translation, restored Ar-Rum verse 26, and added per-ayah structured Quran data and tests.
+## Session unknown -> 2026-12-30T14:22:42
+- files changed: .loop/EVIDENCE.md .loop/backups/LATEST .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md src/components/Recitation/RecitationCard.tsx src/components/__tests__/RecitationCard.test.tsx src/data/__tests__/datasetIntegrity.test.ts src/data/alMathurat.v1.json src/data/datasetLoader.ts src/i18n/strings.ts src/styles/global.css src/types/mathurat.ts 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T14:22:42 -> 2026-12-30T14:22:43
+- files changed: .loop/EVIDENCE.md .loop/backups/LATEST .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md src/components/Recitation/RecitationCard.tsx src/components/__tests__/RecitationCard.test.tsx src/data/__tests__/datasetIntegrity.test.ts src/data/alMathurat.v1.json src/data/datasetLoader.ts src/i18n/strings.ts src/styles/global.css src/types/mathurat.ts .loop/session.lock 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T14:22:43
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T14:22:43

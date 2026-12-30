@@ -346,6 +346,56 @@ button {
   margin: 0;
 }
 
+.arabic-text.ayah-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.arabic-ayah {
+  margin: 0;
+}
+
+.ayah-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--brand-accent);
+  background: var(--brand-accent-soft);
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+
+.arabic-ayah .ayah-number {
+  margin-inline-start: 10px;
+  vertical-align: middle;
+  font-size: 0.95rem;
+}
+
+.quran-translation .translation-ayah {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.quran-translation .translation-ayah .ayah-number {
+  min-width: 1.65rem;
+  height: 1.65rem;
+  padding: 0 0.35rem;
+  font-size: 0.74rem;
+  margin-top: 1px;
+}
+
 .translation-block {
   margin: 0;
   padding: 10px 12px;

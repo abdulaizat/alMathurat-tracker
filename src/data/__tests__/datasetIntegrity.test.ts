@@ -82,6 +82,61 @@ describe('dataset integrity (PoC-2)', () => {
     expect(ms.rumi).toBe(en.rumi);
   });
 
+  it('every Quran item has numbered ayahs matching sourceRef and complete translations', () => {
+    const parseVerseNumbers = (sourceRef: string): number[] => {
+      const rangeText = sourceRef.split(':')[1]?.trim() ?? '';
+      const numbers: number[] = [];
+      for (const part of rangeText.split(',')) {
+        const match = part.trim().match(/^(\d+)(?:-(\d+))?$/);
+        expect(match, `${sourceRef} segment ${part}`).not.toBeNull();
+        if (!match) continue;
+        const start = Number(match[1]);
+        const end = match[2] ? Number(match[2]) : start;
+        for (let n = start; n <= end; n += 1) numbers.push(n);
+      }
+      return numbers;
+    };
+
+    const quranItems = ALL_ITEMS.filter((item) => item.category === 'quran');
+    expect(quranItems).toHaveLength(18);
+    for (const item of quranItems) {
+      const ayahs = item.content.ayahs;
+      expect(ayahs, `${item.id} ayahs`).toBeDefined();
+      if (!ayahs) continue;
+      const expectedNumbers = parseVerseNumbers(item.sourceRef);
+      expect(ayahs.map((ayah) => ayah.number), `${item.id} numbers`).toEqual(expectedNumbers);
+      for (const ayah of ayahs) {
+        expect(ayah.arabicUthmani.length, `${item.id} ${ayah.number} arabic`).toBeGreaterThan(0);
+        expect(ayah.arabicUthmani, `${item.id} ${ayah.number} separator`).not.toContain('۝');
+        expect(ayah.malayChildFriendly.length, `${item.id} ${ayah.number} ms`).toBeGreaterThan(0);
+        expect(ayah.englishChildFriendly.length, `${item.id} ${ayah.number} en`).toBeGreaterThan(0);
+      }
+      expect(ayahs.map((ayah) => ayah.arabicUthmani).join(' ۝ ')).toBe(item.content.arabicUthmani);
+      expect(ayahs.map((ayah) => ayah.malayChildFriendly).join(' ')).toBe(
+        item.content.malayChildFriendly
+      );
+      expect(ayahs.map((ayah) => ayah.englishChildFriendly).join(' ')).toBe(
+        item.content.englishChildFriendly
+      );
+    }
+    const nonQuranWithAyahs = ALL_ITEMS.filter(
+      (item) => item.category !== 'quran' && item.content.ayahs !== undefined
+    );
+    expect(nonQuranWithAyahs).toHaveLength(0);
+  });
+
+  it('restores Ar-Rum verse 26 so the numbered range 17-26 is complete', () => {
+    const rum = ALL_ITEMS.find((item) => item.id === 'alm-09-rum');
+    expect(rum?.content.ayahs?.map((ayah) => ayah.number)).toEqual(
+      Array.from({ length: 10 }, (_, index) => 17 + index)
+    );
+    const last = rum?.content.ayahs?.[9];
+    expect(last?.number).toBe(26);
+    expect(last?.arabicUthmani).toContain('قَانِتُونَ');
+    expect(last?.malayChildFriendly).toContain('patuh');
+    expect(last?.englishChildFriendly).toContain('obey');
+  });
+
   it('defaults slot by local wall clock', () => {
     expect(getDefaultSlot(4, 30)).toBe('subuh');
     expect(getDefaultSlot(14, 59)).toBe('subuh');

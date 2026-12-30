@@ -14,6 +14,12 @@ interface Props {
   preferences: UserPreferences;
 }
 
+const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+function toArabicDigits(value: number): string {
+  return String(value).replace(/\d/g, (digit) => ARABIC_DIGITS[Number(digit)]);
+}
+
 export function RecitationCard({ item, slot, preferences }: Props): ReactNode {
   const lang: TranslationLanguageMode = preferences.translationLanguageMode;
   const view = resolveItemContent(item, slot, lang);
@@ -27,6 +33,7 @@ export function RecitationCard({ item, slot, preferences }: Props): ReactNode {
           : t('chipDoa', lang);
   const translationLabel =
     view.translationLang === 'ms' ? t('labelTranslationMs', lang) : t('labelTranslationEn', lang);
+  const ayahs = view.ayahs && view.ayahs.length > 0 ? view.ayahs : null;
 
   return (
     <article className="recitation-card reveal" style={{ ['--stagger-index' as string]: 1 }}>
@@ -44,15 +51,38 @@ export function RecitationCard({ item, slot, preferences }: Props): ReactNode {
         {view.title}
       </h2>
 
-      <p
-        className="arabic-text"
-        dir="rtl"
-        lang="ar"
-        data-testid="arabic-text"
-        data-scale={preferences.arabicFontScale}
-      >
-        {view.arabicUthmani}
-      </p>
+      {ayahs ? (
+        <div
+          className="arabic-text ayah-list"
+          dir="rtl"
+          lang="ar"
+          data-testid="arabic-text"
+          data-scale={preferences.arabicFontScale}
+        >
+          {ayahs.map((ayah) => (
+            <p className="arabic-ayah" key={ayah.number} data-testid={`arabic-ayah-${ayah.number}`}>
+              {ayah.arabicUthmani}{' '}
+              <span
+                className="ayah-number"
+                aria-label={`${t('ayah', lang)} ${ayah.number}`}
+                data-testid={`arabic-ayah-number-${ayah.number}`}
+              >
+                {toArabicDigits(ayah.number)}
+              </span>
+            </p>
+          ))}
+        </div>
+      ) : (
+        <p
+          className="arabic-text"
+          dir="rtl"
+          lang="ar"
+          data-testid="arabic-text"
+          data-scale={preferences.arabicFontScale}
+        >
+          {view.arabicUthmani}
+        </p>
+      )}
 
       {preferences.showRumi && (
         <p className="translation-block" data-testid="rumi-text">
@@ -60,14 +90,45 @@ export function RecitationCard({ item, slot, preferences }: Props): ReactNode {
           {view.rumi}
         </p>
       )}
-      <p
-        className="translation-block"
-        lang={view.translationLang}
-        data-testid="translation-text"
-      >
-        <span className="translation-label">{translationLabel}</span>
-        {view.translation}
-      </p>
+
+      {ayahs ? (
+        <div
+          className="translation-block quran-translation"
+          lang={view.translationLang}
+          data-testid="translation-text"
+        >
+          <span className="translation-label">{translationLabel}</span>
+          {ayahs.map((ayah) => (
+            <div
+              className="translation-ayah"
+              key={ayah.number}
+              data-testid={`translation-ayah-${ayah.number}`}
+            >
+              <span
+                className="ayah-number"
+                aria-label={`${t('ayah', lang)} ${ayah.number}`}
+                data-testid={`translation-ayah-number-${ayah.number}`}
+              >
+                {ayah.number}
+              </span>
+              <span>
+                {view.translationLang === 'ms'
+                  ? ayah.malayChildFriendly
+                  : ayah.englishChildFriendly}
+              </span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p
+          className="translation-block"
+          lang={view.translationLang}
+          data-testid="translation-text"
+        >
+          <span className="translation-label">{translationLabel}</span>
+          {view.translation}
+        </p>
+      )}
       {view.virtueTip && (
         <p className="virtue-tip" data-testid="virtue-tip">
           💡 {view.virtueTip}

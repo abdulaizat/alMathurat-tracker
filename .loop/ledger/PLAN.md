@@ -39,3 +39,11 @@
 - Objective: Add user-selectable light and dark display modes, persisted with preferences, applied to all slot themes, and verified visually in a real browser on desktop and mobile until all checks pass.
 - Deliverable: `themeMode` preference (default light), top-bar and settings controls, dark token palettes for Subuh and Asar, theme-aware atmospheric/footer/contrast CSS, tests, live deployment, and browser screenshot verification loop.
 - Constraints: Keep `src/i18n/strings.ts` gzipped under 4 KB, keep schema v2 compatibility, no unrelated changes.
+
+
+# Feature request: Quran ayah verse numbers
+- Date/time: 2026-12-30T13:45:00+08:00
+- ID: PLAN-20261230-134500-AYAH-NUMBERS
+- Objective: Show the correct surah verse number for every Quran ayah in both the Arabic text and the Malay/English translation, including multi-ayah items; fix the missing Ar-Rum 26 verse so numbering matches the stated 17-26 range.
+- Deliverable: Per-ayah structured data (`ayahs`) for all 18 Quran items, numbered Arabic and translation rendering with accessible labels, tests, live deployment, and browser visual loop until pass.
+- Constraints: Keep aggregate content fields, backup schema v2, and i18n gzip < 4 KB; do not alter non-Quran items.

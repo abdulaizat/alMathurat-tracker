@@ -67,3 +67,10 @@
 - [x] T-104: Add unit tests, run verify:all.
 - [x] T-105: Visual verification loop in browser (desktop/mobile, light/dark, settings, persistence) until pass; fix issues.
 - [x] T-106: Commit, push, verify live deploy.
+
+## Quran ayah verse numbers (ID: TASK-20261230-134500-AYAH-NUMBERS)
+- [x] A-001: Build structured ayahs data for all Quran items with correct surah verse numbers, Malay/English translation per ayah, and restore Ar-Rum 26.
+- [x] A-002: Render numbered ayat in RecitationCard for Arabic and translation with accessible labels.
+- [x] A-003: Add dataset and component tests; run verify:all.
+- [x] A-004: Browser visual verification loop until pass; fix issues.
+- [x] A-005: Commit, push, verify live deploy and live visual loop.

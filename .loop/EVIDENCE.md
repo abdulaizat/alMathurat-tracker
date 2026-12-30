@@ -43,3 +43,10 @@ Notes:
 - `npm run verify:all` exit 0: 62 tests in 16 files, AESTHETICS PASS, build OK (`.loop/out/theme_verify_all.log`).
 - Visual browser loop (Chromium, local production preview): round 1 failed 4 checks (script modal color comparison + light Asar footer link contrast 3.18). Fixed modal comparison and added `--link-ink`; round 2 passed 62/62 checks across desktop/mobile, light/dark, Subuh/Asar, settings, reload persistence, overflow, console errors (`.loop/out/theme_visual_round1.log`).
 - Viewed screenshots: desktop/mobile light/dark Subuh/Asar and settings modal in `.loop/out/visual/theme-*.png`.
+
+## Quran ayah verse numbers (ID: TASK-20261230-134500-AYAH-NUMBERS)
+- Data: added structured `ayahs` to all 18 Quran items (79 ayat) with surah verse numbers from `sourceRef`, Arabic split on `۝`, and Malay/English translation per ayah. Verified translation segments rejoin byte-for-byte to existing text. Fixed missing Ar-Rum 26 (Arabic, Rumi, Malay, English) and appended to aggregate fields.
+- UI: RecitationCard renders numbered per-ayah Arabic (Arabic-Indic badge) and per-ayah translation (Latin badge) with `Ayat`/`Verse` aria labels; non-Quran items unchanged.
+- Tests: `npm run verify:all` exit 0: 65 tests in 16 files, AESTHETICS PASS, build OK (`.loop/out/ayah_verify_all.log`).
+- Visual browser loop: final round 3 passed 82/82 checks across desktop/mobile, all 18 Quran items in BM and EN, Kubra mode, Ar-Rum 26, badge contrast in dark mode, overflow, and console errors (`.loop/out/ayah_visual_round3.log`). Earlier rounds failed only due to script assertion bugs (translation label text casing and substring title selector); those were fixed before the passing round.
+- Viewed screenshots: desktop/mobile cards for Fatihah, Ayat Kursi, Ar-Rum (including verse 26), Taha, Taubah, Zalzalah, Ali Imran, and dark mode Ar-Rum (`.loop/out/visual/ayah-*.png`).
