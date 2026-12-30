@@ -213,6 +213,28 @@ class TestAndroidEmulatorSmoke(unittest.TestCase):
         self.assertTrue(insets["pass"])
         self.assertEqual(insets["top_clearance_px"], 71)
 
+    def test_parse_foreground_activity_prefers_top_resumed_and_last_top_line(self) -> None:
+        activities_out = """
+  * Task{1234 #1 type=home}
+    mResumedActivity: ActivityRecord{aaa u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t1}
+  topResumedActivity=ActivityRecord{bbb u0 io.github.abdulaizat.almathurat/.MainActivity t9}
+"""
+        res = smoke.parse_foreground_activity(activities_out, "")
+        self.assertEqual(res["package"], "io.github.abdulaizat.almathurat")
+        self.assertEqual(res["component"], "io.github.abdulaizat.almathurat/.MainActivity")
+        self.assertEqual(res["source"], "activities")
+
+        top_out = """
+TASK 1:
+  ACTIVITY com.google.android.apps.nexuslauncher/.NexusLauncherActivity 1111 pid=100
+TASK 9:
+  ACTIVITY com.android.intentresolver/.ChooserActivity 2222 pid=200
+"""
+        res2 = smoke.parse_foreground_activity("", top_out)
+        self.assertEqual(res2["package"], "com.android.intentresolver")
+        self.assertEqual(res2["component"], "com.android.intentresolver/.ChooserActivity")
+        self.assertEqual(res2["source"], "top_last")
+
 
 if __name__ == "__main__":
     unittest.main()

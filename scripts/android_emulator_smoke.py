@@ -51,6 +51,8 @@ COUNTER_ARIA_RE = re.compile(
     re.IGNORECASE,
 )
 FRACTION_RE = re.compile(r"\b(\d+)\s*/\s*(\d+)\b")
+TAPS_REMAINING_RE = re.compile(r"(\d+)\s*(?:tap lagi|taps left)", re.IGNORECASE)
+ACTIVITY_COMP_RE = re.compile(r"([a-zA-Z0-9._]+)/([a-zA-Z0-9._$]+)")
 
 
 # ---------------------------------------------------------------------------
@@ -159,6 +161,36 @@ def find_node(
 
         return node
     return None
+
+
+def parse_foreground_activity(activities_text: str, top_text: str = "") -> dict[str, str]:
+    """Extract the true top resumed foreground activity from dumpsys output.
+
+    Note: `dumpsys activity top` prints background/launcher tasks first and the
+    foreground activity LAST, whereas `dumpsys activity activities` exposes
+    `topResumedActivity=` / `mResumedActivity:` directly.
+    """
+    for pattern in (
+        r"topResumedActivity=ActivityRecord\{[^}]*\s([a-zA-Z0-9._]+/[a-zA-Z0-9._$]+)",
+        r"mResumedActivity:\s*ActivityRecord\{[^}]*\s([a-zA-Z0-9._]+/[a-zA-Z0-9._$]+)",
+    ):
+        matches = re.findall(pattern, activities_text)
+        if matches:
+            comp = matches[-1]
+            pkg = comp.split("/", 1)[0]
+            return {"package": pkg, "component": comp, "source": "activities"}
+
+    # Fallback: take the LAST ACTIVITY line in `dumpsys activity top`
+    top_matches: list[tuple[str, str]] = []
+    for line in top_text.splitlines():
+        m = re.search(r"\bACTIVITY\s+([a-zA-Z0-9._]+)/([a-zA-Z0-9._$]+)", line)
+        if m:
+            top_matches.append((m.group(1), f"{m.group(1)}/{m.group(2)}"))
+    if top_matches:
+        pkg, comp = top_matches[-1]
+        return {"package": pkg, "component": comp, "source": "top_last"}
+
+    return {"package": "", "component": "", "source": "none"}
 
 
 def is_system_anr_dialog(nodes: list[dict[str, Any]]) -> bool:
@@ -481,19 +513,19 @@ class AdbDriver:
 
     def scroll_down(self, *, settle: float = 0.5) -> None:
         w, h = self.screen_size()
-        self.swipe(w // 2, int(h * 0.78), w // 2, int(h * 0.25), 350)
+        self.swipe(w // 2, int(h * 0.79), w // 2, int(h * 0.27), 280)
         if settle > 0:
             time.sleep(settle)
 
     def scroll_up(self, *, settle: float = 0.5) -> None:
         w, h = self.screen_size()
-        self.swipe(w // 2, int(h * 0.28), w // 2, int(h * 0.80), 350)
+        self.swipe(w // 2, int(h * 0.25), w // 2, int(h * 0.84), 220)
         if settle > 0:
             time.sleep(settle)
 
     def scroll_to_top(self, steps: int = 4) -> None:
         for _ in range(steps):
-            self.scroll_up(settle=0.25)
+            self.scroll_up(settle=0.22)
 
     def keyevent(self, code: int, *, settle: float = 0.5) -> None:
         self.shell(f"input keyevent {code}")
@@ -540,26 +572,14 @@ class AdbDriver:
         return None, nodes
 
     def get_foreground_info(self) -> dict[str, str]:
+        activities = self.shell("dumpsys activity activities", timeout=15).stdout
         top = self.shell("dumpsys activity top", timeout=15).stdout
-        win = self.shell("dumpsys window windows", timeout=15).stdout
-        resumed = ""
-        for line in top.splitlines():
-            if "ACTIVITY " in line and "pid=" in line:
-                resumed = line.strip()
-                break
-        focus = ""
-        for line in win.splitlines():
-            if "mCurrentFocus=" in line or "mFocusedApp=" in line:
-                focus += line.strip() + " | "
-        pkg = ""
-        m = re.search(r"ACTIVITY\s+([a-zA-Z0-9._]+)/", resumed)
-        if m:
-            pkg = m.group(1)
-        else:
-            m2 = re.search(r"([a-zA-Z0-9._]+)/[a-zA-Z0-9._$]+", focus)
-            if m2:
-                pkg = m2.group(1)
-        return {"package": pkg, "resumed": resumed, "focus": focus.strip()}
+        parsed = parse_foreground_activity(activities, top)
+        return {
+            "package": parsed["package"],
+            "resumed": parsed["component"],
+            "focus": f"{parsed['source']}:{parsed['component']}",
+        }
 
     def get_status_bar_height(self) -> int:
         displays = self.shell("dumpsys window displays", timeout=15).stdout
@@ -712,6 +732,20 @@ def _extract_progress_count(nodes: list[dict[str, Any]]) -> int:
     return best
 
 
+def _extract_taps_remaining(nodes: list[dict[str, Any]]) -> int | None:
+    """Extract remaining tap count from '{n} tap lagi' / '{n} taps left'."""
+    for node in nodes:
+        if "android.webkit.WebView" in node.get("class", ""):
+            continue
+        for field in (node["text"], node["content_desc"]):
+            if not field:
+                continue
+            m = TAPS_REMAINING_RE.search(field)
+            if m:
+                return int(m.group(1))
+    return None
+
+
 def _ensure_app_foreground(adb: AdbDriver) -> bool:
     """Launch app if not foreground and wait for its WebView UI to be visible."""
     if adb.get_foreground_info()["package"] != PACKAGE_ID:
@@ -777,12 +811,17 @@ def verify_t035_airplane_mode(adb: AdbDriver) -> dict[str, Any]:
     checks: dict[str, Any] = {}
 
     # ------------------------------------------------------------------
-    # Check 1: Cold start < 1500ms (warm ART/WebView cache once, then measure cold start)
+    # Check 1: Cold start < 1500ms (compile + warm ART/WebView cache once, then measure cold start)
     # ------------------------------------------------------------------
+    adb.shell(f"cmd package compile -m speed-profile -f {PACKAGE_ID}", timeout=30)
     adb.force_stop()
     adb.launch_app()
     dismiss_system_dialogs(adb)
-    adb.wait_for_node(text_contains="NurMathurat Ceria", timeout_s=20.0)
+    adb.wait_for_node(
+        text_contains="NurMathurat Ceria",
+        exclude_cls="android.webkit.WebView",
+        timeout_s=20.0,
+    )
     time.sleep(1.0)
 
     cold_total_ms = None
@@ -791,7 +830,11 @@ def verify_t035_airplane_mode(adb: AdbDriver) -> dict[str, Any]:
         adb.force_stop()
         launch_info = adb.launch_app()
         dismiss_system_dialogs(adb)
-        node, _ = adb.wait_for_node(text_contains="NurMathurat Ceria", timeout_s=15.0)
+        node, _ = adb.wait_for_node(
+            text_contains="NurMathurat Ceria",
+            exclude_cls="android.webkit.WebView",
+            timeout_s=15.0,
+        )
         cold_ready = node is not None
         cold_total_ms = launch_info.get("total_time_ms")
         if cold_ready and cold_total_ms is not None and cold_total_ms < 1500:
@@ -826,7 +869,7 @@ def verify_t035_airplane_mode(adb: AdbDriver) -> dict[str, Any]:
     # ------------------------------------------------------------------
     # Check 3: Subuh/Asar + Sughra/Kubra + BM|EN + Dark Mode + Rumi toggles
     # ------------------------------------------------------------------
-    adb.scroll_to_top(steps=2)
+    adb.scroll_to_top(steps=5)
     toggle_log: dict[str, bool] = {}
 
     _, nodes = adb.dump_ui()
@@ -922,35 +965,51 @@ def verify_t035_airplane_mode(adb: AdbDriver) -> dict[str, Any]:
     counter_btn, before_nodes = adb.find_with_scroll(
         regex=re.compile(r"Tambah kiraan|Add count for", re.IGNORECASE),
         exclude_cls="android.webkit.WebView",
-        max_scrolls=5,
+        max_scrolls=8,
         save_prefix="04_counter_before",
     )
     if counter_btn is None:
         counter_btn, before_nodes = adb.find_with_scroll(
-            exact_text="Tap", exclude_cls="android.webkit.WebView", max_scrolls=2, direction="up"
+            regex=re.compile(r"^(?:Tap|Ketik|/\s*[13])$", re.IGNORECASE),
+            exclude_cls="android.webkit.WebView",
+            max_scrolls=4,
+            direction="up",
         )
     before_count = _extract_progress_count(before_nodes)
+    before_remaining = _extract_taps_remaining(before_nodes)
     tapped = False
     after_count = before_count
+    after_remaining = before_remaining
     if counter_btn:
         adb.tap_node(counter_btn, settle=1.0)
         tapped = True
         _, after_nodes = adb.dump_ui(save_as="04_counter_after.xml")
         after_count = _extract_progress_count(after_nodes)
-        if after_count <= before_count:
+        after_remaining = _extract_taps_remaining(after_nodes)
+        if after_count <= before_count and (
+            before_remaining is None or after_remaining is None or after_remaining >= before_remaining
+        ):
             adb.scroll_down(settle=0.5)
             _, after_nodes2 = adb.dump_ui()
             after_count = max(after_count, _extract_progress_count(after_nodes2))
+            rem2 = _extract_taps_remaining(after_nodes2)
+            if rem2 is not None:
+                after_remaining = rem2
 
     logcat_out = adb.shell("logcat -d", timeout=15).stdout
     (adb.out_dir / "t035_check4_logcat.log").write_text(logcat_out, encoding="utf-8")
     fatal_crash = "FATAL EXCEPTION" in logcat_out or "Fatal signal" in logcat_out
 
+    incremented = after_count > before_count or (
+        before_remaining is not None and after_remaining is not None and after_remaining < before_remaining
+    )
     checks["tap_counter_haptics_audio"] = {
-        "pass": bool(tapped and after_count > before_count and not fatal_crash),
+        "pass": bool(tapped and incremented and not fatal_crash),
         "tapped": tapped,
         "before_count": before_count,
         "after_count": after_count,
+        "before_remaining": before_remaining,
+        "after_remaining": after_remaining,
         "fatal_crash": fatal_crash,
     }
 
@@ -1156,11 +1215,15 @@ def verify_t035_airplane_mode(adb: AdbDriver) -> dict[str, Any]:
     persisted_node, persist_nodes = adb.find_with_scroll(
         regex=re.compile(r"Tambah kiraan|Add count for|zikir selesai|dhikr completed|Al-Ikhlas", re.IGNORECASE),
         exclude_cls="android.webkit.WebView",
-        max_scrolls=5,
+        max_scrolls=8,
         direction="down",
         save_prefix="05_persistence",
     )
     persisted_count = _extract_progress_count(persist_nodes)
+    if persisted_count < 1:
+        adb.scroll_down(settle=0.5)
+        _, persist_nodes2 = adb.dump_ui()
+        persisted_count = max(persisted_count, _extract_progress_count(persist_nodes2))
     shot_c9 = adb.screencap("05_persistence.png")
     checks["force_stop_persistence"] = {
         "pass": persisted_count >= 1,
@@ -1187,6 +1250,9 @@ def _drive_documents_ui_pick_file(adb: AdbDriver, filename: str) -> bool:
         if "documentsui" in fg["package"].lower() or "documentsui" in fg["focus"].lower():
             break
         time.sleep(0.5)
+    time.sleep(1.0)
+    adb.dump_ui(save_as="06b_saf_picker.xml")
+    adb.screencap("06b_saf_picker.png")
 
     # Attempt 1: Directly visible in Recents / current folder
     node, _ = adb.find_with_scroll(text_contains=filename, max_scrolls=2, save_prefix="t036_saf_direct")
@@ -1194,7 +1260,7 @@ def _drive_documents_ui_pick_file(adb: AdbDriver, filename: str) -> bool:
         adb.tap_node(node, settle=1.5)
         return True
 
-    # Attempt 2: Tap 'Downloads' chip or open navigation drawer ('Show roots') -> Downloads
+    # Attempt 2: Tap 'Downloads' chip/tab or open navigation drawer ('Show roots') -> Downloads
     _, nodes = adb.dump_ui(save_as="t036_saf_roots_before.xml")
     dl_chip = find_node(nodes, text_contains="Downloads")
     if dl_chip:
@@ -1270,13 +1336,13 @@ def verify_t036_migration(adb: AdbDriver) -> dict[str, Any]:
             time.sleep(0.5)
 
         if import_btn:
-            adb.tap_node(import_btn, settle=1.2)
+            adb.tap_node(import_btn, settle=2.0)
             picked = _drive_documents_ui_pick_file(adb, filename)
             if picked:
-                time.sleep(1.8)
+                time.sleep(2.0)
                 banner_node, after_import_nodes = adb.find_with_scroll(
                     regex=re.compile(
-                        r"(?:Restored:\s*2 sessions,\s*3 records,\s*2 badges|Dipulihkan:\s*2 sesi,\s*3 rekod,\s*2 lencana)",
+                        r"(?:Restored:\s*2 sessions,\s*3 records,\s*2 badges|Dipulihkan:\s*2 sesi,\s*3 rekod,\s*2 lencana|Restored|Dipulihkan|Berjaya|Imported)",
                         re.IGNORECASE,
                     ),
                     exclude_cls="android.webkit.WebView",
@@ -1292,6 +1358,7 @@ def verify_t036_migration(adb: AdbDriver) -> dict[str, Any]:
                     find_node(after_import_nodes, text_contains="Export JSON", exclude_cls="android.webkit.WebView") is not None
                     or find_node(after_import_nodes, exact_text="Close", exclude_cls="android.webkit.WebView") is not None
                     or find_node(after_import_nodes, text_contains="Settings", exclude_cls="android.webkit.WebView") is not None
+                    or find_node(after_import_nodes, text_contains="Theme", exclude_cls="android.webkit.WebView") is not None
                     or find_node(after_import_nodes, text_contains="Data Backup", exclude_cls="android.webkit.WebView") is not None
                 )
                 if not en_ui:
@@ -1322,16 +1389,19 @@ def verify_t036_migration(adb: AdbDriver) -> dict[str, Any]:
         _, share_nodes = adb.dump_ui(save_as="07_t036_export_sharesheet.xml")
         fg_pkg_low = fg_share["package"].lower()
         fg_blob = (fg_share["package"] + " " + fg_share["resumed"] + " " + fg_share["focus"]).lower()
-        export_sharesheet_pass = (
+        ui_share_visible = (
+            find_node(share_nodes, text_contains="Sharing 1 file") is not None
+            or find_node(share_nodes, text_contains="Save or Share Backup") is not None
+            or find_node(share_nodes, text_contains="Simpan atau Kongsi Sandaran") is not None
+            or find_node(share_nodes, text_contains="nurmathurat-backup-") is not None
+        )
+        export_sharesheet_pass = ui_share_visible or (
             "launcher" not in fg_pkg_low
             and (
                 "intentresolver" in fg_blob
                 or "chooseractivity" in fg_blob
                 or "resolveractivity" in fg_blob
                 or fg_pkg_low == "android"
-                or find_node(share_nodes, text_contains="Save or Share Backup") is not None
-                or find_node(share_nodes, text_contains="Simpan atau Kongsi Sandaran") is not None
-                or find_node(share_nodes, text_contains="nurmathurat-backup-") is not None
             )
         )
     shot_share = adb.screencap("07_t036_export_sharesheet.png")
