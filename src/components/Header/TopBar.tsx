@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { useTracker } from '../../context/TrackerContext';
 import { DailyStatusPills } from './DailyStatusPills';
-import { t } from '../../i18n/i18n';
+import { getUiLocale, t } from '../../i18n/i18n';
+import { parseDateKey } from '../../engine/streakEngine';
 
 interface Props {
   view: 'tracker' | 'progress' | 'guide';
@@ -10,10 +11,18 @@ interface Props {
 }
 
 export function TopBar({ view, onNavigate, onOpenSettings }: Props): ReactNode {
-  const { slot, setSlot, mode, setMode, todayRecord, preferences, updatePreferences } = useTracker();
+  const { slot, setSlot, mode, setMode, dateKey, todayRecord, preferences, updatePreferences } =
+    useTracker();
   const lang = preferences.translationLanguageMode;
   const msActive = lang === 'ar-ms';
   const enActive = lang === 'ar-en';
+  const localeTag = getUiLocale(lang) === 'ms' ? 'ms-MY' : 'en-GB';
+  const todayLabel = new Intl.DateTimeFormat(localeTag, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  }).format(parseDateKey(dateKey));
   return (
     <header className="topbar reveal" style={{ ['--stagger-index' as string]: 0 }}>
       <div className="brand">
@@ -24,6 +33,9 @@ export function TopBar({ view, onNavigate, onOpenSettings }: Props): ReactNode {
           <h1 className="brand-title">NurMathurat Ceria</h1>
           <p className="brand-tagline" data-testid="brand-tagline">
             {t('brandTagline', lang)}
+          </p>
+          <p className="today-date" data-testid="today-date">
+            {todayLabel}
           </p>
         </div>
       </div>

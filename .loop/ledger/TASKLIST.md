@@ -40,3 +40,10 @@
 - [x] T-030: `.github/workflows/deploy-pages.yml` YAML valid, targets `github-pages`.
 - [x] T-031: Bilingual `.github/ISSUE_TEMPLATE/bug_report.md` and `translation_review.md` present and linked from `BrandFooter.tsx`.
 - [x] T-032: Pushed to `main` (renamed repo `alMathurat_tracker` -> `alMathurat-tracker` to match plan base path). GitHub Actions run 52674498655 success. Live `https://abdulaizat.github.io/alMathurat-tracker/` HTTP 200; `assets/index-BhGP7xqE.js` 200; `sw.js` 200; `manifest.webmanifest` 200; `fonts/scheherazade-400.woff2` 200.
+
+
+## Date and calendar tracker (ID: TASK-20261230-115800-DATE-CALENDAR)
+- [x] F-001: Show localized current date in TopBar (data-testid today-date).
+- [x] F-002: Replace 30-day rolling grid with monthly calendar (month navigation, weekday labels, today and selected day styles).
+- [x] F-003: Add selected-day detail showing Subuh/Asar status.
+- [x] F-004: Add/update tests and run verify:all + i18n size check (PASS; strings.ts 3979 B gz < 4 KB).

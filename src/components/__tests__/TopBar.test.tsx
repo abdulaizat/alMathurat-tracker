@@ -22,6 +22,7 @@ describe('TopBar', () => {
     expect(screen.getByTestId('mode-sughra')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('lang-ms')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('brand-tagline').textContent).toContain('Pagi Subuh');
+    expect(screen.getByTestId('today-date').textContent?.length).toBeGreaterThan(5);
     expect(screen.getByTestId('pill-subuh').textContent).toContain('Belum');
   });
 

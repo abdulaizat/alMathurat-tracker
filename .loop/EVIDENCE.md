@@ -19,3 +19,8 @@ Notes:
 - Node 18.19.1 needs `--experimental-global-webcrypto` in `NODE_OPTIONS` for `vite-plugin-pwa`'s Workbox bundler (serialize-javascript uses global `crypto`). All package scripts include it.
 - `vite-plugin-pwa` `minify: false` set to keep SW build lightweight on the target laptop.
 - Font URLs in `src/styles/tokens.css` use `/fonts/...` so Vite rewrites them under `/alMathurat-tracker/fonts/...`.
+
+## Date and calendar tracker (ID: TASK-20261230-115800-DATE-CALENDAR)
+- Command: `npm run verify:all` (log `.loop/out/feature_verify_all.log`), exit 0.
+- Result: TypeScript/ESLint clean, 60 tests pass (17 files), aesthetics PASS, build OK (dist/sw.js + 33 precache entries).
+- `src/i18n/strings.ts` gzipped: 3979 B (< 4096 B limit).

@@ -115,3 +115,13 @@
 - context index: .loop/context_index.tsv
 - restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T11:55:07
 - restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T11:55:07
+
+- Added localized date in TopBar and upgraded Istiqamah calendar to a monthly view with month navigation, today/selected highlights, and selected-day Subuh/Asar status.
+## Session unknown -> 2026-12-30T12:12:19
+- files changed: .loop/EVIDENCE.md .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md src/components/Header/TopBar.tsx src/components/Progress/IstiqamahCalendar.tsx src/components/__tests__/IstiqamahCalendar.test.tsx src/components/__tests__/TopBar.test.tsx src/i18n/strings.ts src/styles/global.css 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T12:12:19 -> 2026-12-30T12:12:19
+- files changed: .loop/EVIDENCE.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md src/components/Header/TopBar.tsx src/components/Progress/IstiqamahCalendar.tsx src/components/__tests__/IstiqamahCalendar.test.tsx src/components/__tests__/TopBar.test.tsx src/i18n/strings.ts src/styles/global.css .loop/session.lock 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T12:12:20
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T12:12:20
