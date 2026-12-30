@@ -1,6 +1,6 @@
 ---
-name: agy-implementer
-description: agy-implementer role for Google Antigravity CLI
+name: implementer
+description: implementer role for Google Antigravity CLI
 model: inherit
 ---
 # Implementer

@@ -19,19 +19,19 @@ Dispatch with exact display strings (never pro/flash). Example calls:
 ```
 invoke_subagent(TypeName="agy-explore", Model="Gemini Helium (Medium)")
 invoke_subagent(TypeName="agy-tester", Model="Gemini Helium (Medium)")
-invoke_subagent(TypeName="agy-orchestrator", Model="Gemini 4 Neon (Medium)")
-invoke_subagent(TypeName="agy-planner", Model="Gemini 4 Neon (Medium)")
-invoke_subagent(TypeName="agy-planner", Model="Gemini 4 Neon (High)")
-invoke_subagent(TypeName="agy-implementer", Model="Gemini 4 Neon (Medium)")
-invoke_subagent(TypeName="agy-implementer", Model="Gemini 4 Neon (High)")
-invoke_subagent(TypeName="agy-implementer", Model="Gemini 4 Neon (XHigh)")
-invoke_subagent(TypeName="agy-reviewer", Model="Gemini 4 Neon (Medium)")
-invoke_subagent(TypeName="agy-advisor", Model="Gemini 4 Neon (Medium)")
+invoke_subagent(TypeName="agy-orchestrator", Model="Gemini Neon (Medium)")
+invoke_subagent(TypeName="agy-planner", Model="Gemini Neon (Medium)")
+invoke_subagent(TypeName="agy-planner", Model="Gemini Neon (High)")
+invoke_subagent(TypeName="agy-implementer", Model="Gemini Neon (Medium)")
+invoke_subagent(TypeName="agy-implementer", Model="Gemini Neon (High)")
+invoke_subagent(TypeName="agy-implementer", Model="Gemini Neon (XHigh)")
+invoke_subagent(TypeName="agy-reviewer", Model="Gemini Neon (Medium)")
+invoke_subagent(TypeName="agy-advisor", Model="Gemini Neon (Medium)")
 ```
 
 Display mapping:
 
-- Gemini 4 Neon (Medium)   -> agy-orchestrator, agy-planner E0/E1, agy-implementer E0, agy-reviewer, agy-advisor
-- Gemini 4 Neon (High)     -> agy-planner E1, agy-implementer E2
-- Gemini 4 Neon (XHigh)    -> agy-planner E4, agy-implementer E3/E4/E5
+- Gemini Neon (Medium)     -> agy-orchestrator, agy-planner E0, agy-implementer E0, agy-reviewer, agy-advisor
+- Gemini Neon (High)       -> agy-planner E1/E2/E3, agy-implementer E2
+- Gemini Neon (XHigh)      -> agy-planner E4/E5, agy-implementer E3/E4/E5
 - Gemini Helium (Medium)   -> agy-general-purpose, agy-explore, agy-tester

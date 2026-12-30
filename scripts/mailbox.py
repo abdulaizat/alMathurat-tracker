@@ -24,8 +24,14 @@ def send(frm, to, body):
 def list_msgs():
     os.makedirs(BOX, exist_ok=True)
     for n in sorted(os.listdir(BOX)):
-        if n.endswith(".json"):
-            print(open(os.path.join(BOX, n), encoding="utf-8").read().strip())
+        if not n.endswith(".json"):
+            continue
+        p = os.path.join(BOX, n)
+        try:
+            with open(p, encoding="utf-8") as f:
+                print(f.read().strip())
+        except FileNotFoundError:
+            continue
 
 
 def recv(to):
@@ -35,10 +41,17 @@ def recv(to):
         if not n.endswith(".json"):
             continue
         p = os.path.join(BOX, n)
-        m = json.load(open(p, encoding="utf-8"))
+        try:
+            with open(p, encoding="utf-8") as f:
+                m = json.load(f)
+        except FileNotFoundError:
+            continue
         if m.get("to") == to:
+            try:
+                os.remove(p)
+            except FileNotFoundError:
+                continue
             got.append(m)
-            os.remove(p)
     print(json.dumps(got))
 
 

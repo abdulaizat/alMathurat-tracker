@@ -155,8 +155,9 @@ p15() {
 # ---- P16 Antigravity stack + G31 ----
 p16() {
   python3 scripts/gate_antigravity_agents.py --selftest >/dev/null || { no 16 "antigravity gate failed"; return; }
-  python3 scripts/loop/loop_core.py stack --cli antigravity --tier E0 | grep -q 'Gemini 4 Neon (Medium)' || { no 16 "E0 display mismatch"; return; }
-  python3 scripts/loop/loop_core.py stack --cli antigravity --tier E3 | grep -q 'Gemini 4 Neon (XHigh)' || { no 16 "E3 mismatch"; return; }
+  python3 scripts/verify_agy_transcript.py --selftest >/dev/null || { no 16 "transcript verifier selftest failed"; return; }
+  python3 scripts/loop/loop_core.py stack --cli antigravity --tier E0 | grep -q 'Gemini Neon (Medium)' || { no 16 "E0 display mismatch"; return; }
+  python3 scripts/loop/loop_core.py stack --cli antigravity --tier E3 | grep -q 'Gemini Neon (XHigh)' || { no 16 "E3 mismatch"; return; }
   ok 16 "Antigravity G31 model:inherit + exact dispatch"
 }
 # ---- P17 Grounding docs ----

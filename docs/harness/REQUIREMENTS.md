@@ -20,7 +20,7 @@ Each requirement is one point of `HARNESS_PLAN_28.md`. Proof links live in
 | REQ-13 | Context pollution controlled; raw logs outside main context. | `.loop/out/`, `CLAUDE.md` |
 | REQ-14 | Anti-overthinking rules present verbatim in CLAUDE.md. | `CLAUDE.md` |
 | REQ-15 | Claude Code effort-scoped stack E0–E5 exact. | `loop_state.py stack --cli claude` |
-| REQ-16 | Antigravity stack E0–E5 + G31 dispatch fix. | `gate_antigravity_agents.py` |
+| REQ-16 | Antigravity stack E0–E5 (`Gemini Neon (Medium|High|XHigh)` / `Gemini Helium (Medium)`) + G31 dispatch fix + live transcript check. | `gate_antigravity_agents.py`, `verify_agy_transcript.py` |
 | REQ-17 | Central REQUIREMENTS/DESIGNS/PROOFS docs cross-linked. | `harness_grounding.py` |
 | REQ-18 | Loop tree for the other 6 CLIs with trace+verdict gates. | `loop_core.py`, `trace_check.py` |
 | REQ-19 | Hard phase gates for long autonomous runs. | `phase_gate.sh`, `check_phase_gate.py` |
@@ -33,3 +33,11 @@ Each requirement is one point of `HARNESS_PLAN_28.md`. Proof links live in
 | REQ-26 | Lossless memory + 5 pillars. | `lossless_memory.py` |
 | REQ-27 | Structured-search rule: hypotheses, confidence, quotes. | `research_notes.py` |
 | REQ-28 | 4-phase workflow enforced. | `phase4_workflow.py` |
+
+## 5 AI Agent Weakness Vectors (Cross-Cutting Mitigations)
+
+1. **Cognitive Limits & Execution Thrashing** — mitigated by anti-overthinking rules & circuit breaker (REQ-14), hard phase gates (REQ-19), context-pollution isolation in `.loop/out/` (REQ-13), and bounded escalation tiers E0–E5 / `R_MAX=4` (REQ-15, REQ-16, REQ-18).
+2. **Semantic Failure & Architectural Decay** — mitigated by proof-gated Reviewer + correction loop (REQ-3), centralized REQ/DES/POC grounding docs (REQ-17), Einstein 9-phase scientific workflow (REQ-25), and quote-backed structured research (REQ-27).
+3. **Security, Privacy & Supply Chain Threats** — mitigated by strict git/pre-commit enforcement (REQ-7), backup/restore snapshots with deleted-file recovery (REQ-9, REQ-10), zero external heavy dependencies, and exact model/dispatch allowlist gating (REQ-16).
+4. **Integration Fragility, Context Drift & Multi-Agent Chaos** — mitigated by 8-CLI unified skill wiring (REQ-4), 3-way rule mirroring (REQ-6), automated pre/post context refresh (REQ-5), canonical 8-field handoff guardrails (REQ-8, REQ-11, REQ-20), and atomic `.loop/mailbox/` coordination (REQ-12).
+5. **Increased Friction for Human Developers** — mitigated by single-command `check_arch_staleness.sh` pre/post refresh (REQ-5), single human channel via Orchestrator (REQ-1), automated commit/push helper (REQ-21), and low-RAM/CPU resource-bounded execution.

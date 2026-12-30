@@ -63,10 +63,12 @@ grok build cli, opencode cli v2, freebuff cli, command code cli.
 
 - **15. Claude Code effort-scoped stack (E0–E5)** — `scripts/loop/loop_state.py stack --cli claude --tier E0..E5`
   prints exact roles/models/effort from the point-15 table.
-- **16. Google Antigravity stack (E0–E5) + G31 fix** — `.agents/agents/*.md` use `model: inherit`
-  (never `pro`/`flash`); dispatch uses `define_subagent(Name="agy-<role>")` +
-  `invoke_subagent(TypeName="agy-<role>", Model="<exact display>")`. Enforced by
-  `scripts/gate_antigravity_agents.py` and `loop_state.py stack --cli antigravity`.
+- **16. Google Antigravity stack (E0–E5) + G31 fix** — static `.agents/agents/*.md` use unprefixed
+  `name: <role>` and `model: inherit` (never `pro`/`flash`); session dispatch uses
+  `define_subagent(Name="agy-<role>")` + `invoke_subagent(TypeName="agy-<role>", Model="<exact display>")`
+  with exact strings `"Gemini Neon (Medium)"`, `"Gemini Neon (High)"`, `"Gemini Neon (XHigh)"`,
+  `"Gemini Helium (Medium)"`. Enforced by `scripts/gate_antigravity_agents.py`,
+  `scripts/verify_agy_transcript.py`, and `loop_state.py stack --cli antigravity`.
 - **17. Central grounding docs** — `docs/harness/REQUIREMENTS.md`, `DESIGNS.md`,
   `PROOFS_OF_CONCEPT.md` are revised every change and cross-linked (`REQ-n`/`DES-n`/`POC-n`).
 - **18. Loop tree for the other 6 CLIs** — same loop tree as point 18, hard cap `R_MAX=4`,
@@ -88,6 +90,14 @@ grok build cli, opencode cli v2, freebuff cli, command code cli.
   calibrated confidence, quote-backed claims, `[]` for unsupported claims).
 - **28. 4-phase workflow** — `scripts/phase4_workflow.py`: Research → Invention → Innovation →
   Systemic Feedback Loop.
+
+## 5 AI Agent Weakness Vectors Addressed
+
+1. **Cognitive Limits & Execution Thrashing** — anti-overthinking rules, circuit breaker, phase gates, `.loop/out/` isolation, bounded E0–E5 escalation, and resource-bounded concurrency (max 1–2 concurrent subagents).
+2. **Semantic Failure & Architectural Decay** — fresh-worktree proof-gated Reviewer, REQ/DES/POC grounding docs, Einstein 9-phase workflow, and quote-backed structured research.
+3. **Security, Privacy & Supply Chain Threats** — pre-commit/git enforcement, 100% backup/restore recovery, stdlib-only scripts, and strict Antigravity model/transcript allowlist verification.
+4. **Integration Fragility, Context Drift & Multi-Agent Chaos** — 8-CLI skill parity, 3-way rule mirroring, `<1s` batch pre/post context refresh, canonical 8-field handoff guardrails, and concurrency-safe `.loop/mailbox/`.
+5. **Increased Friction for Human Developers** — single-command pre/post refresh, deterministic 28/28 verification, and explicit commit/push failure reporting.
 
 ## Enforcement loop
 

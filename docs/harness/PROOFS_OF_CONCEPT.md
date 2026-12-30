@@ -19,7 +19,7 @@ One proof entry per point. Each entry links its REQ and DES and states the runna
 | POC-13 | Raw logs isolated to `.loop/out/`. | REQ-13 | DES-13 | probe 13 |
 | POC-14 | Anti-overthinking rules present in CLAUDE.md. | REQ-14 | DES-14 | probe 14 |
 | POC-15 | Claude stack E0–E5 exact models/effort. | REQ-15 | DES-15 | probe 15 |
-| POC-16 | Antigravity G31: model:inherit + exact dispatch. | REQ-16 | DES-16 | probe 16, `gate_antigravity_agents.py` |
+| POC-16 | Antigravity G31: `model: inherit` + exact `Gemini Neon (Medium|High|XHigh)` / `Gemini Helium (Medium)` dispatch + transcript verifier. | REQ-16 | DES-16 | probe 16, `gate_antigravity_agents.py`, `verify_agy_transcript.py` |
 | POC-17 | REQ/DES/POC cross-linked. | REQ-17 | DES-17 | probe 17, `harness_grounding.py` |
 | POC-18 | Other-CLI loop tree + trace/verdict gates. | REQ-18 | DES-18 | probe 18 |
 | POC-19 | Phase gate validates required sections. | REQ-19 | DES-19 | probe 19 |
@@ -32,3 +32,11 @@ One proof entry per point. Each entry links its REQ and DES and states the runna
 | POC-26 | Lossless memory + 5 pillars pass selftest. | REQ-26 | DES-26 | probe 26 |
 | POC-27 | Research notes track hypotheses + quotes. | REQ-27 | DES-27 | probe 27 |
 | POC-28 | 4-phase workflow state machine works. | REQ-28 | DES-28 | probe 28 |
+
+## 5 AI Agent Weakness Vectors — Proof Mapping
+
+- **Cognitive Limits & Execution Thrashing**: proven by probes 13, 14, 15, 16, 18, 19, 24 (`rsi_loop.py` bounded timeout + output cap).
+- **Semantic Failure & Architectural Decay**: proven by probes 3, 17 (`harness_grounding.py`), 25 (`einstein_workflow.py phases` = 9), 27 (`research_notes.py`).
+- **Security, Privacy & Supply Chain Threats**: proven by probes 7, 9, 10 (`restore_from_ledger.sh` non-zero on missing file), 16 (`gate_antigravity_agents.py --selftest`, `verify_agy_transcript.py --selftest`).
+- **Integration Fragility, Context Drift & Multi-Agent Chaos**: proven by probes 4, 5 (`check_arch_staleness.sh` `<1s` batch refresh), 6 (`sync_context_mirror.sh`), 8, 11, 12 (`mailbox.py`), 20.
+- **Increased Friction for Human Developers**: proven by `verify_octa_harness.sh` (`VERIFY PASS failures=0`), `score_octa_harness.sh` (`SCORE 28/28`), and `auto_commit_push.sh` explicit `--allow-offline` handling.

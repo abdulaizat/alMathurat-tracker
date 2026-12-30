@@ -1,6 +1,6 @@
 ---
-name: agy-orchestrator
-description: agy-orchestrator role for Google Antigravity CLI
+name: orchestrator
+description: orchestrator role for Google Antigravity CLI
 model: inherit
 ---
 # Orchestrator

@@ -1,6 +1,6 @@
 ---
-name: agy-advisor
-description: agy-advisor role for Google Antigravity CLI
+name: advisor
+description: advisor role for Google Antigravity CLI
 model: inherit
 ---
 # Advisor

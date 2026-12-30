@@ -1,6 +1,6 @@
 ---
-name: agy-reviewer
-description: agy-reviewer role for Google Antigravity CLI
+name: reviewer
+description: reviewer role for Google Antigravity CLI
 model: inherit
 ---
 # Reviewer

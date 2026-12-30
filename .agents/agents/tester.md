@@ -1,6 +1,6 @@
 ---
-name: agy-tester
-description: agy-tester role for Google Antigravity CLI
+name: tester
+description: tester role for Google Antigravity CLI
 model: inherit
 ---
 # Tester

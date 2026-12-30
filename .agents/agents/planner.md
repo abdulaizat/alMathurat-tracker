@@ -1,6 +1,6 @@
 ---
-name: agy-planner
-description: agy-planner role for Google Antigravity CLI
+name: planner
+description: planner role for Google Antigravity CLI
 model: inherit
 ---
 # Planner

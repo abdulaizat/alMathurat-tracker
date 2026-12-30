@@ -24,13 +24,23 @@ Claude (point 15): Orchestrator Opus 5.5 medium; Planner Opus 5.5 medium;
 General-purpose Haiku 5.5 xhigh; Explore Haiku 5.5 xhigh; Implementer Opus 5.5 medium;
 Tester Haiku 5.5 xhigh; Reviewer Opus 5.5 medium; Advisor Opus 5.5.
 
-Antigravity (point 16): Orchestrator Gemini 4 Neon medium; Planner Gemini 4 Neon medium;
-General-purpose Gemini Helium medium; Explore Gemini Helium medium; Implementer Gemini 4 Neon
-medium; Tester Gemini Helium medium; Reviewer Gemini 4 Neon medium; Advisor Gemini 4 Neon.
+Antigravity (point 16): Orchestrator `Gemini Neon (Medium)`; Planner `Gemini Neon (Medium)` (E0),
+`Gemini Neon (High)` (E1–E3), `Gemini Neon (XHigh)` (E4–E5); General-purpose `Gemini Helium (Medium)`;
+Explore `Gemini Helium (Medium)`; Implementer `Gemini Neon (Medium)` (E0–E1), `Gemini Neon (High)` (E2),
+`Gemini Neon (XHigh)` (E3–E5); Tester `Gemini Helium (Medium)`; Reviewer `Gemini Neon (Medium)`;
+Advisor `Gemini Neon (Medium)`.
 
-Antigravity dispatch (G31): `.agents/agents/*.md` use `model: inherit`. Roles are registered
-per session with `define_subagent(Name="agy-<role>")` and invoked with
-`invoke_subagent(TypeName="agy-<role>", Model="<exact display>")`. Never `pro`/`flash`.
+Antigravity dispatch (G31): static `.agents/agents/*.md` use unprefixed `name: <role>` and
+`model: inherit`. Roles are registered per session with `define_subagent(Name="agy-<role>")`
+and invoked with `invoke_subagent(TypeName="agy-<role>", Model="<exact display>")` using
+`"Gemini Neon (Medium)"`, `"Gemini Neon (High)"`, `"Gemini Neon (XHigh)"`, or
+`"Gemini Helium (Medium)"`. Never `pro`/`flash`. Live transcripts are audited with
+`scripts/verify_agy_transcript.py` (0 Hydrogen, 0 accidental Helium-xhigh, 0 parent-lock mismatches).
+
+### Resource-Bounded Concurrency (i5-8350U 4c/8t, 5.8Gi RAM, 3.0Gi swap)
+
+- Cap concurrent subagents to **max 1–2** at any time; prefer sequential execution for verification suites.
+- Keep subprocesses bounded (`timeout=60`, truncated output) and avoid per-file subprocess loops.
 
 ## Other 6 CLIs (point 18) — R_MAX = 4
 

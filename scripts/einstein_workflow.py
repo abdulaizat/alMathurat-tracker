@@ -59,7 +59,8 @@ def main():
     a = ap.parse_args()
     if a.cmd == "phases":
         for n, t in PHASES:
-            print("%d. %s" % (n, t)); return 0
+            print("%d. %s" % (n, t))
+        return 0
     if a.cmd == "record":
         record(a.phase, a.note); print("EINSTEIN-RECORDED"); return 0
     if a.cmd == "selftest":

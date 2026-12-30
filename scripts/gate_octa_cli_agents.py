@@ -30,13 +30,21 @@ def main():
         if not os.path.exists(os.path.join(ROOT, r)):
             bad.append("missing " + r)
     # The 8 role agents exist for claude and antigravity.
-    for d, prefix in [(".claude/agents", ""), (".agents/agents", "agy-")]:
-        for role in ["orchestrator", "implementer", "reviewer", "planner", "tester", "explorer", "general-purpose", "advisor"]:
+    # Static .agents/agents/*.md use unprefixed `name: <role>` (no `agy-` collision with define_subagent).
+    role_sets = [
+        (".claude/agents", ["orchestrator", "implementer", "reviewer", "planner", "tester", "explorer", "general-purpose", "advisor"], False),
+        (".agents/agents", ["orchestrator", "implementer", "reviewer", "planner", "tester", "explore", "general-purpose", "advisor"], True),
+    ]
+    for d, roles, check_unprefixed in role_sets:
+        for role in roles:
             p = os.path.join(ROOT, d, role + ".md")
             if not os.path.exists(p):
                 bad.append("missing role " + p)
-            elif prefix and ("name: agy-" + role) not in open(p, encoding="utf-8").read():
-                bad.append("wrong name in " + p)
+            elif check_unprefixed:
+                with open(p, encoding="utf-8") as f:
+                    content = f.read()
+                if ("name: " + role) not in content or ("name: agy-" + role) in content:
+                    bad.append("wrong name in " + p)
     if bad:
         print("OCTA-CLI-GATE FAIL"); [print("  - " + b) for b in bad]; return 1
     print("OCTA-CLI-GATE PASS clis=%d/8 rules=%d" % (ok, len(RULES)))

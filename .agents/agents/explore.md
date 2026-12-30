@@ -1,6 +1,6 @@
 ---
-name: agy-explorer
-description: agy-explorer role for Google Antigravity CLI
+name: explore
+description: explore role for Google Antigravity CLI
 model: inherit
 ---
 # Explore

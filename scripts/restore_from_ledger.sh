@@ -24,16 +24,23 @@ restore_one() {
     cp "$BD/files/$p" "$p"
     printf -- '- restored %s from %s at %s\n' "$p" "$ID" "$(date +%Y-%m-%dT%H:%M:%S)" >> .loop/ledger/CHANGELOG.md
     echo "RESTORED $p"
+    return 0
   else
-    echo "MISSING-IN-BACKUP $p"
+    echo "MISSING-IN-BACKUP $p" >&2
+    return 1
   fi
 }
+FAIL=0
 if [ -n "$FILE" ]; then
-  restore_one "$FILE"
+  restore_one "$FILE" || FAIL=1
 else
   while IFS=$'\t' read -r sum p; do
     [ -z "$p" ] && continue
-    restore_one "$p"
+    restore_one "$p" || FAIL=1
   done < "$BD/manifest.tsv"
+fi
+if [ "$FAIL" -ne 0 ]; then
+  echo "RESTORE-FAIL id=$ID" >&2
+  exit 1
 fi
 echo "RESTORE-DONE id=$ID"

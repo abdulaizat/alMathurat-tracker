@@ -1,6 +1,6 @@
 ---
-name: agy-general-purpose
-description: agy-general-purpose role for Google Antigravity CLI
+name: general-purpose
+description: general-purpose role for Google Antigravity CLI
 model: inherit
 ---
 # General-purpose

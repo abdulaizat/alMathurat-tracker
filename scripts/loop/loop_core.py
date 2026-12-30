@@ -40,7 +40,7 @@ CLAUDE_FRESH = {"E2": ["Implementer"], "E4": ["Implementer"]}
 
 # ---- Point 16: Google Antigravity role stack (exact display strings, G31) ----
 AGY_ROLES = CLAUDE_ROLES
-NEON_M, NEON_H, NEON_X = "Gemini 4 Neon (Medium)", "Gemini 4 Neon (High)", "Gemini 4 Neon (XHigh)"
+NEON_M, NEON_H, NEON_X = "Gemini Neon (Medium)", "Gemini Neon (High)", "Gemini Neon (XHigh)"
 HELIUM_M = "Gemini Helium (Medium)"
 AGY_E0 = {
     "Orchestrator": (NEON_M, "medium"), "Planner": (NEON_M, "medium"),
@@ -160,9 +160,9 @@ def selftest():
     assert stack("claude", "E5")["roles"]["Implementer"]["effort"] == "max"
     # Antigravity exact dispatch
     a0 = stack("antigravity", "E0")
-    assert a0["roles"]["Implementer"]["model"] == "Gemini 4 Neon (Medium)"
+    assert a0["roles"]["Implementer"]["model"] == "Gemini Neon (Medium)"
     assert a0["roles"]["Tester"]["model"] == "Gemini Helium (Medium)"
-    assert a0["roles"]["Implementer"]["dispatch"] == 'invoke_subagent(TypeName="agy-implementer", Model="Gemini 4 Neon (Medium)")'
+    assert a0["roles"]["Implementer"]["dispatch"] == 'invoke_subagent(TypeName="agy-implementer", Model="Gemini Neon (Medium)")'
     assert "pro" not in json.dumps(a0).lower() and "flash" not in json.dumps(a0).lower()
     # escalate logic
     st = load_state(os.path.join(tempfile.mkdtemp(), "STATE"))

@@ -11,19 +11,24 @@ sys.path.insert(0, os.path.join(ROOT, "scripts", "loop"))
 import loop_core
 
 ROLES = ["orchestrator", "implementer", "reviewer", "planner", "tester",
-         "explorer", "general-purpose", "advisor"]
+         "explore", "general-purpose", "advisor"]
 ALLOWED_MODELS = {
-    "Gemini 4 Neon (Medium)", "Gemini 4 Neon (High)", "Gemini 4 Neon (XHigh)",
+    "Gemini Neon (Medium)", "Gemini Neon (High)", "Gemini Neon (XHigh)",
     "Gemini Helium (Medium)",
 }
 BAD_TOKENS = ["model: pro", "model: flash", "gemini-4-hydrogen", "hydrogen", "tiered"]
 
 
-def check_agent_file(path):
-    txt = open(path, encoding="utf-8").read()
+def check_agent_file(path, expected_role=None):
+    with open(path, encoding="utf-8") as f:
+        txt = f.read()
     low = txt.lower()
     if "model: inherit" not in low:
         return "missing 'model: inherit'"
+    if "name: agy-" in low:
+        return "static role file must not use 'agy-' prefix (collides with define_subagent)"
+    if expected_role and ("name: " + expected_role) not in low:
+        return "missing 'name: %s'" % expected_role
     for tok in BAD_TOKENS[:2]:
         if tok in low:
             return "forbidden model token: " + tok
@@ -38,7 +43,7 @@ def main():
         p = os.path.join(adir, role + ".md")
         if not os.path.exists(p):
             bad.append("missing " + p); continue
-        err = check_agent_file(p)
+        err = check_agent_file(p, expected_role=role)
         if err:
             bad.append(os.path.basename(p) + ": " + err)
     stack_md = os.path.join(adir, "STACK.md")
@@ -47,6 +52,8 @@ def main():
         bad.append("STACK.md missing define_subagent")
     if 'invoke_subagent(TypeName="agy-' not in stxt:
         bad.append("STACK.md missing invoke_subagent")
+    if "Gemini 4 Neon (" in stxt:
+        bad.append("STACK.md uses stale 'Gemini 4 Neon (...)' instead of exact 'Gemini Neon (...)'")
     # Stack tables for all 6 tiers must use exact display strings, never pro/flash.
     for tier in loop_core.TIERS:
         s = loop_core.stack("antigravity", tier)
@@ -57,10 +64,15 @@ def main():
                 bad.append("tier %s role %s bad dispatch" % (tier, role))
     if selftest:
         fd, tmp = tempfile.mkstemp(suffix=".md")
-        os.write(fd, b"---\nmodel: pro\n---\n"); os.close(fd)
-        if check_agent_file(tmp) is None:
+        os.write(fd, b"---\nname: implementer\nmodel: pro\n---\n"); os.close(fd)
+        if check_agent_file(tmp, expected_role="implementer") is None:
             bad.append("selftest: fixture model: pro was not rejected")
         os.remove(tmp)
+        fd2, tmp2 = tempfile.mkstemp(suffix=".md")
+        os.write(fd2, b"---\nname: agy-implementer\nmodel: inherit\n---\n"); os.close(fd2)
+        if check_agent_file(tmp2, expected_role="implementer") is None:
+            bad.append("selftest: fixture name: agy-implementer was not rejected")
+        os.remove(tmp2)
     if bad:
         print("AGY-GATE FAIL"); [print("  - " + b) for b in bad]; return 1
     print("AGY-GATE PASS roles=%d tiers=%d (model:inherit, exact dispatch, no pro/flash)"
