@@ -32,3 +32,10 @@
 - Live: https://abdulaizat.github.io/alMathurat-tracker/apk-release.json HTTP 200; Release v1.0.0 assets downloadable.
 - Unverified on physical hardware: T-034 sideload install, T-035 Airplane Mode smoke, T-036 on-device migration (no Android phone in this environment).
 - Phase 9 (sustain): reuse keystore + increment versionCode for v1.1.0; keystore stored at ~/.keys (outside git), secrets in GitHub Actions.
+
+
+## Closure Session — PLAN-ALM-APK-CLOSE-20261230-V3 (2026-12-30T19:10+08:00)
+- Hypothesis: remaining tasks can close with local JDK 21/SDK 35 build + KVM emulator.
+- Verified: local Gradle release build SUCCESS in 55s, max RSS 120,524 KB, signed v2/v3; release APK manifest verified by apkanalyzer; migration logic test PASS.
+- Falsified: emulator path is not practical here — dl.google.com measured ~150 KB/s (1.7 GB would take hours) and no USB phone is attached. Stopped download to avoid hang.
+- Status: 33/36 plan tasks done. T-034..T-036 need a physical Android phone; exact manual steps are on the live site.

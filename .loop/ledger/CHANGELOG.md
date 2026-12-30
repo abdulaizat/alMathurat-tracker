@@ -190,3 +190,11 @@
 ## Session unknown -> 2026-12-30T19:04:59
 - files changed: .loop/EVIDENCE.md .loop/backups/LATEST .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md 
 - context index: .loop/context_index.tsv
+## Session 2026-12-30T19:10:11 -> 2026-12-30T19:35:55
+- files changed: .loop/EVIDENCE.md .loop/backups/LATEST .loop/ledger/BACKUP.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md eslint.config.js .loop/session.lock src/storage/__tests__/crossOriginMigration.test.ts 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T19:35:55 -> 2026-12-30T19:35:55
+- files changed: .loop/EVIDENCE.md .loop/backups/LATEST .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md eslint.config.js .loop/session.lock src/storage/__tests__/crossOriginMigration.test.ts 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T19:35:56
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T19:35:56

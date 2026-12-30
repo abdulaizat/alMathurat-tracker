@@ -716,3 +716,6 @@
 - tsconfig.json changed (pre-session 2026-12-30T19:03:29)
 - vite.config.ts changed (pre-session 2026-12-30T19:03:29)
 - vitest.config.ts changed (pre-session 2026-12-30T19:03:29)
+- android/app/src/main/assets/public/apk-release.json changed (pre-session 2026-12-30T19:35:55)
+- android/app/src/main/assets/public/index.html changed (pre-session 2026-12-30T19:35:55)
+- eslint.config.js changed (pre-session 2026-12-30T19:35:55)
