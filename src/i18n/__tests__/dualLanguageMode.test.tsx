@@ -15,6 +15,8 @@ async function resetAll() {
     'nmc:v1:prefs',
     JSON.stringify({ ...DEFAULT_PREFERENCES, tapDebounceMs: 0, autoAdvance: false })
   );
+  // Pin slot so the test is deterministic at any CI wall-clock time.
+  localStorage.setItem('nmc:v1:lastSlot', 'subuh');
   document.documentElement.lang = 'ms';
   document.documentElement.setAttribute('data-slot', 'subuh');
 }
