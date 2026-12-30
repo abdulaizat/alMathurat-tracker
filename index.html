@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ms" data-slot="subuh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F8B6D" />
+    <meta
+      name="description"
+      content="NurMathurat Ceria — Kaunter hafalan Al-Mathurat harian selepas Subuh dan Asar. Mesra kanak-kanak, luar talian, tiada akaun."
+    />
+    <link rel="icon" type="image/svg+xml" href="/alMathurat-tracker/favicon.svg" />
+    <link rel="apple-touch-icon" href="/alMathurat-tracker/icons/apple-touch-icon.png" />
+    <title>NurMathurat Ceria — Al-Mathurat Tracker</title>
+    <script>
+      // Pre-paint theme hydration from localStorage hot-cache to prevent FOUC.
+      (function () {
+        try {
+          var slot = localStorage.getItem('nmc:v1:lastSlot');
+          if (slot === 'subuh' || slot === 'asar') {
+            document.documentElement.setAttribute('data-slot', slot);
+          }
+          var lang = localStorage.getItem('nmc:v1:lang');
+          if (lang === 'ar-ms') document.documentElement.lang = 'ms';
+          if (lang === 'ar-en') document.documentElement.lang = 'en';
+          var raw = localStorage.getItem('nmc:v1:prefs');
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && typeof p.arabicFontScale === 'string') {
+              document.documentElement.setAttribute('data-arabic-scale', p.arabicFontScale);
+            }
+            if (lang === null && p) {
+              if (p.translationLanguageMode === 'ar-en') document.documentElement.lang = 'en';
+              else if (p.schemaVersion === 2) document.documentElement.lang = 'ms';
+            }
+          }
+        } catch (e) {
+          /* ignore private-mode storage errors */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

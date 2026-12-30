@@ -9,6 +9,16 @@
       "id": "H2",
       "text": "JAKIM PDF copyright restricts verbatim reproduction of its Malay translation, requiring open-licensed Arabic/translation text while preserving JAKIM canonical structure.",
       "confidence": 0.95
+    },
+    {
+      "id": "H-LANG-1",
+      "text": "First-class TranslationLanguageMode ('ms' default = Arabic+Bahasa Malaysia, 'en' = Arabic+English) driving both recitation translation display and synchronized UI localization (with optional Rumi toggle) reduces child cognitive load and eliminates mixed-language UI friction.",
+      "confidence": 0.9
+    },
+    {
+      "id": "H-LANG-2",
+      "text": "Keep independent showMalay + showEnglish checkboxes and only change defaults.",
+      "confidence": 0.25
     }
   ],
   "claims": [
@@ -25,6 +35,26 @@
     {
       "text": "Morning vs evening recitation switches phrasing between pagi (asbahna) and petang (amsaina).",
       "quote": "Sesungguhnya kami terjaga di pagi hari (di petang hari) dengan (kesedaran bahawa) Kerajaan (bumi dan segala isinya) ini seluruhnya adalah milik Allah. (3x)",
+      "status": "supported"
+    },
+    {
+      "text": "v1 FR-011 uses independent checkboxes for Malay and English instead of a Dual Translation Language Mode",
+      "quote": "Display **Uthmani Arabic** (primary, large, high-contrast) with independent toggles for **Transliteration (Rumi)**, **Child-Friendly Malay Translation**, and **English Translation**. (v1 L220)",
+      "status": "supported"
+    },
+    {
+      "text": "v1 UserPreferences models showMalay and showEnglish booleans without a translationLanguageMode field",
+      "quote": "showRumi: boolean; showMalay: boolean; showEnglish: boolean; (v1 L669-671)",
+      "status": "supported"
+    },
+    {
+      "text": "v1 RecitationItem omits an English virtue tip field (only virtueTipMalay exists)",
+      "quote": "virtueTipMalay?: string; // Short kid-friendly encouragement note (v1 L629)",
+      "status": "supported"
+    },
+    {
+      "text": "v1 never mentions Bahasa Malaysia verbatim",
+      "quote": "No relevant quotes found.",
       "status": "supported"
     }
   ]

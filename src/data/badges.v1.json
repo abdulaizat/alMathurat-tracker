@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "badges": [
+    {
+      "badgeId": "first-subuh",
+      "icon": "🌟",
+      "nameMalay": "Bintang Subuh Pertama",
+      "nameEnglish": "First Fajr Star",
+      "descriptionMalay": "Selesaikan bacaan Al-Mathurat selepas Subuh.",
+      "descriptionEnglish": "Finish the Al-Mathurat recitation after Fajr."
+    },
+    {
+      "badgeId": "first-asar",
+      "icon": "🌙",
+      "nameMalay": "Bulan Sabit Asar Pertama",
+      "nameEnglish": "First Asr Crescent",
+      "descriptionMalay": "Selesaikan bacaan Al-Mathurat selepas Asar.",
+      "descriptionEnglish": "Finish the Al-Mathurat recitation after Asr."
+    },
+    {
+      "badgeId": "streak-3",
+      "icon": "⭐",
+      "nameMalay": "Istiqamah 3 Hari",
+      "nameEnglish": "3-Day Streak",
+      "descriptionMalay": "Baca Al-Mathurat 3 hari berturut-turut.",
+      "descriptionEnglish": "Read Al-Mathurat for 3 days in a row."
+    },
+    {
+      "badgeId": "streak-7",
+      "icon": "🏅",
+      "nameMalay": "Wira 7 Hari",
+      "nameEnglish": "7-Day Hero",
+      "descriptionMalay": "Baca Al-Mathurat 7 hari berturut-turut.",
+      "descriptionEnglish": "Read Al-Mathurat for 7 days in a row."
+    },
+    {
+      "badgeId": "kubra-hero",
+      "icon": "👑",
+      "nameMalay": "Juara Al-Kubra",
+      "nameEnglish": "Al-Kubra Champion",
+      "descriptionMalay": "Selesaikan bacaan Al-Kubra yang lengkap.",
+      "descriptionEnglish": "Complete the full Al-Kubra recitation."
+    },
+    {
+      "badgeId": "streak-30",
+      "icon": "🌻",
+      "nameMalay": "Sahabat 30 Hari",
+      "nameEnglish": "30-Day Companion",
+      "descriptionMalay": "Baca Al-Mathurat 30 hari berturut-turut.",
+      "descriptionEnglish": "Read Al-Mathurat for 30 days in a row."
+    }
+  ]
+}

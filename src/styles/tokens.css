@@ -1,0 +1,130 @@
+/* Self-hosted offline fonts (WOFF2 subsets in /public/fonts) */
+@font-face {
+  font-family: 'Fredoka';
+  src: url('/fonts/fredoka-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fredoka';
+  src: url('/fonts/fredoka-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fredoka';
+  src: url('/fonts/fredoka-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Scheherazade New';
+  src: url('/fonts/scheherazade-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Scheherazade New';
+  src: url('/fonts/scheherazade-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* Typography */
+  --font-display: 'Fredoka', 'Baloo 2', cursive;
+  --font-body: 'Nunito', sans-serif;
+  --font-arabic: 'Scheherazade New', 'Amiri', serif;
+
+  /* Spacing & Radii (Chunky Tactile Toy-Block Feel) */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+  --tap-min: 48px;
+  --counter-diameter: 136px;
+
+  /* Motion Choreography */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-tap: 140ms;
+  --dur-reveal: 420ms;
+
+  --arabic-size: 2.1rem;
+}
+:root[data-arabic-scale='sm'] { --arabic-size: 1.5rem; }
+:root[data-arabic-scale='md'] { --arabic-size: 2.1rem; }
+:root[data-arabic-scale='lg'] { --arabic-size: 2.35rem; }
+:root[data-arabic-scale='xl'] { --arabic-size: 2.6rem; }
+
+/* SUBUH (PAGI / MORNING) — Warm Mint & Golden Sunrise */
+:root[data-slot='subuh'] {
+  --bg-sky-top: #FFF6DC;
+  --bg-sky-mid: #E6F7F1;
+  --bg-sky-bot: #D5EFE6;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #FFFDF7;
+  --surface-muted: #EDF7F3;
+
+  --ink-primary: #14362E;
+  --ink-secondary: #345C52;
+  --ink-arabic: #0E2A23;
+
+  --brand-primary: #0F8B6D;
+  --brand-primary-hover: #0B735A;
+  --brand-primary-shadow: #095845;
+  --brand-accent: #F59E0B;
+  --brand-accent-soft: #FEF3C7;
+  --brand-coral: #F97316;
+
+  --ring-track: #D1EAE1;
+  --ring-fill: #0F8B6D;
+  --ring-complete: #F59E0B;
+  --border-card: #BCE3D5;
+  --shadow-card: 0 10px 28px rgba(15, 139, 109, 0.12), 0 3px 0 #BCE3D5;
+}
+
+/* ASAR (PETANG / EVENING) — Warm Apricot & Cozy Indigo Twilight */
+:root[data-slot='asar'] {
+  --bg-sky-top: #FFF1E6;
+  --bg-sky-mid: #FDE4D0;
+  --bg-sky-bot: #E7E9F7;
+  --surface-card: #FFFDFB;
+  --surface-elevated: #FFFFFF;
+  --surface-muted: #F9ECE2;
+
+  --ink-primary: #1E2547;
+  --ink-secondary: #434B70;
+  --ink-arabic: #151B36;
+
+  --brand-primary: #D96B27;
+  --brand-primary-hover: #BF5A1D;
+  --brand-primary-shadow: #8F4112;
+  --brand-accent: #EAB308;
+  --brand-accent-soft: #FEF9C3;
+  --brand-coral: #2B59C3;
+
+  --ring-track: #F3D5BE;
+  --ring-fill: #D96B27;
+  --ring-complete: #EAB308;
+  --border-card: #F0C9AC;
+  --shadow-card: 0 10px 28px rgba(217, 107, 39, 0.14), 0 3px 0 #F0C9AC;
+}

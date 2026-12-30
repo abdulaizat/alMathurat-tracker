@@ -1,0 +1,78 @@
+import type { ReactNode } from 'react';
+import type {
+  PrayerSlot,
+  RecitationItem,
+  TranslationLanguageMode,
+  UserPreferences
+} from '../../types/mathurat';
+import { resolveItemContent } from '../../data/datasetLoader';
+import { t } from '../../i18n/i18n';
+
+interface Props {
+  item: RecitationItem;
+  slot: PrayerSlot;
+  preferences: UserPreferences;
+}
+
+export function RecitationCard({ item, slot, preferences }: Props): ReactNode {
+  const lang: TranslationLanguageMode = preferences.translationLanguageMode;
+  const view = resolveItemContent(item, slot, lang);
+  const categoryLabel =
+    item.category === 'quran'
+      ? t('chipQuran', lang)
+      : item.category === 'selawat'
+        ? t('chipSelawat', lang)
+        : item.category === 'zikir'
+          ? t('chipZikir', lang)
+          : t('chipDoa', lang);
+  const translationLabel =
+    view.translationLang === 'ms' ? t('labelTranslationMs', lang) : t('labelTranslationEn', lang);
+
+  return (
+    <article className="recitation-card reveal" style={{ ['--stagger-index' as string]: 1 }}>
+      <div className="item-meta">
+        <span className="item-chip">{t('itemNo', lang, { n: item.order + 1 })}</span>
+        <span className="item-chip">{item.sourceRef}</span>
+        <span className="item-chip">{categoryLabel}</span>
+        <span className="item-chip">{t('itemTarget', lang, { n: item.targetCount })}</span>
+        {item.jakimPrintedCount !== undefined && item.jakimPrintedCount !== item.targetCount && (
+          <span className="item-chip">{t('itemJakim', lang, { n: item.jakimPrintedCount })}</span>
+        )}
+      </div>
+
+      <h2 className="item-title" data-testid="item-title">
+        {view.title}
+      </h2>
+
+      <p
+        className="arabic-text"
+        dir="rtl"
+        lang="ar"
+        data-testid="arabic-text"
+        data-scale={preferences.arabicFontScale}
+      >
+        {view.arabicUthmani}
+      </p>
+
+      {preferences.showRumi && (
+        <p className="translation-block" data-testid="rumi-text">
+          <span className="translation-label">{t('labelRumi', lang)}</span>
+          {view.rumi}
+        </p>
+      )}
+      <p
+        className="translation-block"
+        lang={view.translationLang}
+        data-testid="translation-text"
+      >
+        <span className="translation-label">{translationLabel}</span>
+        {view.translation}
+      </p>
+      {view.virtueTip && (
+        <p className="virtue-tip" data-testid="virtue-tip">
+          💡 {view.virtueTip}
+        </p>
+      )}
+    </article>
+  );
+}

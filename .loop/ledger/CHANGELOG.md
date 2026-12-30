@@ -80,3 +80,30 @@
 ## Session 2026-12-30T09:49:42 -> 2026-12-30T09:57:58
 - files changed: .loop/ledger/BACKUP.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md scripts/loop/__pycache__/loop_core.cpython-312.pyc .loop/INTENT.md .loop/SPEC.md .loop/STATE .loop/backups/20261230-092910/ .loop/ledger/EINSTEIN.md .loop/lessons.jsonl .loop/out/ .loop/phase4_state.json .loop/research_notes.json .loop/session.lock docs/plan/ scripts/avo/__pycache__/ 
 - context index: .loop/context_index.tsv
+## Session 2026-12-30T10:26:15 -> 2026-12-30T10:37:25
+- files changed: .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/backups/LATEST .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md .loop/research_notes.json .gitignore .loop/session.lock docs/DATA_PROVENANCE.md eslint.config.js index.html package-lock.json package.json public/ src/ tsconfig.json vite.config.ts vitest.config.ts 
+- context index: .loop/context_index.tsv
+
+## 2026-12-30T11:35:00+08:00 — NurMathurat Ceria v2 implementation
+- Implemented plan v2 (Dual Translation Language Mode ar-ms default / ar-en alternate).
+- Built full Vite 6 + React 19 + TS 5 app: 41-item bilingual dataset, i18n dictionary (<4 KB gz), v1->v2 migration, IndexedDB repository, backup V2, streak/badge engine, kids UI, offline PWA.
+- Verified: 59/59 tests, 0 TS/ESLint errors, aesthetics PASS, build 8.99 s, RSS 298 MiB, bundle 116.5 KB gz, preview smoke PASS.
+- Open: T-032 remote push + live GitHub Pages deploy (needs user consent; live URL currently 404).
+## Session unknown -> 2026-12-30T11:34:06
+- files changed: .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/backups/LATEST .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md .loop/lessons.jsonl .loop/research_notes.json README.md .github/ .gitignore LICENSE docs/DATA_PROVENANCE.md eslint.config.js index.html package-lock.json package.json public/ scripts/benchmark_resources.sh scripts/preview_local.sh scripts/verify_aesthetics_tokens.sh src/ tsconfig.json vite.config.ts vitest.config.ts 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T11:34:06 -> 2026-12-30T11:34:07
+- files changed: .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/backups/LATEST .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md .loop/lessons.jsonl .loop/research_notes.json README.md .github/ .gitignore .loop/session.lock LICENSE docs/DATA_PROVENANCE.md eslint.config.js index.html package-lock.json package.json public/ scripts/benchmark_resources.sh scripts/preview_local.sh scripts/verify_aesthetics_tokens.sh src/ tsconfig.json vite.config.ts vitest.config.ts 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T11:34:08
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T11:34:08
+## Session 2026-12-30T11:34:18 -> 2026-12-30T11:34:18
+- files changed: .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md .loop/lessons.jsonl .loop/research_notes.json README.md .github/ .gitignore .loop/session.lock LICENSE docs/DATA_PROVENANCE.md eslint.config.js index.html package-lock.json package.json public/ scripts/benchmark_resources.sh scripts/preview_local.sh scripts/verify_aesthetics_tokens.sh src/ tsconfig.json vite.config.ts vitest.config.ts 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T11:34:18
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T11:34:18
+## Session 2026-12-30T11:34:42 -> 2026-12-30T11:34:42
+- files changed: .loop/EVIDENCE.md .loop/INTENT.md .loop/SPEC.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/BACKUP.md .loop/ledger/CHANGELOG.md .loop/ledger/EINSTEIN.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md .loop/lessons.jsonl .loop/research_notes.json README.md .github/ .gitignore .loop/session.lock LICENSE docs/DATA_PROVENANCE.md eslint.config.js index.html package-lock.json package.json public/ scripts/benchmark_resources.sh scripts/preview_local.sh scripts/verify_aesthetics_tokens.sh src/ tsconfig.json vite.config.ts vitest.config.ts 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T11:34:42
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T11:34:42

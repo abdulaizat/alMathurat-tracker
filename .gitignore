@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.loop/out/
+.loop/backups/
+*.log
+.DS_Store

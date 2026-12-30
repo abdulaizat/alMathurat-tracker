@@ -1,11 +1,42 @@
 # Step Task List Ledger
-- ID: TASKLIST-20261230-095200-ALMATHURAT-V1
-- Timestamp: 2026-12-30T09:58:00+08:00
+- Date/time: 2026-12-30T11:35:00+08:00
+- ID: TASKLIST-20261230-104500-ALMATHURAT-V2-IMPL
+- Timestamp: 2026-12-30T10:45:00+08:00
+- Closed: 2026-12-30T11:35:00+08:00
+- Result: 34/35 tasks PASS locally; T-032 (remote push + live GitHub Pages deploy) awaits user consent.
 
-- [x] T1: Pre-session staleness check (`scripts/check_arch_staleness.sh --phase pre`) and inspect harness loop rules.
-- [x] T2: Research `docs/archive/Al-Mathurat-JAKIM.pdf` (44 pages), reference apps, and Al-Sughra vs Al-Kubra structure & UI/UX patterns.
-- [x] T3: Record `.loop/INTENT.md`, Einstein 9-phase ledger, quote-backed research notes, and 4-phase workflow transitions.
-- [x] T4: Define Antigravity CLI subagent roles (`agy-implementer`, `agy-reviewer`) using exact display model names per G31 (`docs/harness/LOOP.md`).
-- [x] T5: Draft and export exhaustive implementation plan `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_plan_v1.md` (872 lines).
-- [x] T6: Run Reviewer escalation loop (`agy-reviewer`, `Gemini Neon (Medium)`): Round 1 `VERDICT: FAIL` (3 verified findings) -> `CORRECTION` -> Round 2 `VERDICT: PASS`.
-- [x] T7: Run post-session staleness check (`scripts/check_arch_staleness.sh --phase post`), record lessons, and commit/push.
+- [x] T-001: Scaffold Vite 6 + React 19 + TS 5 files, base `/alMathurat-tracker/`, anti-OOM scripts.
+- [x] T-002: Created `scripts/benchmark_resources.sh` and `scripts/preview_local.sh`. Evidence: `.loop/out/build_rss.log`.
+- [x] T-003: Configured ESLint + Vitest (`happy-dom`, `--maxWorkers=2`). Evidence: 16 files / 59 tests pass.
+- [x] T-004: Created `src/types/mathurat.ts` (v2 schema). Evidence: `tsc --noEmit` exit 0.
+- [x] T-005: Created `docs/DATA_PROVENANCE.md`.
+- [x] T-006: Authored bilingual `src/data/alMathurat.v1.json` (41 items, BM + EN titles/translations/virtue tips).
+- [x] T-007: Updated `datasetLoader.ts` (`resolveItemContent(item, slot, lang)`), bilingual `badges.v1.json`, dataset tests.
+- [x] T-033: Implemented `src/i18n/strings.ts`, `i18n.ts`, `i18n.test.ts` (key parity, non-empty, interpolation, 4015 B gz < 4 KB).
+- [x] T-008: PoC-1 `recitationEngine.ts` + 11 tests.
+- [x] T-009: PoC-2 mode-switch preservation + bilingual slot resolver tests.
+- [x] T-010: PoC-3 `db.ts`, `migration.ts`, `repository.ts`, `backupService.ts` + persistence tests (IDB + fake-indexeddb).
+- [x] T-011: PoC-4 styles tokens/motion/global + self-hosted fonts + `verify_aesthetics_tokens.sh` PASS.
+- [x] T-012: PoC-5 baseline benchmark: peak RSS 298 MiB, wall 8.986 s, swap delta 0.
+- [x] T-034: PoC-6 `dualLanguageMode.test.tsx` (ar-ms default, BM|EN switch, 0 progress loss, html lang, Rumi independent).
+- [x] T-035: `migration.test.ts` (4 truth-table cases, showRumi preserved, ExportPayloadV1 -> V2 import).
+- [x] T-013: `streakEngine.ts` + 7 tests (boundary, streak, badges idempotency).
+- [x] T-014: `soundFx.ts`, `wakeLock.ts` + 3 tests.
+- [x] T-015: `TrackerContext.tsx` with i18n + `syncDocumentLang` + zero progress loss.
+- [x] T-016: `AtmosphericBg.tsx`.
+- [x] T-017: `TopBar.tsx`, `DailyStatusPills.tsx` + test.
+- [x] T-018: `RecitationCard.tsx` + test.
+- [x] T-019: `TactileCounter.tsx` + test.
+- [x] T-020: `WiridDrawer.tsx` + test.
+- [x] T-021: `RecitationStage.tsx` + end-to-end Sughra completion test.
+- [x] T-022: `IstiqamahCalendar.tsx` + test.
+- [x] T-023: `BadgeGallery.tsx`, `CelebrationModal.tsx` + test.
+- [x] T-024: `PreferencesModal.tsx` + integration test (language switch, export V2, V1/V2 import, invalid JSON localized error).
+- [x] T-025: `GuideModal.tsx`, `BrandFooter.tsx` (bilingual, diagnostics, JAKIM notice, issue template links).
+- [x] T-026: `vite-plugin-pwa` manifest + SW generated (`dist/sw.js`, `dist/manifest.webmanifest`, 33 precache entries).
+- [x] T-027: `bash scripts/preview_local.sh --smoke` PASS (HTTP 200 under `/alMathurat-tracker/`).
+- [x] T-028: `npm run verify:all` PASS (0 TS errors, 0 ESLint errors, 59/59 tests, aesthetics PASS, build OK).
+- [x] T-029: Final benchmark: peak RSS 298 MiB, wall 8.99 s < 15 s, JS+CSS gzip 116,513 B < 150 KB, i18n gz 4,015 B < 4 KB.
+- [x] T-030: `.github/workflows/deploy-pages.yml` YAML valid, targets `github-pages`.
+- [x] T-031: Bilingual `.github/ISSUE_TEMPLATE/bug_report.md` and `translation_review.md` present and linked from `BrandFooter.tsx`.
+- [ ] T-032: Push to `main` and verify live `https://abdulaizat.github.io/alMathurat-tracker/` — BLOCKED on user consent for `git push`/deploy. Live URL currently returns HTTP 404.

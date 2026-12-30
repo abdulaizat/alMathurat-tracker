@@ -1,70 +1,228 @@
-# SPEC — Sync Octa CLI 28-Point Harness Remediation & Resource Optimization
+# Specification: Al-Mathurat Daily Tracker Plan v2 (Dual Translation Language Mode)
 
-## SCOPE-IN
-Traced to `.loop/INTENT.md`:
-- **Point 16 / G31 Antigravity CLI Model+Effort Dispatch & Role Naming** — `"Point 16: Google Antigravity CLI effort-scoped stack E0-E5 (Gemini 4 Neon / Gemini Helium), G31 bug fix (static .agents/agents/*.md use model: inherit; session registration via define_subagent(Name=\"agy-<role>\") + exact invoke_subagent(Model=\"Gemini Neon (Medium|High|XHigh)\" | \"Gemini Helium (Medium)\"); live transcript.jsonl verification proving 0 Hydrogen, 0 accidental Helium-xhigh, 0 parent-lock mismatches)."`
-- **Zero-Defect Script Logic (End-to-End Functional Wiring)** — `"work (wire 28 points fully functional) 100% correctly end to end (zero miss, zero bug, zero flaw and zero defect)"`
-- **5 AI Agent Weakness Vectors & Grounding Docs (Point 17 + Mandate)** — `"Point 17: Centralized mandatory grounding docs (PROOFS_OF_CONCEPT.md, REQUIREMENTS.md, DESIGNS.md) updated with every change"` and `"plus addressing all 5 AI agent weakness vectors (Cognitive Limits, Semantic Failure, Security/Supply Chain, Integration Fragility, Human Friction)"`
-- **Laptop Resource Optimization (i5-8350U 4c/8t, 5.8Gi RAM, 3.0Gi swap)** — `"Please be extra careful of OOM, slow processing, stale and hang due to a limited resource as follow: robustly optimize according to this Laptop architecture: ... Intel(R) Core(TM) i5-8350U ... Mem: 5.8Gi ... Swap: 3.0Gi"`
+- **Spec ID**: `SPEC-ALM-20261230-V2`
+- **Target Artifact**: `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_plan_v2.md`
+- **Baseline Artifact (Read-Only)**: `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_plan_v1.md`
+- **Methodology**: Einstein 9-Phase Scientific Workflow + Quote-Backed Research Discipline + 4-Phase R&D-to-Market Workflow
 
-## SCOPE-OUT
-- Application business logic for the Al-Mathurat daily tracker UI/features outside harness engineering (`AGENTS.md`: `"The work here is harness engineering"`).
-- Modifying Claude Code CLI stack models (`Opus 5.5` / `Haiku 5.5`) or breaking existing Points 1–15, 18–28 passing behavior.
-- Adding speculative abstractions, background daemons, or heavy external Python/Node dependencies (forbidden by `AGENTS.md` and 5.8Gi RAM constraint).
+---
 
-## ACCEPTANCE CRITERIA
-- AC-1: Antigravity CLI exact `invoke_subagent` Model enum strings (`"Gemini Neon (Medium)"`, `"Gemini Neon (High)"`, `"Gemini Neon (XHigh)"`, `"Gemini Helium (Medium)"`) replace `"Gemini 4 Neon (Medium|High|XHigh)"` in `scripts/loop/loop_core.py`, `scripts/gate_antigravity_agents.py`, `scripts/score_octa_harness.sh`, `.agents/agents/STACK.md` (also fixing E1 planner mapping: `agy-planner E0` under Medium, `agy-planner E1` under High), and grounding/loop docs (`docs/harness/LOOP.md`, `docs/harness/REQUIREMENTS.md`, `docs/harness/DESIGNS.md`, `docs/harness/PROOFS_OF_CONCEPT.md`, `docs/harness/HARNESS_PLAN_28.md`).
-- AC-2: Static `.agents/agents/*.md` role files use unprefixed `name: <role>` (no `agy-` prefix collision with `define_subagent(Name="agy-<role>")`) and `model: inherit` (never `pro`/`flash`); `explore` role naming is aligned consistently across `.agents/agents/`, `scripts/gate_octa_cli_agents.py`, and `scripts/gate_antigravity_agents.py`, and both gate scripts pass (including `--selftest`).
-- AC-3: `scripts/verify_agy_transcript.py` exists, passes `--selftest`, and scans Antigravity `transcript.jsonl` files to verify 0 Hydrogen, 0 accidental Helium-xhigh, and exact allowed model IDs (`gemini-helium-medium`, `gemini-4-neon-medium`, `gemini-4-neon-high`, `gemini-4-neon-xhigh`).
-- AC-4: Script logic bugs are fixed and verified: `scripts/einstein_workflow.py phases` prints all 9 phases; `scripts/restore_from_ledger.sh --id <id> --file <missing>` exits non-zero; `scripts/auto_commit_push.sh` exits non-zero on real push failure unless `--allow-offline` is explicitly passed; `scripts/mailbox.py` uses `with open(...)` and handles concurrent `FileNotFoundError` cleanly; `scripts/check_arch_staleness.sh` uses fixed-string tab-delimited matching and cleans up `mktemp` files via `trap ... EXIT`.
-- AC-5: `scripts/rsi_loop.py` wires real evaluation + AVO candidate/mutation check (`scripts/avo/avo.py`), enforces bounded `subprocess.run(..., timeout=60)` with output truncation caps, and reports `IMPROVED` only when evaluation and verification succeed.
-- AC-6: All 5 AI Agent Weakness Vectors (Cognitive Limits & Execution Thrashing, Semantic Failure & Architectural Decay, Security/Privacy/Supply Chain Threats, Integration Fragility/Context Drift/Multi-Agent Chaos, Increased Friction for Human Developers) are explicitly documented in `docs/harness/REQUIREMENTS.md`, `docs/harness/DESIGNS.md`, `docs/harness/PROOFS_OF_CONCEPT.md`, and `docs/harness/HARNESS_PLAN_28.md`; `ave/avo.py` typo in `docs/harness/DESIGNS.md` is fixed to `avo/avo.py`; `scripts/harness_grounding.py` passes.
-- AC-7: Resource optimization for i5-8350U (4c/8t, 5.8Gi RAM, 3.0Gi swap): `scripts/check_arch_staleness.sh` and `scripts/backup_ledger.sh` exclude heavy directories (`node_modules`, `.venv`, `venv`, `build`, `dist`, `__pycache__`, `.next`, `.cache`, `target`) and eliminate per-file subprocess storms so pre/post session runs in `<1s` with minimal RAM; resource-bounded concurrency rule (max 1–2 concurrent subagents) is documented in `docs/harness/DESIGNS.md` and `docs/harness/LOOP.md`.
-- AC-8: Full end-to-end verification passes: `bash scripts/score_octa_harness.sh` outputs `SCORE 28/28` (exit 0), `bash scripts/verify_octa_harness.sh` outputs `VERIFY PASS failures=0` (exit 0), `python3 scripts/loop/loop_core.py selftest` passes, and `CLAUDE.md`/`AGENTS.md`/`GEMINI.md` remain `<200` lines and 3-way identical after `bash scripts/sync_context_mirror.sh`.
+## 1. SCOPE-IN / SCOPE-OUT (Traced to Verbatim `.loop/INTENT.md`)
 
-## STEPS
-- S1 (AC-1, AC-2): Update Antigravity model enum strings to `"Gemini Neon (Medium|High|XHigh)"` and `"Gemini Helium (Medium)"`, fix `STACK.md` E1 planner mapping, remove `agy-` prefix from static `.agents/agents/*.md` frontmatter while keeping `model: inherit` and aligning `explore` naming, and update `gate_antigravity_agents.py`, `gate_octa_cli_agents.py`, `score_octa_harness.sh`, and `loop_core.py`. files: `scripts/loop/loop_core.py`, `scripts/gate_antigravity_agents.py`, `scripts/gate_octa_cli_agents.py`, `scripts/score_octa_harness.sh`, `.agents/agents/STACK.md`, `.agents/agents/*.md`
-- S2 (AC-3): Implement `scripts/verify_agy_transcript.py` with `--selftest` and live `transcript.jsonl` verification for 0 Hydrogen, 0 accidental Helium-xhigh, and exact allowed model IDs. files: `scripts/verify_agy_transcript.py`
-- S3 (AC-4, AC-5, AC-7): Fix script logic bugs in `einstein_workflow.py`, `restore_from_ledger.sh`, `auto_commit_push.sh`, `mailbox.py`, `rsi_loop.py` (wire AVO + bounded `timeout=60` + output truncation + honest `IMPROVED` gating), and optimize `check_arch_staleness.sh` + `backup_ledger.sh` (heavy-dir exclusions, batch hashing / no per-file subprocess storm, `grep -F`/fixed-string tab matching, `trap` cleanup). files: `scripts/einstein_workflow.py`, `scripts/restore_from_ledger.sh`, `scripts/auto_commit_push.sh`, `scripts/mailbox.py`, `scripts/rsi_loop.py`, `scripts/check_arch_staleness.sh`, `scripts/backup_ledger.sh`
-- S4 (AC-1, AC-6, AC-7): Update grounding & harness docs with exact Antigravity Model enum strings, all 5 AI Agent Weakness Vectors, `avo/avo.py` typo fix, and resource-bounded concurrency rule (max 1–2 concurrent subagents). files: `docs/harness/REQUIREMENTS.md`, `docs/harness/DESIGNS.md`, `docs/harness/PROOFS_OF_CONCEPT.md`, `docs/harness/HARNESS_PLAN_28.md`, `docs/harness/LOOP.md`
-- S5 (AC-8): Run full verification suite (`score_octa_harness.sh`, `verify_octa_harness.sh`, `verify_agy_transcript.py`, `sync_context_mirror.sh`, `check_phase_gate.py`, `check_handoff.py`), record evidence, and verify `<1s` staleness check timing. files: `.loop/ledger/TASKLIST.md`
+> Verbatim `.loop/INTENT.md`:
+> `"revise this plan /home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_plan_v1.md to make dual translation language mode: arabic with Bahasa Malaysia translation mode (default) and Arabic with English translation mode. the revised plan will become /home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_plan_v2.md. use agy cli agent role escalation loop until pass. use einstein skill and research skill end to end"`
 
-## TEST COMMANDS
-All commands are deterministic, single-threaded/low-RAM, and safe on i5-8350U (4c/8t, 5.8Gi RAM):
+### SCOPE-IN
+1. **Create `docs/plan/alMathurat_tracker_plan_v2.md`** (`Plan ID: PLAN-ALM-20261230-V2`, `Version: v2.0`, preserving all v1 structural pillars, JAKIM copyright compliance, 5.8 GiB RAM optimization, and GitHub Pages deployment) — traced to: `"revise this plan .../alMathurat_tracker_plan_v1.md ... the revised plan will become .../alMathurat_tracker_plan_v2.md"`.
+2. **Introduce Dual Translation Language Mode end-to-end across all 7 sections**:
+   - **Mode 1 (Default): Arabic + Bahasa Malaysia (`ar-ms` / UI locale `ms`)** — Uthmani Arabic primary + child-friendly Bahasa Malaysia translation + Bahasa Malaysia UI chrome, item titles, virtue tips (`virtueTipMalay`), brand tagline, footer links, guide modal, badges, error messages, and Pagi/Petang phrasing.
+   - **Mode 2: Arabic + English (`ar-en` / UI locale `en`)** — Uthmani Arabic primary + child-friendly English translation + English UI chrome, item titles, virtue tips (`virtueTipEnglish`), brand tagline, footer links, guide modal, badges, error messages, and Morning/Evening phrasing.
+   - **Invariants**: Uthmani Arabic (`dir="rtl" lang="ar"`) is ALWAYS displayed in both modes; Rumi transliteration remains an independent optional toggle (`showRumi`).
+   - **Controls & Persistence**: One-tap language mode switcher (`BM | EN` segmented pill in `TopBar` + setting in `PreferencesModal`) with instant zero-reload switching, zero session progress loss, persisted in `UserPreferences.translationLanguageMode` + `localStorage` hot-cache (`nmc:v1:lang` / `nmc:v1:prefs`), plus backward-compatible migration from v1 `showMalay`/`showEnglish` preferences and `ExportPayloadV1` → `ExportPayloadV2`.
+   - Traced to: `"to make dual translation language mode: arabic with Bahasa Malaysia translation mode (default) and Arabic with English translation mode"`.
+3. **Propagate Dual Translation Language Mode consistently across all 7 sections**:
+   - **Metadata & Brand**: `PLAN-ALM-20261230-V2`, `v2.0`, bilingual (`ar-ms` default + `ar-en`) tagline, brand story, useful links, and social/feedback labels.
+   - **Section 1 (Einstein 9-Phase + Quote-Backed Research)**: Update all 9 Einstein phases (including Paradox, Break Dogma, Asymmetry #3 for language-mode drift vs progress preservation, Principle Theory P5, Postulates, Formalization, Validation, Sustain) and add Competing Language-Mode Hypotheses (`H-LANG-1`, `H-LANG-2`, `H-LANG-3`) with calibrated confidence and direct quote citations (marking missing quotes `[]` / `"No relevant quotes found."`).
+   - **Section 2 (4-Phase R&D-to-Market)**: Update Research, Invention, Innovation, and Systemic Feedback phases to include Bahasa Malaysia & English child-friendly translation authoring, i18n dictionary validation, and bilingual issue reporting.
+   - **Section 3 (PoCs)**: Update PoC-2/PoC-3/PoC-4 or add **PoC-6: Dual Translation Language Mode (`ar-ms` default ↔ `ar-en`), Synchronized UI Localization & v1→v2 Preference Migration** with deterministic Vitest verification command and pass/fail metrics.
+   - **Section 4 (Requirements)**: Revise `FR-011` from independent `showMalay`/`showEnglish` booleans to Dual Translation Language Mode (`ar-ms` default, `ar-en` alternate, always-on Arabic + independent `showRumi`), add new FRs (`FR-027` One-Tap `BM | EN` Switcher, `FR-028` Synchronized Bilingual UI Chrome & Virtue Tips, `FR-029` Backward-Compatible v1→v2 Preference & Export Migration), and add NFRs (`NFR-017` Screen-Reader `lang="ms"`/`lang="en"` + `lang="ar" dir="rtl"` Accessibility, `NFR-018` Lightweight `< 4 KB` gzipped static i18n dictionary budget). Update Table 4.2 notes to mention bilingual titles and virtue tips.
+   - **Section 5 (Technical Architecture)**: Update Directory Tree (`src/i18n/strings.ts`, `src/i18n/i18n.ts`, `src/i18n/__tests__/i18n.test.ts`), Component Hierarchy (`TopBar` with `BM | EN` pill, `RecitationCard` with single active translation + virtue tip), Sequence/State diagrams (including `ar-ms <-> ar-en` zero-progress-loss transition), API contracts (`resolveItemContent(item, slot, lang)` & `t(key, lang)` & `migratePreferencesV1ToV2`), TypeScript interfaces (`TranslationLanguageMode = 'ar-ms' | 'ar-en'`, `UiLocale = 'ms' | 'en'`, `virtueTipEnglish?: string`, `UserPreferences` with `schemaVersion: 2` and `translationLanguageMode: TranslationLanguageMode` replacing active `showMalay`/`showEnglish`, plus `LegacyUserPreferencesV1` & `ExportPayloadV2` migration contract), and IDB/`localStorage` hot-cache (`nmc:v1:lang` + `nmc:v1:prefs`).
+   - **Section 6 (Step-by-Step Task List)**: Update existing tasks (`T-004`, `T-006`, `T-007`, `T-010`, `T-017`, `T-018`, `T-024`, `T-025`, `T-028`) and add dedicated i18n/dual-translation tasks (e.g., `T-033` `src/i18n/strings.ts` parity tests, `T-034` PoC-6 verification, `T-035` v1→v2 migration tests) with concrete verify commands.
+   - **Section 7 (Verification Matrix & Risk Register)**: Add Dual Translation Language Mode traceability row(s), add risks for mixed-language UI drift (`RSK-08`) and v1→v2 backup/preference migration (`RSK-09`), and update Systemic Feedback bilingual diagnostics/issue links.
+   - Traced to: `"use einstein skill and research skill end to end"`.
 
-1. **FORMAL (Loop state machine, escalation tiers E0–E5, stack invariants)**:
-   - `python3 scripts/loop/loop_core.py selftest`
-   - `python3 scripts/loop/loop_core.py stack --cli antigravity --tier E0`
-   - `python3 scripts/loop/loop_core.py stack --cli antigravity --tier E3`
-2. **Antigravity & Octa CLI Gates (AC-1, AC-2)**:
-   - `python3 scripts/gate_antigravity_agents.py --selftest`
-   - `python3 scripts/gate_octa_cli_agents.py`
-3. **Live Antigravity Transcript Verification (AC-3)**:
-   - `python3 scripts/verify_agy_transcript.py --selftest`
-   - `python3 scripts/verify_agy_transcript.py` (scans active Antigravity session `transcript.jsonl` if present, or explicit `--path`)
-4. **Script Bug & RSI Verification (AC-4, AC-5)**:
-   - `python3 scripts/einstein_workflow.py phases | wc -l` (expect `9`)
-   - `bash scripts/restore_from_ledger.sh --id nonexistent_probe --file scripts/does_not_exist.txt` (expect non-zero exit)
-   - `python3 scripts/mailbox.py send --from t1 --to t2 --body ok && python3 scripts/mailbox.py recv --to t2`
-   - `python3 scripts/rsi_loop.py --dry-run --max-iter 1`
-   - `bash -n scripts/auto_commit_push.sh scripts/restore_from_ledger.sh scripts/check_arch_staleness.sh scripts/backup_ledger.sh`
-5. **Grounding & 5 Weakness Vectors Verification (AC-6)**:
-   - `python3 scripts/harness_grounding.py`
-   - `grep -n "ave/avo.py" docs/harness/DESIGNS.md` (expect 0 matches)
-6. **Resource Optimization & Latency Check (AC-7)**:
-   - `bash scripts/check_arch_staleness.sh --selftest`
-   - `time bash scripts/check_arch_staleness.sh --phase pre && time bash scripts/check_arch_staleness.sh --phase post` (expect `<1s` each)
-7. **Full 28/28 Harness & Mirror Verification (AC-8)**:
-   - `bash scripts/score_octa_harness.sh` (expect `SCORE 28/28`, exit 0)
-   - `bash scripts/verify_octa_harness.sh` (expect `VERIFY PASS failures=0`, exit 0)
-   - `bash scripts/sync_context_mirror.sh && wc -l CLAUDE.md AGENTS.md GEMINI.md` (each `<200` lines)
-   - `python3 scripts/check_phase_gate.py .loop/PHASE_GATE.md && python3 scripts/check_handoff.py .loop/ledger/PLAN.md && python3 scripts/check_handoff.py .loop/ledger/TASKLIST.md`
+### SCOPE-OUT
+1. **Do NOT modify `docs/plan/alMathurat_tracker_plan_v1.md`** — v1 must remain byte-for-byte intact as the immutable baseline.
+2. **Do NOT implement application source code in `src/`** — this task produces the revised architectural & implementation plan document (`v2.md`) only.
+3. **Do NOT add unrelated features** (no prayer-time APIs, no Qibla, no third/fourth languages beyond Bahasa Malaysia and English, no backend/auth, no heavy i18n libraries like `i18next`/`react-intl`).
+4. **Do NOT touch or commit unrelated untracked workspace files**.
 
-## RISKS
-- **Gate / Probe Coupling**: Changing `.agents/agents/*.md` from `name: agy-<role>` to `name: <role>` and `Gemini 4 Neon` to `Gemini Neon` requires updating `loop_core.py`, `gate_antigravity_agents.py`, `gate_octa_cli_agents.py`, and `score_octa_harness.sh` in the same commit so P4 and P16 stay 28/28.
-- **Role Filename Alignment (`explore.md` vs `explorer.md`)**: `.claude/agents/explorer.md` is checked by `score_octa_harness.sh` P13 (`grep -q "Raw logs" .claude/agents/explorer.md`). Keep `.claude/agents/explorer.md` untouched and align `.agents/agents/` cleanly (`explorer.md` with `name: explore` or `explore.md` consistently checked by both gates).
-- **Offline Git Push in Tests**: `auto_commit_push.sh` must not be invoked against live `origin` during unit tests without a local bare remote or `--allow-offline` test fixture.
-- **Memory / Subprocess Pressure**: Avoid spawning >2 concurrent subagents or unbounded `find | while read ... sha256sum` loops on 5.8Gi RAM.
+---
 
-## OPEN-QUESTIONS
-- None blocking E0 implementation. (Note: For live `transcript.jsonl` location in `verify_agy_transcript.py`, default to inspecting `~/.gemini/antigravity` / explicit `--path` argument and return clear status if run in an environment without transcripts while `--selftest` always tests pass + fail fixtures.)
+## 2. STEPS
+
+- **S1 (AC-1, AC-2)**: Create `docs/plan/alMathurat_tracker_plan_v2.md` with updated Document Control & Metadata (`PLAN-ALM-20261230-V2`, `v2.0`, explicit Dual Translation Language Mode summary) and bilingual Brand Concept (Bahasa Malaysia default + English equivalent for tagline, story, useful links, and feedback labels).
+  - *Files*: `docs/plan/alMathurat_tracker_plan_v2.md`
+- **S2 (AC-3, AC-9)**: Author Section 1 (Einstein 9-Phase Scientific Workflow & Quote-Backed Research Methodology) incorporating Dual Translation Language Mode across all 9 phases, preserving verified JAKIM PDF quotes and offline disclosures (`[]` / `"No relevant quotes found."`), and adding Competing Language-Mode Hypotheses (`H-LANG-1`, `H-LANG-2`, `H-LANG-3`) with calibrated confidence and quote citations.
+  - *Files*: `docs/plan/alMathurat_tracker_plan_v2.md`
+- **S3 (AC-3, AC-9)**: Author Section 2 (4-Phase R&D-to-Market Workflow) with balanced Mermaid diagram and updated Phases 1–4 covering Bahasa Malaysia + English child-friendly translation provenance, i18n parity testing, JAKIM copyright compliance, and bilingual Systemic Feedback.
+  - *Files*: `docs/plan/alMathurat_tracker_plan_v2.md`
+- **S4 (AC-4)**: Author Section 3 (Pillar 1 — PoCs 1–5 updated + **PoC-6** dedicated to Dual Translation Language Mode `ar-ms` default ↔ `ar-en`, synchronized UI localization, zero-reload/zero-progress-loss switching, and v1→v2 preference migration).
+  - *Files*: `docs/plan/alMathurat_tracker_plan_v2.md`
+- **S5 (AC-4, AC-5)**: Author Section 4 (Pillar 2 — Requirements): revise `FR-011`, add `FR-027`..`FR-029`, add `NFR-017`..`NFR-018`, preserve Table 4.2 (all 41 items, noting bilingual titles & virtue tips), and preserve Section 4.4 Kids-Attractive Aesthetics (`tokens.css`, typography, motion, responsive breakpoints).
+  - *Files*: `docs/plan/alMathurat_tracker_plan_v2.md`
+- **S6 (AC-5, AC-6, AC-8)**: Author Section 5 (Pillar 3 — Technical Architecture): update stack note (zero-dependency typed `src/i18n/strings.ts` instead of heavy i18n libs), Directory Tree, Component Hierarchy Mermaid diagram, Sequence & State Machine Mermaid diagrams (including language-mode state transitions `ar-ms <-> ar-en`), API Contracts (`resolveItemContent(item, slot, lang)`, `t(key, lang)`, `migratePreferencesV1ToV2`), complete TypeScript Interfaces (`TranslationLanguageMode = 'ar-ms' | 'ar-en'`, `virtueTipMalay` + `virtueTipEnglish`, `UserPreferences` with `schemaVersion: 2` and `translationLanguageMode` replacing active `showMalay`/`showEnglish`, `LegacyUserPreferencesV1`, `ExportPayloadV2`), IDB/`localStorage` hot-cache (`nmc:v1:lang`, `nmc:v1:prefs`), and 5.8 GiB RAM anti-OOM blueprint.
+  - *Files*: `docs/plan/alMathurat_tracker_plan_v2.md`
+- **S7 (AC-7)**: Author Section 6 (Pillar 4 — Step-by-Step Task List M0..M8): update relevant tasks (`T-004`, `T-006`, `T-007`, `T-010`, `T-017`, `T-018`, `T-024`, `T-025`, `T-028`) and add i18n/dual-translation tasks (`T-033`..`T-035`) with deterministic verify commands and acceptance criteria.
+  - *Files*: `docs/plan/alMathurat_tracker_plan_v2.md`
+- **S8 (AC-7, AC-8, AC-10)**: Author Section 7 (Verification Matrix, Risk Register including `RSK-08` Mixed-Language UI Drift and `RSK-09` v1→v2 Preference/Backup Migration, and Systemic Feedback Loop Protocol) and verify v1 untouched + all Mermaid fences balanced + all automated checks pass.
+  - *Files*: `docs/plan/alMathurat_tracker_plan_v2.md`
+
+---
+
+## 3. ACCEPTANCE CRITERIA
+
+- AC-1: **File Creation & v1 Immutability** — `docs/plan/alMathurat_tracker_plan_v2.md` exists, is non-empty (`>= 900` lines), declares `PLAN-ALM-20261230-V2` and `v2.0`, and `docs/plan/alMathurat_tracker_plan_v1.md` has zero diff (`git diff -- docs/plan/alMathurat_tracker_plan_v1.md` is empty).
+- AC-2: **Dual Translation Language Mode Semantics** — Plan v2 explicitly names **"Bahasa Malaysia"** verbatim and defines the two modes:
+  1. Default: **Arabic + Bahasa Malaysia (`ar-ms`)**
+  2. Alternate: **Arabic + English (`ar-en`)**
+  with Uthmani Arabic always displayed in both modes and `showRumi` kept as an independent optional toggle.
+- AC-3: **Einstein 9-Phase & Quote-Backed Research End-to-End** — Section 1 maps all 9 Einstein phases (1..9) including Dual Translation Language Mode, retains quote-backed JAKIM PDF citations and offline disclosure (`[]` / `"No relevant quotes found."`), and includes competing language-mode hypotheses (`H-LANG-1`, `H-LANG-2`, `H-LANG-3`) with calibrated confidence scores; Section 2 retains the 4-Phase R&D-to-Market workflow updated for bilingual translation mode.
+- AC-4: **PoCs & Requirements Completeness** — Section 3 includes PoCs 1–5 plus **PoC-6** (Dual Translation Language Mode + v1→v2 migration) with deterministic verification commands; Section 4 revises `FR-011` and adds `FR-027`..`FR-029` and `NFR-017`..`NFR-018` (`lang="ms"`/`lang="en"` + `lang="ar" dir="rtl"`, `< 4 KB` gzipped i18n dictionary budget), while preserving all 41 canonical Table 4.2 items and Kids Aesthetics tokens.
+- AC-5: **No Contradictory Active `showMalay`/`showEnglish` in `UserPreferences`** — In Section 5.6 `UserPreferences`, `translationLanguageMode: TranslationLanguageMode` (where `type TranslationLanguageMode = 'ar-ms' | 'ar-en'`) is the active language-mode field (`schemaVersion: 2`), and `showMalay`/`showEnglish` do NOT appear as active fields on `UserPreferences` (only referenced in `LegacyUserPreferencesV1` / migration rules).
+- AC-6: **Full Schema, API & Bilingual Content Parity** — Section 5 defines `src/i18n/strings.ts`, `t(key, lang)`, `resolveItemContent(item, slot, lang)`, `migratePreferencesV1ToV2`, `virtueTipMalay?: string` AND `virtueTipEnglish?: string`, `nmc:v1:lang` (or `nmc:v1:prefs` v2), `ExportPayloadV2`, and `TopBar` one-tap `BM | EN` switcher + `PreferencesModal` control.
+- AC-7: **Tasks, Traceability & Risk Register Consistency** — Section 6 updates M0..M8 tasks and adds dedicated Dual Translation Language Mode / i18n parity / v1→v2 migration tasks (`T-033`..`T-035`); Section 7 includes traceability rows for Dual Translation Language Mode and risk entries (`RSK-08` mixed-language UI drift, `RSK-09` v1→v2 migration).
+- AC-8: **Hardware & Deployment Guardrails Preserved** — 5.8 GiB RAM / i5-8350U anti-OOM caps (`--max-old-space-size=1536`, `UV_THREADPOOL_SIZE=4`, `--maxWorkers=2`, `< 1.2 GiB` peak RSS), GitHub Pages `base: '/alMathurat-tracker/'`, and JAKIM copyright / COPPA / PDPA compliance are preserved intact.
+- AC-9: **Structural & Markdown Integrity** — All 7 top-level sections (`## Section 1` .. `## Section 7`) exist in order, all fenced code blocks (including all `mermaid` diagrams) are balanced (even number of triple-backtick fences, zero unclosed blocks).
+- AC-10: **State-Machine & Migration Formal Consistency** — Section 5 includes a formal state-machine / transition rule proving `ar-ms <-> ar-en` preserves `RecitationSession.items` counts (`0` progress loss) and documents deterministic v1→v2 migration mapping for all 4 combinations of `(showMalay, showEnglish)`.
+
+---
+
+## 4. TEST COMMANDS (Deterministic Verification for `agy-tester`)
+
+Run all commands from `/home/aizat/projects/alMathurat_tracker`:
+
+```bash
+# TC-1: Verify v2 exists, is substantial, and v1 is completely untouched
+test -s docs/plan/alMathurat_tracker_plan_v2.md && \
+wc -l docs/plan/alMathurat_tracker_plan_v2.md && \
+git diff --exit-code -- docs/plan/alMathurat_tracker_plan_v1.md
+```
+
+```bash
+# TC-2: Comprehensive Python structural, semantic, schema, and Mermaid audit on v2
+python3 - <<'PY'
+import re, sys
+from pathlib import Path
+
+p = Path("docs/plan/alMathurat_tracker_plan_v2.md")
+text = p.read_text(encoding="utf-8")
+lines = text.splitlines()
+
+errors = []
+
+# 1. Metadata & Version
+for token in [
+    "PLAN-ALM-20261230-V2",
+    "v2.0",
+    "Bahasa Malaysia",
+    "ar-ms",
+    "ar-en",
+    "TranslationLanguageMode",
+    "virtueTipEnglish",
+    "virtueTipMalay",
+    "src/i18n/strings.ts",
+    "resolveItemContent",
+    "migratePreferencesV1ToV2",
+    "ExportPayloadV2",
+    "PoC-6",
+    "FR-027",
+    "FR-028",
+    "FR-029",
+    "NFR-017",
+    "NFR-018",
+    "H-LANG-1",
+    "H-LANG-2",
+    "H-LANG-3",
+    "RSK-08",
+    "RSK-09",
+    "5.8 GiB RAM",
+    "--max-old-space-size=1536",
+    "alMathurat-tracker",
+    "No relevant quotes found.",
+]:
+    if token not in text:
+        errors.append(f"MISSING_TOKEN: {token}")
+
+# 2. All 7 sections present in order
+section_positions = []
+for i in range(1, 8):
+    m = re.search(rf"^## Section {i}:", text, re.MULTILINE)
+    if not m:
+        errors.append(f"MISSING_SECTION: Section {i}")
+    else:
+        section_positions.append(m.start())
+if section_positions != sorted(section_positions):
+    errors.append("SECTION_ORDER_INVALID")
+
+# 3. Balanced code fences & at least 4 mermaid diagrams
+fences = [ln for ln in lines if ln.strip().startswith("```")]
+if len(fences) % 2 != 0:
+    errors.append(f"UNBALANCED_CODE_FENCES: count={len(fences)}")
+mermaid_blocks = re.findall(r"```mermaid\n(.*?)```", text, re.DOTALL)
+if len(mermaid_blocks) < 4:
+    errors.append(f"TOO_FEW_MERMAID_BLOCKS: {len(mermaid_blocks)}")
+
+# 4. UserPreferences must use translationLanguageMode (schemaVersion: 2) and NOT active showMalay/showEnglish
+m_prefs = re.search(r"export interface UserPreferences \{([^}]*)\}", text, re.DOTALL)
+if not m_prefs:
+    errors.append("MISSING_INTERFACE: UserPreferences")
+else:
+    body = m_prefs.group(1)
+    if "translationLanguageMode" not in body:
+        errors.append("USER_PREFS_MISSING_translationLanguageMode")
+    if "schemaVersion: 2" not in body:
+        errors.append("USER_PREFS_NOT_SCHEMA_V2")
+    if "showMalay" in body or "showEnglish" in body:
+        errors.append("USER_PREFS_STILL_HAS_LEGACY_showMalay_OR_showEnglish")
+    if "showRumi" not in body:
+        errors.append("USER_PREFS_MISSING_showRumi")
+
+# 5. LegacyUserPreferencesV1 must exist for backward-compatible migration
+if "LegacyUserPreferencesV1" not in text:
+    errors.append("MISSING_INTERFACE: LegacyUserPreferencesV1")
+
+# 6. All 9 Einstein phases present in Section 1 table
+for phase_num in range(1, 10):
+    if not re.search(rf"^\|\s*\*\*{phase_num}\*\*\s*\|", text, re.MULTILINE):
+        errors.append(f"MISSING_EINSTEIN_PHASE: {phase_num}")
+
+# 7. Table 4.2 still has all 41 items (alm-00-taawwuz .. alm-40-doa-rabitah)
+item_ids = re.findall(r"`(alm-\d{2}-[a-z0-9-]+)`", text)
+unique_ids = set(item_ids)
+if len(unique_ids) < 41:
+    errors.append(f"MISSING_CANONICAL_ITEMS: found {len(unique_ids)} < 41")
+
+if errors:
+    print("FAIL:", "\n".join(errors))
+    sys.exit(1)
+print(f"PASS: lines={len(lines)}, mermaid_blocks={len(mermaid_blocks)}, unique_items={len(unique_ids)}")
+PY
+```
+
+```bash
+# TC-3: Verify no unintended changes outside docs/plan/alMathurat_tracker_plan_v2.md (excluding .loop/)
+git status --short -- docs/ src/
+```
+
+---
+
+## 5. RISKS (Formal Consistency Checks)
+
+1. **State-Machine Transition Invariant (`ar-ms <-> ar-en`)**:
+   - *Risk*: Switching translation language mode mid-session could accidentally reset `RecitationSession.items` or reload the active card to item 0.
+   - *Formal Rule*: `translationLanguageMode` lives exclusively in `UserPreferences` (orthogonal to `RecitationSession`). Switching `ar-ms <-> ar-en` MUST NOT mutate `RecitationSession.id`, `activeItemId`, `items[id].count`, or `completedAt`.
+2. **v1 → v2 Preference & Export Migration Matrix**:
+   - *Risk*: Existing users or `ExportPayloadV1` JSON backups have `{ schemaVersion: 1, showMalay: boolean, showEnglish: boolean }` without `translationLanguageMode`.
+   - *Formal Rule*: `migratePreferencesV1ToV2(v1)` MUST deterministically map all 4 boolean states:
+     - `(showMalay: true,  showEnglish: false)` → `'ar-ms'`
+     - `(showMalay: false, showEnglish: true)`  → `'ar-en'`
+     - `(showMalay: true,  showEnglish: true)`  → `'ar-ms'` (Bahasa Malaysia default)
+     - `(showMalay: false, showEnglish: false)` → `'ar-ms'` (Bahasa Malaysia default)
+     - And preserve `showRumi` verbatim.
+3. **Mixed-Language UI Drift (`RSK-08`)**:
+   - *Risk*: Hardcoded Bahasa Malaysia strings left in components (e.g., `"Senarai Wirid"`, `"Selesai"`, `"Salin Info Diagnostik"`, badge names, error alerts) would leak into `ar-en` mode.
+   - *Formal Rule*: Zero hardcoded user-visible copy in TSX components; all UI strings live in `src/i18n/strings.ts` with a strict TypeScript `Record<UiLocale, TranslationStrings>` key-parity check verified by `src/i18n/__tests__/i18n.test.ts`.
+4. **Screen-Reader `lang` & `dir` Accessibility Consistency (`NFR-017`)**:
+   - *Risk*: Screen readers mispronounce Bahasa Malaysia or English UI when `<html lang>` does not update dynamically on mode switch, or misread Arabic without `lang="ar" dir="rtl"`.
+   - *Formal Rule*: Switching `ar-ms <-> ar-en` MUST synchronize `document.documentElement.lang` (`"ms"` vs `"en"`) while every Arabic block keeps explicit `lang="ar" dir="rtl"`.
+
+---
+
+## 6. OPEN-QUESTIONS
+
+- **None (All defaults resolved cleanly)**:
+  1. Default language mode on first launch: `ar-ms` (Arabic + Bahasa Malaysia), per verbatim `.loop/INTENT.md`.
+  2. Switcher placement: One-tap `BM | EN` segmented pill in `TopBar` + matching selector in `PreferencesModal`.
+  3. Rumi transliteration: Remains an independent optional boolean (`showRumi`) across both `ar-ms` and `ar-en` modes.
+  4. i18n library choice: Zero-dependency typed dictionary `src/i18n/strings.ts` (`< 4 KB` gzipped) to preserve the 5.8 GiB RAM / `< 150 KB` bundle budget.

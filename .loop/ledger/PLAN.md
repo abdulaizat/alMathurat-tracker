@@ -1,11 +1,17 @@
 # Master Plan Ledger
-- ID: PLAN-20261230-095200-ALMATHURAT-V1
-- Timestamp: 2026-12-30T09:52:00+08:00
-- Objective: Devise and export exhaustive end-to-end implementation plan at `docs/plan/alMathurat_tracker_plan_v1.md` using Antigravity CLI agent role escalation loop (E0-E5 until VERDICT: PASS), Einstein 9-phase workflow, quote-backed research discipline, 4-phase R&D/Innovation workflow, and i5-8350U / 5.8Gi RAM optimization.
-- Deliverable: `/home/aizat/projects/alMathurat_tracker/docs/plan/alMathurat_tracker_plan_v1.md`
-- Mandatory 4 Pillars:
-  1. Proofs of Concept (PoCs)
-  2. Requirements (Functional, Non-Functional, Aesthetic, Legal/JAKIM, Hardware Constraints)
-  3. Technical Architecture (Component Hierarchies, Data Flows, API Contracts, TypeScript Interfaces, Client-Side Storage/IndexedDB Schemas)
-  4. Step-by-Step Task List (End-to-End Implementation, Testing, Deployment to GitHub Pages)
-- Concurrency Cap: Max 1-2 subagents (i5-8350U 4c/8t, 5.8Gi RAM, 3.0Gi swap).
+- Date/time: 2026-12-30T11:35:00+08:00
+- ID: PLAN-20261230-104500-ALMATHURAT-V2-IMPL
+- Timestamp: 2026-12-30T10:45:00+08:00
+- Objective: Implement `docs/plan/alMathurat_tracker_plan_v2.md` end to end (T-001..T-035; T-032 remote live deploy needs push consent) across agent roles (Orchestrator, Implementer, Tester, Reviewer) in one Freebuff session.
+- Deliverable: NurMathurat Ceria v2 web app with Dual Translation Language Mode (`ar-ms` default, `ar-en` alternate), always-on Uthmani Arabic, independent Rumi, v1->v2 migration.
+- Pillars: PoCs 1-6, FR-001..FR-029, NFR-001..NFR-018, Architecture Section 5, Task list M0-M8.
+- Scope decision: T-032 remote deployment cannot be verified offline and push needs user consent; all local artifacts built and verified.
+
+# Phase boundaries
+## Phase v2 implementation
+- objective: build and verify full v2 app
+- decisions: typed static i18n (`src/i18n/strings.ts`) < 4 KB gz; `translationLanguageMode` in UserPreferences v2; deterministic migration truth table
+- files changed: see git status
+- commands: see .loop/out/impl_verify.log
+- risks: live GitHub Pages deploy unverified until push/CI
+- next action: run scripts/verify_octa_harness.sh and commit
