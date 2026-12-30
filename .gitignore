@@ -4,3 +4,13 @@ dist/
 .loop/backups/
 *.log
 .DS_Store
+
+# Android / Capacitor secrets & build artifacts
+*.jks
+*.keystore
+android/keystore.properties
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/assets/public/
+release-artifacts/

@@ -3,14 +3,18 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "NurMathurat Ceria \u2014 offline-first Al-Mathurat daily tracker for Subuh and Asar.",
+  "description": "NurMathurat Ceria — offline-first Al-Mathurat daily tracker for Subuh and Asar.",
   "license": "MIT",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "dev": "NODE_OPTIONS=\"--max-old-space-size=1536 --experimental-global-webcrypto\" UV_THREADPOOL_SIZE=4 vite",
     "build": "NODE_OPTIONS=\"--max-old-space-size=1536 --experimental-global-webcrypto\" UV_THREADPOOL_SIZE=4 vite build",
+    "build:web": "BUILD_TARGET=web npm run build",
+    "build:android": "BUILD_TARGET=android NODE_OPTIONS=\"--max-old-space-size=1536 --experimental-global-webcrypto\" UV_THREADPOOL_SIZE=4 vite build",
+    "verify:android-assets": "bash scripts/verify_android_build.sh",
+    "cap:sync": "npx cap sync android",
     "preview": "vite preview",
     "preview:local": "bash scripts/preview_local.sh",
     "typecheck": "NODE_OPTIONS=\"--max-old-space-size=1536 --experimental-global-webcrypto\" tsc --noEmit",
@@ -20,11 +24,23 @@
     "verify:all": "npm run typecheck && npm run lint && npm run test:run && bash scripts/verify_aesthetics_tokens.sh && npm run build"
   },
   "dependencies": {
+    "@capacitor-community/keep-awake": "^7.1.0",
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/browser": "^7.0.5",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/filesystem": "^7.1.9",
+    "@capacitor/haptics": "^7.0.5",
+    "@capacitor/share": "^7.0.4",
+    "@capacitor/splash-screen": "^7.0.5",
+    "@capacitor/status-bar": "^7.0.6",
     "idb": "^8.0.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.11",
     "@fontsource/fredoka": "^5.1.1",
     "@fontsource/nunito": "^5.1.1",
     "@fontsource/scheherazade-new": "^5.1.1",

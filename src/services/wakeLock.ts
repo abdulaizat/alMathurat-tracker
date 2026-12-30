@@ -1,43 +1,27 @@
-/** Screen Wake Lock API wrapper with visibility re-acquire. */
-export interface WakeLockSentinelLike {
-  release: () => Promise<void>;
-  addEventListener?: (type: string, listener: () => void) => void;
-}
+import { getPlatformBridge } from '../platform/bridge';
 
+/** Screen Wake Lock wrapper (Web) delegating to the platform bridge (Android KeepAwake). */
 export class WakeLockService {
-  private sentinel: WakeLockSentinelLike | null = null;
   private desired = false;
+  private held = false;
   private visibilityHandler: (() => void) | null = null;
-
-  private isSupported(): boolean {
-    return (
-      typeof navigator !== 'undefined' &&
-      'wakeLock' in navigator &&
-      typeof (navigator as Navigator & { wakeLock?: { request: (t: string) => Promise<WakeLockSentinelLike> } }).wakeLock?.request === 'function'
-    );
-  }
 
   async acquire(): Promise<boolean> {
     this.desired = true;
-    if (!this.isSupported()) return false;
-    try {
-      if (!this.visibilityHandler && typeof document !== 'undefined') {
-        this.visibilityHandler = () => {
-          if (this.desired && document.visibilityState === 'visible') {
-            void this.acquire();
-          }
-        };
-        document.addEventListener('visibilitychange', this.visibilityHandler);
-      }
-      const nav = navigator as Navigator & {
-        wakeLock: { request: (t: string) => Promise<WakeLockSentinelLike> };
+    if (!this.visibilityHandler && typeof document !== 'undefined') {
+      this.visibilityHandler = () => {
+        if (this.desired && document.visibilityState === 'visible') {
+          void this.acquire();
+        }
       };
-      this.sentinel = await nav.wakeLock.request('screen');
-      return true;
-    } catch {
-      this.sentinel = null;
-      return false;
+      document.addEventListener('visibilitychange', this.visibilityHandler);
     }
+    try {
+      this.held = await getPlatformBridge().setWakeLock(true);
+    } catch {
+      this.held = false;
+    }
+    return this.held;
   }
 
   async release(): Promise<void> {
@@ -47,17 +31,15 @@ export class WakeLockService {
         document.removeEventListener('visibilitychange', this.visibilityHandler);
         this.visibilityHandler = null;
       }
-      if (this.sentinel) {
-        await this.sentinel.release();
-      }
+      await getPlatformBridge().setWakeLock(false);
     } catch {
       /* ignore */
     }
-    this.sentinel = null;
+    this.held = false;
   }
 
   isHeld(): boolean {
-    return this.sentinel !== null;
+    return this.held;
   }
 }
 

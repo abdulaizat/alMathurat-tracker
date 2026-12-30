@@ -1,3 +1,5 @@
+import { getPlatformBridge } from '../platform/bridge';
+
 /** Web Audio API gentle chime synthesizer. Zero audio files. */
 export class SoundFXService {
   private ctx: AudioContext | null = null;
@@ -59,10 +61,10 @@ export class SoundFXService {
   }
 
   vibrate(ms = 15): void {
+    const intensity: 'light' | 'medium' | 'success' =
+      ms >= 40 ? 'success' : ms >= 25 ? 'medium' : 'light';
     try {
-      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-        navigator.vibrate(ms);
-      }
+      void getPlatformBridge().hapticTap(intensity);
     } catch {
       /* haptics unavailable */
     }

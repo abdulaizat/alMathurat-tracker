@@ -1,12 +1,7 @@
-# Master Plan Ledger — WebApp to Android APK Plan (v1)
+# Master Plan Ledger — Implement WebApp-to-APK Plan v1 End-to-End
 
-- **Plan ID**: `PLAN-ALM-APK-20261230-V1`
-- **Created**: `2026-12-30T17:42:00+08:00`
-- **Target Deliverable**: `docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md`
-- **Scope**: Exhaustive, step-by-step, end-to-end implementation plan to package and distribute `alMathurat-tracker_v1.apk` from `https://abdulaizat.github.io/alMathurat-tracker` (NurMathurat Ceria) for Android mobile download and installation.
-- **Methodology**: Antigravity CLI Agent Role Escalation Loop (E0–E5 until PASS) + Einstein 9-Phase Scientific Workflow + Quote-Backed Research Discipline.
-- **Mandatory 4 Pillars**:
-  1. Proofs of Concept (PoCs)
-  2. Requirements (Functional, Non-Functional, Security/Signing, Distribution, Hardware Constraints)
-  3. Technical Architecture (Component Hierarchies, Data Flows, API Contracts, Interfaces, Database/Storage Schemas tailored to React 19 + Vite 6 + IndexedDB + Capacitor/TWA/APK stack)
-  4. Step-by-Step Task List (with verifiable commands, acceptance criteria, and dependencies)
+- **Plan ID**: `PLAN-ALM-APK-IMPL-20261230-V2`
+- **Created**: `2026-12-30T18:09:19+08:00`
+- **Target Deliverable**: Full implementation of `docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md` (T-001..T-036) -> signed `alMathurat-tracker_v1.apk` + `.sha256` on GitHub Release `v1.0.0`, live GitHub Pages download CTA + `apk-release.json`.
+- **Methodology**: Agent Role Loop (Orchestrator/Planner/Implementer/Tester/Reviewer, all roles carried by Freebuff) + Einstein 9-Phase Workflow + Quote-Backed Research.
+- **Constraints**: Intel i5-8350U (8 threads), 5.8 GiB RAM, 3.0 GiB swap, no local Android SDK / JDK 21. Use CI (GitHub Actions ubuntu-latest, JDK 21, Node 20) for the Android build. Cap Node memory at 1536 MB, Gradle `-Xmx2048m`, workers 2, daemon false, run vitest `--maxWorkers=2 --pool=forks`. Local Node upgraded to v20.19.0 in `~/.local/node20` for Capacitor CLI only.

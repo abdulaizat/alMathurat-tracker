@@ -1,0 +1,102 @@
+name: Build & Release Android APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Setup Temurin JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Run full verification suite
+        run: npm run verify:all
+        env:
+          NODE_OPTIONS: "--max-old-space-size=1536 --experimental-global-webcrypto"
+
+      - name: Build Android Web Bundle (BUILD_TARGET=android)
+        run: |
+          BUILD_TARGET=android npm run build
+          bash scripts/verify_android_build.sh
+          npx cap sync android
+        env:
+          NODE_OPTIONS: "--max-old-space-size=1536 --experimental-global-webcrypto"
+
+      - name: Decode Release Keystore to ephemeral runner temp path
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > /tmp/nurmathurat-release.jks
+          chmod 600 /tmp/nurmathurat-release.jks
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+
+      - name: Assemble Release APK (Gradle)
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon --max-workers=2
+        env:
+          NODE_OPTIONS: "--max-old-space-size=1536 --experimental-global-webcrypto"
+          ANDROID_KEYSTORE_PATH: /tmp/nurmathurat-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+      - name: Package, Verify Signature (v2/v3) & Generate SHA-256
+        run: |
+          mkdir -p release-artifacts
+          cp android/app/build/outputs/apk/release/app-release.apk release-artifacts/alMathurat-tracker_v1.apk
+          APKSIGNER="${ANDROID_HOME}/build-tools/35.0.0/apksigner"
+          if [ ! -x "$APKSIGNER" ]; then
+            APKSIGNER="$(ls -d "${ANDROID_HOME}"/build-tools/* | sort -V | tail -1)/apksigner"
+          fi
+          "$APKSIGNER" verify --verbose --print-certs release-artifacts/alMathurat-tracker_v1.apk | tee /tmp/apksigner.log
+          grep -Fq "Verified using v2 scheme (APK Signature Scheme v2): true" /tmp/apksigner.log
+          grep -Fq "Verified using v3 scheme (APK Signature Scheme v3): true" /tmp/apksigner.log
+          APK_BYTES=$(stat -c%s release-artifacts/alMathurat-tracker_v1.apk)
+          echo "APK_BYTES=$APK_BYTES"
+          test "$APK_BYTES" -lt 10485760
+          (cd release-artifacts && sha256sum alMathurat-tracker_v1.apk > alMathurat-tracker_v1.apk.sha256)
+          (cd release-artifacts && sha256sum -c alMathurat-tracker_v1.apk.sha256)
+          rm -f /tmp/nurmathurat-release.jks
+
+      - name: Upload CI Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: alMathurat-tracker-apk
+          path: |
+            release-artifacts/alMathurat-tracker_v1.apk
+            release-artifacts/alMathurat-tracker_v1.apk.sha256
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          name: "NurMathurat Ceria Android APK (${{ inputs.release_tag || github.ref_name }})"
+          files: |
+            release-artifacts/alMathurat-tracker_v1.apk
+            release-artifacts/alMathurat-tracker_v1.apk.sha256

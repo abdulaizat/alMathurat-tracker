@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { TrackerProvider, useTracker } from './context/TrackerContext';
 import { AtmosphericBg } from './components/Layout/AtmosphericBg';
 import { BrandFooter } from './components/Layout/BrandFooter';
+import { ApkDownloadBanner } from './components/Layout/ApkDownloadBanner';
 import { TopBar } from './components/Header/TopBar';
 import { RecitationStage } from './components/Recitation/RecitationStage';
 import { IstiqamahCalendar } from './components/Progress/IstiqamahCalendar';
@@ -10,7 +11,9 @@ import { CelebrationModal } from './components/Progress/CelebrationModal';
 import { PreferencesModal } from './components/Settings/PreferencesModal';
 import { GuideModal } from './components/Settings/GuideModal';
 import { isUsingFallbackStorage, getStorageEngineLabel } from './storage/repository';
+import { getPlatformBridge } from './platform/bridge';
 import { t } from './i18n/i18n';
+import { ta } from './i18n/apkStrings';
 
 type View = 'tracker' | 'progress' | 'guide';
 
@@ -21,8 +24,19 @@ function viewFromHash(hash: string): View {
 }
 
 function AppShell(): ReactNode {
-  const { ready, session, slot, mode, dateKey, preferences, streaks, streakSummary, badges } =
-    useTracker();
+  const {
+    ready,
+    session,
+    slot,
+    mode,
+    dateKey,
+    preferences,
+    streaks,
+    streakSummary,
+    badges,
+    celebration,
+    closeCelebration
+  } = useTracker();
   const lang = preferences.translationLanguageMode;
   const [view, setView] = useState<View>(() =>
     typeof window !== 'undefined' ? viewFromHash(window.location.hash) : 'tracker'
@@ -30,11 +44,32 @@ function AppShell(): ReactNode {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [diagnosticsCopied, setDiagnosticsCopied] = useState(false);
+  const [exitToast, setExitToast] = useState(false);
+  const exitToastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const uiStateRef = useRef({
+    view,
+    settingsOpen,
+    guideOpen,
+    celebrationOpen: celebration.open
+  });
+  uiStateRef.current = {
+    view,
+    settingsOpen,
+    guideOpen,
+    celebrationOpen: celebration.open
+  };
 
   useEffect(() => {
     const handler = () => setView(viewFromHash(window.location.hash));
     window.addEventListener('hashchange', handler);
     return () => window.removeEventListener('hashchange', handler);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (exitToastTimer.current) clearTimeout(exitToastTimer.current);
+    };
   }, []);
 
   const navigate = useCallback((next: View) => {
@@ -45,9 +80,62 @@ function AppShell(): ReactNode {
     }
   }, []);
 
+  const closeTopModal = useCallback(() => {
+    const s = uiStateRef.current;
+    if (s.settingsOpen) setSettingsOpen(false);
+    else if (s.guideOpen) setGuideOpen(false);
+    else if (s.celebrationOpen) closeCelebration();
+  }, [closeCelebration]);
+
+  const showExitToast = useCallback(() => {
+    setExitToast(true);
+    if (exitToastTimer.current) clearTimeout(exitToastTimer.current);
+    exitToastTimer.current = setTimeout(() => setExitToast(false), 2000);
+  }, []);
+
+  // Native lifecycle: hide splash, register hardware Back button state machine.
+  useEffect(() => {
+    if (!ready) return;
+    const bridge = getPlatformBridge();
+    void bridge.hideSplashScreen();
+    let cancelled = false;
+    let handle: { remove: () => Promise<void> } | null = null;
+    void bridge
+      .registerBackButton({
+        hasOpenModal: () => {
+          const s = uiStateRef.current;
+          return s.settingsOpen || s.guideOpen || s.celebrationOpen;
+        },
+        closeTopModal,
+        getCurrentView: () => uiStateRef.current.view,
+        navigateToTracker: () => navigate('tracker'),
+        showExitToast
+      })
+      .then((registered) => {
+        if (cancelled) void registered.remove();
+        else handle = registered;
+      })
+      .catch(() => {
+        /* back button unavailable */
+      });
+    return () => {
+      cancelled = true;
+      if (handle) void handle.remove();
+    };
+  }, [ready, closeTopModal, navigate, showExitToast]);
+
+  // Sync native status bar with active theme + slot.
+  useEffect(() => {
+    void getPlatformBridge().syncStatusBar(preferences.themeMode, slot);
+  }, [preferences.themeMode, slot]);
+
   const copyDiagnostics = useCallback(async () => {
+    const info = await getPlatformBridge().getVersionInfo();
     const diagnostics = {
-      appVersion: '2.0.0',
+      appVersion: info.appVersion,
+      platform: info.buildTarget,
+      androidSdk: info.androidSdkInt ?? null,
+      nativeBuild: info.nativeBuild ?? null,
       mode,
       slot,
       translationLanguageMode: lang,
@@ -134,6 +222,8 @@ function AppShell(): ReactNode {
             <p>{t('guideEtiquetteBody', lang)}</p>
           </section>
         )}
+
+        <ApkDownloadBanner lang={lang} />
       </main>
 
       <BrandFooter
@@ -147,6 +237,12 @@ function AppShell(): ReactNode {
       <CelebrationModal />
       <PreferencesModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <GuideModal open={guideOpen} lang={lang} onClose={() => setGuideOpen(false)} />
+
+      {exitToast && (
+        <div className="exit-toast" role="status" data-testid="exit-toast">
+          {ta('exitToast', lang)}
+        </div>
+      )}
     </div>
   );
 }

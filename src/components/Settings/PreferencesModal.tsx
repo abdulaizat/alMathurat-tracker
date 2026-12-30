@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { useTracker } from '../../context/TrackerContext';
 import { exportAllData, importAllData, parseImportJson } from '../../storage/backupService';
+import { getPlatformBridge } from '../../platform/bridge';
 import { t } from '../../i18n/i18n';
+import { ta } from '../../i18n/apkStrings';
 import type { TranslationKey } from '../../i18n/strings';
 
 interface Props {
@@ -39,18 +41,14 @@ export function PreferencesModal({ open, onClose }: Props): ReactNode {
     const dateKey = payload.exportedAt.slice(0, 10);
     const filename = `nurmathurat-backup-${dateKey}.json`;
     const text = JSON.stringify(payload, null, 2);
-    try {
-      const blob = new Blob([text], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = url;
-      anchor.download = filename;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      URL.revokeObjectURL(url);
-    } catch {
-      /* download unavailable in this environment */
+    const result = await getPlatformBridge().exportJsonBackup(
+      filename,
+      text,
+      ta('exportDialogTitle', lang)
+    );
+    if (!result.ok) {
+      setMessage({ kind: 'error', text: ta('exportFailed', lang) });
+      return;
     }
     setMessage({ kind: 'success', text: filename });
   };

@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import type { TranslationLanguageMode } from '../../types/mathurat';
 import { t } from '../../i18n/i18n';
+import { getPlatformBridge } from '../../platform/bridge';
 
 interface Props {
   lang: TranslationLanguageMode;
@@ -8,6 +9,26 @@ interface Props {
   onOpenBackup: () => void;
   onCopyDiagnostics: () => void;
   diagnosticsCopied: boolean;
+}
+
+function ExternalLink({ href, children }: { href: string; children: ReactNode }): ReactNode {
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    const bridge = getPlatformBridge();
+    if (!bridge.isNativeAndroid) return;
+    event.preventDefault();
+    void bridge.openExternalUrl(href);
+  };
+  const isMail = href.startsWith('mailto:');
+  return (
+    <a
+      href={href}
+      target={isMail ? undefined : '_blank'}
+      rel="noopener noreferrer"
+      onClick={handleClick}
+    >
+      {children}
+    </a>
+  );
 }
 
 export function BrandFooter({
@@ -45,28 +66,18 @@ export function BrandFooter({
               </button>
             </li>
             <li>
-              <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">
-                {t('footerTanzil', lang)}
-              </a>
+              <ExternalLink href="https://tanzil.net">{t('footerTanzil', lang)}</ExternalLink>
             </li>
             <li>
-              <a href="https://quran.com" target="_blank" rel="noopener noreferrer">
-                {t('footerQuran', lang)}
-              </a>
+              <ExternalLink href="https://quran.com">{t('footerQuran', lang)}</ExternalLink>
             </li>
             <li>
-              <a href="https://www.islam.gov.my" target="_blank" rel="noopener noreferrer">
-                {t('footerJakim', lang)}
-              </a>
+              <ExternalLink href="https://www.islam.gov.my">{t('footerJakim', lang)}</ExternalLink>
             </li>
             <li>
-              <a
-                href="https://github.com/abdulaizat/alMathurat-tracker"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <ExternalLink href="https://github.com/abdulaizat/alMathurat-tracker">
                 {t('footerGithub', lang)}
-              </a>
+              </ExternalLink>
             </li>
           </ul>
         </div>
@@ -74,52 +85,34 @@ export function BrandFooter({
           <h3>{t('footerCommunity', lang)}</h3>
           <ul className="footer-links">
             <li>
-              <a
-                href="https://github.com/abdulaizat/alMathurat-tracker/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <ExternalLink href="https://github.com/abdulaizat/alMathurat-tracker/issues">
                 {t('footerFeedback', lang)}
-              </a>
+              </ExternalLink>
             </li>
             <li>
-              <a
-                href="https://github.com/abdulaizat/alMathurat-tracker/issues/new?template=bug_report.md"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <ExternalLink href="https://github.com/abdulaizat/alMathurat-tracker/issues/new?template=bug_report.md">
                 {t('footerBugTemplate', lang)}
-              </a>
+              </ExternalLink>
             </li>
             <li>
-              <a
-                href="https://github.com/abdulaizat/alMathurat-tracker/issues/new?template=translation_review.md"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <ExternalLink href="https://github.com/abdulaizat/alMathurat-tracker/issues/new?template=translation_review.md">
                 {t('footerTranslationTemplate', lang)}
-              </a>
+              </ExternalLink>
             </li>
             <li>
-              <a
-                href="https://instagram.com/nurmathurat.ceria"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <ExternalLink href="https://instagram.com/nurmathurat.ceria">
                 Instagram @nurmathurat.ceria
-              </a>
+              </ExternalLink>
             </li>
             <li>
-              <a
-                href="https://youtube.com/@NurMathuratCeria"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <ExternalLink href="https://youtube.com/@NurMathuratCeria">
                 YouTube @NurMathuratCeria
-              </a>
+              </ExternalLink>
             </li>
             <li>
-              <a href="mailto:salam@nurmathurat.example.my">{t('footerEmail', lang)}</a>
+              <ExternalLink href="mailto:salam@nurmathurat.example.my">
+                {t('footerEmail', lang)}
+              </ExternalLink>
             </li>
             <li>
               <button type="button" className="ui-btn" onClick={onCopyDiagnostics}>

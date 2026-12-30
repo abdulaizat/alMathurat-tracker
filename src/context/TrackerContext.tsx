@@ -324,7 +324,9 @@ export function TrackerProvider({ children }: { children: ReactNode }): ReactNod
         soundFx.playTap(newCount, item.targetCount);
       }
     }
-    if (preferences.hapticsEnabled) soundFx.vibrate(15);
+    if (preferences.hapticsEnabled) {
+      soundFx.vibrate(newCount >= item.targetCount ? 45 : 15);
+    }
 
     if (newCount >= item.targetCount) {
       if (next.completedAt) {

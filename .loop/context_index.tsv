@@ -47,6 +47,7 @@ c0eeabdf28e23bf92fb3b3f93bb943fca48732fe6537302cea12e5d8bdbbce7d	docs/harness/EI
 dd0440108c8fc5ffaa36ec2b4301dacd95d318cfdd900bcf1c02dad6ca8a51e1	docs/harness/PROOFS_OF_CONCEPT.md	2026-12-30T09:33:13
 9aff90f3c8c253780d9d23d219e4b18937d4d79e45158a54afe8eedc431fddde	docs/harness/REQUIREMENTS.md	2026-12-30T09:33:13
 c944a161c6c3875d427719da5b00714ccb5a1eb019416c2f15d78dcfea4534e5	docs/harness/TASKLIST.md	2026-12-30T09:21:04
+48d7ea2c73bd6f87518e56a87964fca690c689f3213ac2e757b3a50b74cb8155	docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md	2026-12-30T17:58:54
 b8f0566b85cbfff08bd71ae81b5f3afdf931c95f4a594aa7ab37c3d03899de8a	docs/plan/alMathurat_tracker_plan_v1.md	2026-12-30T09:57:58
 1d09827347f6cb6a8565e4a3e4bdbdbe60a43c76455fabc5de7c06eb3c2f1ef5	docs/plan/alMathurat_tracker_plan_v2.md	2026-12-30T10:37:25
 d725c029367f68f35b6ede1e3946c4a0851a88a17ca6f4a6dbd339844aa345ef	eslint.config.js	2026-12-30T10:26:15
@@ -154,4 +155,3 @@ b7406395ce896bef8e0c44053b130790868307a8ef3f8f7e41e4a48191009357	src/storage/mig
 c6da5c4cebb9dfbd5f22a9d7be248752b3fe2cde43b270e4650460eed2ca0c65	vitest.config.ts	2026-12-30T10:26:15
 5b51da172be5aa79ad40fe944c2dc28498e3f193727a6edbee96c42fbe98d059	scripts/loop/__pycache__/loop_core.cpython-312.pyc	2026-12-30T09:21:04
 3454cb5987f6d98cb3da77359b579f9cfee2e1dec84e1943145b97bf7739be7c	.agents/agents/explorer.md	2026-12-30T09:21:04
-48d7ea2c73bd6f87518e56a87964fca690c689f3213ac2e757b3a50b74cb8155	docs/plan/alMathurat_tracker_WebApp_2_apk_plan_v1.md	2026-12-30T17:58:54
