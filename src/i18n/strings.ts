@@ -42,7 +42,6 @@ export const STRINGS = {
     resetItemConfirm: 'Pasti? Tekan lagi',
     resetSession: 'Set semula sesi',
     resetSessionConfirm: 'Pasti? Tekan lagi',
-    cancel: 'Batal',
     progressSummary: '{done} / {total} zikir selesai',
     tapsRemaining: '{n} tap lagi',
     drawerTitle: 'Senarai Wirid',
@@ -65,7 +64,6 @@ export const STRINGS = {
     streakBest: 'Rekod Terbaik',
     fullDayCurrent: 'Hari Penuh Semasa',
     totalSessions: 'Jumlah Sesi Selesai',
-    daysUnit: 'hari',
     celebrationTitle: 'Alhamdulillah! Selesai!',
     celebrationBody: 'Kamu sudah menamatkan bacaan {mode} untuk waktu {slot}. Syabas!',
     celebrationBadges: 'Lencana baharu:',
@@ -87,6 +85,9 @@ export const STRINGS = {
     guideEtiquetteBody:
       'Baca dengan tenang, fokus, dan hati yang hadir. Tekan kaunter setiap kali selesai satu bacaan.',
     settingsTitle: 'Tetapan',
+    theme: 'Tema',
+    light: 'Cerah',
+    dark: 'Gelap',
     prefLanguage: 'Bahasa Terjemahan',
     prefLanguageHint: 'Bahasa Arab Uthmani sentiasa dipaparkan.',
     prefLangMsOption: 'Arab + Bahasa Malaysia',
@@ -136,8 +137,7 @@ export const STRINGS = {
     footerDiagnostics: 'Salin Info Diagnostik',
     footerDiagnosticsCopied: 'Info Disalin!',
     footerEmail: 'E-mel Maklum Balas',
-    liveTap: '{title}: {count} / {target}',
-    storageLabel: 'Storan'
+    liveTap: '{title}: {count} / {target}'
   },
   en: {
     brandTagline: 'Morning Fajr, Evening Asr — Tap, Dhikr & Stay Consistent Every Day!',
@@ -180,7 +180,6 @@ export const STRINGS = {
     resetItemConfirm: 'Sure? Tap again',
     resetSession: 'Reset session',
     resetSessionConfirm: 'Sure? Tap again',
-    cancel: 'Cancel',
     progressSummary: '{done} / {total} dhikr completed',
     tapsRemaining: '{n} taps left',
     drawerTitle: 'Wirid List',
@@ -203,7 +202,6 @@ export const STRINGS = {
     streakBest: 'Best Streak',
     fullDayCurrent: 'Current Full-Day Streak',
     totalSessions: 'Total Sessions Completed',
-    daysUnit: 'days',
     celebrationTitle: 'Alhamdulillah! Completed!',
     celebrationBody: 'You finished the {mode} recitation for {slot}. Well done!',
     celebrationBadges: 'New badges:',
@@ -225,6 +223,9 @@ export const STRINGS = {
     guideEtiquetteBody:
       'Read calmly, with focus and a present heart. Tap the counter each time you finish one recitation.',
     settingsTitle: 'Settings',
+    theme: 'Theme',
+    light: 'Light',
+    dark: 'Dark',
     prefLanguage: 'Translation Language',
     prefLanguageHint: 'Uthmani Arabic is always shown.',
     prefLangMsOption: 'Arabic + Bahasa Malaysia',
@@ -274,8 +275,7 @@ export const STRINGS = {
     footerDiagnostics: 'Copy Diagnostics Info',
     footerDiagnosticsCopied: 'Info Copied!',
     footerEmail: 'Feedback Email',
-    liveTap: '{title}: {count} / {target}',
-    storageLabel: 'Storage'
+    liveTap: '{title}: {count} / {target}'
   }
 } as const;
 

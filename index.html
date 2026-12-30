@@ -28,6 +28,9 @@
             if (p && typeof p.arabicFontScale === 'string') {
               document.documentElement.setAttribute('data-arabic-scale', p.arabicFontScale);
             }
+            if (p && p.themeMode === 'dark') {
+              document.documentElement.setAttribute('data-theme', 'dark');
+            }
             if (lang === null && p) {
               if (p.translationLanguageMode === 'ar-en') document.documentElement.lang = 'en';
               else if (p.schemaVersion === 2) document.documentElement.lang = 'ms';

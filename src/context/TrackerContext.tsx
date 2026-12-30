@@ -108,6 +108,7 @@ export function TrackerProvider({ children }: { children: ReactNode }): ReactNod
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-slot', slotValue);
       document.documentElement.setAttribute('data-arabic-scale', prefs.arabicFontScale);
+      document.documentElement.setAttribute('data-theme', prefs.themeMode === 'dark' ? 'dark' : 'light');
       syncDocumentLang(prefs.translationLanguageMode);
       const themeColor = slotValue === 'subuh' ? '#0F8B6D' : '#D96B27';
       const meta = document.querySelector('meta[name="theme-color"]');

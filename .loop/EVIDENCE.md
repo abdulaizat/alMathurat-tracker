@@ -35,3 +35,11 @@ Notes:
 ## Copy fix Malay settings label (ID: TASK-20261230-123300-SETELAN)
 - Changed `settings` and `settingsTitle` from `Setelan` to `Tetapan`; grep shows no `Setelan` left in `src`.
 - `npx vitest run src/components/__tests__/PreferencesModal.test.tsx src/i18n/__tests__/dualLanguageMode.test.tsx` -> 2 files, 6 tests passed; `npm run typecheck` exit 0; strings gz 3980 B.
+
+## Light and dark mode (ID: TASK-20261230-132000-THEME)
+- Preference: `themeMode: 'light' | 'dark'`, default `light`; sanitized in storage repository and backup import, added to migration output and pre-paint hydration.
+- UI: TopBar theme segmented control (`Cerah`/`Gelap`, `Light`/`Dark`) and Settings `Tema`/`Theme` select.
+- Dark palettes: deep mint night for Subuh, indigo/apricot night for Asar; footer link contrast token `--link-ink`.
+- `npm run verify:all` exit 0: 62 tests in 16 files, AESTHETICS PASS, build OK (`.loop/out/theme_verify_all.log`).
+- Visual browser loop (Chromium, local production preview): round 1 failed 4 checks (script modal color comparison + light Asar footer link contrast 3.18). Fixed modal comparison and added `--link-ink`; round 2 passed 62/62 checks across desktop/mobile, light/dark, Subuh/Asar, settings, reload persistence, overflow, console errors (`.loop/out/theme_visual_round1.log`).
+- Viewed screenshots: desktop/mobile light/dark Subuh/Asar and settings modal in `.loop/out/visual/theme-*.png`.

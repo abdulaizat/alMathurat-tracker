@@ -31,3 +31,11 @@
 - Objective: Add a live local time clock with seconds in the header, and replace the cross-like 4-point star icon with a crescent moon and 5-point star icon in the favicon, PWA icons, and brand mark.
 - Deliverable: `TopBar` live clock (`data-testid="live-clock"`), new crescent+star brand mark, regenerated `public/favicon.svg`, `public/icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, matching tests.
 - Constraints: Keep `src/i18n/strings.ts` gzipped under 4 KB (no new strings needed), no data schema change.
+
+
+# Feature request: light mode and dark mode with visual verification loop
+- Date/time: 2026-12-30T13:20:00+08:00
+- ID: PLAN-20261230-132000-THEME
+- Objective: Add user-selectable light and dark display modes, persisted with preferences, applied to all slot themes, and verified visually in a real browser on desktop and mobile until all checks pass.
+- Deliverable: `themeMode` preference (default light), top-bar and settings controls, dark token palettes for Subuh and Asar, theme-aware atmospheric/footer/contrast CSS, tests, live deployment, and browser screenshot verification loop.
+- Constraints: Keep `src/i18n/strings.ts` gzipped under 4 KB, keep schema v2 compatibility, no unrelated changes.

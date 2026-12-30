@@ -16,6 +16,7 @@ export function TopBar({ view, onNavigate, onOpenSettings }: Props): ReactNode {
   const lang = preferences.translationLanguageMode;
   const msActive = lang === 'ar-ms';
   const enActive = lang === 'ar-en';
+  const darkActive = preferences.themeMode === 'dark';
   const localeTag = getUiLocale(lang) === 'ms' ? 'ms-MY' : 'en-GB';
   const todayLabel = new Intl.DateTimeFormat(localeTag, {
     weekday: 'long',
@@ -123,6 +124,25 @@ export function TopBar({ view, onNavigate, onOpenSettings }: Props): ReactNode {
           data-testid="lang-en"
         >
           {t('langEn', 'ar-en')}
+        </button>
+      </div>
+
+      <div className="segmented" role="group" aria-label={t('theme', lang)}>
+        <button
+          type="button"
+          aria-pressed={!darkActive}
+          onClick={() => updatePreferences({ themeMode: 'light' })}
+          data-testid="theme-light"
+        >
+          {t('light', lang)}
+        </button>
+        <button
+          type="button"
+          aria-pressed={darkActive}
+          onClick={() => updatePreferences({ themeMode: 'dark' })}
+          data-testid="theme-dark"
+        >
+          {t('dark', lang)}
         </button>
       </div>
 

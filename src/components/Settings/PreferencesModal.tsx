@@ -95,6 +95,21 @@ export function PreferencesModal({ open, onClose }: Props): ReactNode {
         </div>
 
         <div className="pref-row">
+          <span>{t('theme', lang)}</span>
+          <select
+            value={preferences.themeMode}
+            onChange={(event) =>
+              updatePreferences({ themeMode: event.target.value === 'dark' ? 'dark' : 'light' })
+            }
+            data-testid="pref-theme"
+            aria-label={t('theme', lang)}
+          >
+            <option value="light">{t('light', lang)}</option>
+            <option value="dark">{t('dark', lang)}</option>
+          </select>
+        </div>
+
+        <div className="pref-row">
           <div>
             <div>{t('prefLanguage', lang)}</div>
             <div style={{ fontSize: '0.76rem', color: 'var(--ink-secondary)', fontWeight: 400 }}>

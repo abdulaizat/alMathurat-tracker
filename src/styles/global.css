@@ -701,7 +701,7 @@ button {
   z-index: 1;
   margin-top: 32px;
   padding: 24px 16px;
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--footer-bg);
   border-top: 2px solid var(--border-card);
 }
 
@@ -730,7 +730,7 @@ button {
 }
 
 .footer-links a {
-  color: var(--brand-primary);
+  color: var(--link-ink);
   font-weight: 600;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
@@ -753,6 +753,47 @@ button {
   background: var(--brand-primary);
   color: #fff;
   border-color: var(--brand-primary);
+}
+
+/* Dark mode contrast and atmosphere overrides */
+:root[data-theme='dark'] .segmented button[aria-pressed='true'],
+:root[data-theme='dark'] .ui-btn-primary,
+:root[data-theme='dark'] .counter-btn,
+:root[data-theme='dark'] .view-tabs button[aria-current='page'] {
+  color: #06231C;
+}
+
+:root[data-theme='dark'] .brand-mark {
+  background: linear-gradient(135deg, #0F8B6D, #C2780A);
+}
+
+:root[data-theme='dark'] .atmospheric-bg::before {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='none' stroke='%23E6F7F1' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+:root[data-theme='dark'] .cloud {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+:root[data-theme='dark'] .sky-orb {
+  opacity: 0.85;
+}
+
+:root[data-theme='dark'] .modal-backdrop {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+:root[data-theme='dark'] .error-banner {
+  background: #4A1D22;
+  border-color: #F87171;
+  color: #FEE2E2;
+}
+
+:root[data-theme='dark'] .success-banner {
+  background: #123B26;
+  border-color: #4ADE80;
+  color: #DCFCE7;
 }
 
 .error-banner {

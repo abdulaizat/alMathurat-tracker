@@ -142,3 +142,12 @@
 - context index: .loop/context_index.tsv
 - restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T12:22:54
 - restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T12:22:54
+- Added light and dark display modes with persisted preference, header toggle, settings select, dark palettes for Subuh/Asar, and theme-aware contrast fixes.
+## Session unknown -> 2026-12-30T13:50:00
+- files changed: .loop/EVIDENCE.md .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md index.html src/components/Header/TopBar.tsx src/components/Settings/PreferencesModal.tsx src/components/__tests__/PreferencesModal.test.tsx src/components/__tests__/TopBar.test.tsx src/context/TrackerContext.tsx src/i18n/strings.ts src/storage/backupService.ts src/storage/db.ts src/storage/migration.ts src/storage/repository.ts src/styles/global.css src/styles/tokens.css src/types/mathurat.ts 
+- context index: .loop/context_index.tsv
+## Session 2026-12-30T13:50:01 -> 2026-12-30T13:50:01
+- files changed: .loop/EVIDENCE.md .loop/context_changes.md .loop/context_index.tsv .loop/ledger/CHANGELOG.md .loop/ledger/PLAN.md .loop/ledger/TASKLIST.md index.html src/components/Header/TopBar.tsx src/components/Settings/PreferencesModal.tsx src/components/__tests__/PreferencesModal.test.tsx src/components/__tests__/TopBar.test.tsx src/context/TrackerContext.tsx src/i18n/strings.ts src/storage/backupService.ts src/storage/db.ts src/storage/migration.ts src/storage/repository.ts src/styles/global.css src/styles/tokens.css src/types/mathurat.ts .loop/session.lock 
+- context index: .loop/context_index.tsv
+- restored scripts/_probe9_tmp.txt from probe9 at 2026-12-30T13:50:01
+- restored scripts/_probe10_tmp.txt from probe10 at 2026-12-30T13:50:01

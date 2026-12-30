@@ -43,4 +43,23 @@ describe('TopBar', () => {
     expect(screen.getByTestId('brand-tagline').textContent).toContain('Morning Fajr');
     expect(screen.getByTestId('slot-subuh').textContent).toContain('Fajr');
   });
+
+  it('switches light and dark mode, updates document theme, and saves the preference', async () => {
+    render(
+      <TrackerProvider>
+        <TopBar view="tracker" onNavigate={() => undefined} onOpenSettings={() => undefined} />
+      </TrackerProvider>
+    );
+    await screen.findByTestId('theme-dark');
+    await waitFor(() => expect(document.documentElement.getAttribute('data-theme')).toBe('light'));
+    expect(screen.getByTestId('theme-light')).toHaveAttribute('aria-pressed', 'true');
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('theme-dark'));
+    });
+    await waitFor(() => expect(document.documentElement.getAttribute('data-theme')).toBe('dark'));
+    expect(screen.getByTestId('theme-dark')).toHaveAttribute('aria-pressed', 'true');
+    expect(JSON.parse(localStorage.getItem('nmc:v1:prefs') || '{}').themeMode).toBe('dark');
+    fireEvent.click(screen.getByTestId('theme-light'));
+    await waitFor(() => expect(document.documentElement.getAttribute('data-theme')).toBe('light'));
+  });
 });

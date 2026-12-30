@@ -95,4 +95,15 @@ describe('PreferencesModal', () => {
     // Imported preferences apply (language back to ms).
     await waitFor(() => expect(document.documentElement.lang).toBe('ms'));
   });
+
+  it('switches display theme from settings and saves it', async () => {
+    render(<App />);
+    await screen.findByTestId('counter-button');
+    fireEvent.click(screen.getByRole('button', { name: /Tetapan/ }));
+    await screen.findByTestId('preferences-modal');
+    const select = screen.getByTestId('pref-theme');
+    fireEvent.change(select, { target: { value: 'dark' } });
+    await waitFor(() => expect(document.documentElement.getAttribute('data-theme')).toBe('dark'));
+    expect(JSON.parse(localStorage.getItem('nmc:v1:prefs') || '{}').themeMode).toBe('dark');
+  });
 });

@@ -94,12 +94,14 @@
   --brand-accent: #F59E0B;
   --brand-accent-soft: #FEF3C7;
   --brand-coral: #F97316;
+  --link-ink: #0B6B54;
 
   --ring-track: #D1EAE1;
   --ring-fill: #0F8B6D;
   --ring-complete: #F59E0B;
   --border-card: #BCE3D5;
   --shadow-card: 0 10px 28px rgba(15, 139, 109, 0.12), 0 3px 0 #BCE3D5;
+  --footer-bg: rgba(255, 255, 255, 0.55);
 }
 
 /* ASAR (PETANG / EVENING) — Warm Apricot & Cozy Indigo Twilight */
@@ -121,10 +123,73 @@
   --brand-accent: #EAB308;
   --brand-accent-soft: #FEF9C3;
   --brand-coral: #2B59C3;
+  --link-ink: #A84812;
 
   --ring-track: #F3D5BE;
   --ring-fill: #D96B27;
   --ring-complete: #EAB308;
   --border-card: #F0C9AC;
   --shadow-card: 0 10px 28px rgba(217, 107, 39, 0.14), 0 3px 0 #F0C9AC;
+  --footer-bg: rgba(255, 255, 255, 0.55);
+}
+
+/* DARK MODE — Deep mint night / warm indigo night */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-theme='dark'][data-slot='subuh'] {
+  --bg-sky-top: #0A1E19;
+  --bg-sky-mid: #102C24;
+  --bg-sky-bot: #0B211C;
+  --surface-card: #153A31;
+  --surface-elevated: #19443A;
+  --surface-muted: #1E4C41;
+
+  --ink-primary: #F2FBF7;
+  --ink-secondary: #BFDCD2;
+  --ink-arabic: #FFFFFF;
+
+  --brand-primary: #4CD9B0;
+  --brand-primary-hover: #6FE4C2;
+  --brand-primary-shadow: #0A5C49;
+  --brand-accent: #F7B955;
+  --brand-accent-soft: #3D3520;
+  --brand-coral: #FF8A4C;
+  --link-ink: #4CD9B0;
+
+  --ring-track: #25584B;
+  --ring-fill: #4CD9B0;
+  --ring-complete: #F7B955;
+  --border-card: #2F6B5C;
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35), 0 3px 0 #234F44;
+  --footer-bg: rgba(6, 20, 17, 0.55);
+}
+
+:root[data-theme='dark'][data-slot='asar'] {
+  --bg-sky-top: #151A33;
+  --bg-sky-mid: #1D2444;
+  --bg-sky-bot: #12172D;
+  --surface-card: #242C52;
+  --surface-elevated: #2A335E;
+  --surface-muted: #2E3866;
+
+  --ink-primary: #F4F6FF;
+  --ink-secondary: #C3C9E8;
+  --ink-arabic: #FFFFFF;
+
+  --brand-primary: #FFAE66;
+  --brand-primary-hover: #FFC185;
+  --brand-primary-shadow: #7A3A0C;
+  --brand-accent: #FACC3D;
+  --brand-accent-soft: #44391B;
+  --brand-coral: #7EA6FF;
+  --link-ink: #FFAE66;
+
+  --ring-track: #3B4577;
+  --ring-fill: #FFAE66;
+  --ring-complete: #FACC3D;
+  --border-card: #465182;
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.38), 0 3px 0 #35406B;
+  --footer-bg: rgba(9, 12, 28, 0.55);
 }

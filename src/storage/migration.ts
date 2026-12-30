@@ -30,7 +30,8 @@ export function migratePreferencesV1ToV2(v1: LegacyUserPreferencesV1): UserPrefe
     hapticsEnabled: v1.hapticsEnabled,
     wakeLockEnabled: v1.wakeLockEnabled,
     tapDebounceMs: v1.tapDebounceMs,
-    dayBoundaryMode: v1.dayBoundaryMode
+    dayBoundaryMode: v1.dayBoundaryMode,
+    themeMode: 'light'
   };
 }
 

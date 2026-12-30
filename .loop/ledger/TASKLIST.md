@@ -59,3 +59,11 @@
 
 ## Copy fix Malay settings label (ID: TASK-20261230-123300-SETELAN)
 - [x] D-001: Replace Malay UI text "Setelan" with "Tetapan" in strings and tests; verify and deploy.
+
+## Light and dark mode (ID: TASK-20261230-132000-THEME)
+- [x] T-101: Add themeMode preference with default, storage sanitization, migration, and backup handling.
+- [x] T-102: Add light/dark controls in TopBar and PreferencesModal with Malay/English labels.
+- [x] T-103: Add dark CSS tokens for Subuh and Asar plus theme-aware overrides.
+- [x] T-104: Add unit tests, run verify:all.
+- [x] T-105: Visual verification loop in browser (desktop/mobile, light/dark, settings, persistence) until pass; fix issues.
+- [x] T-106: Commit, push, verify live deploy.

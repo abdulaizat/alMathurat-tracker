@@ -211,5 +211,6 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   hapticsEnabled: true,
   wakeLockEnabled: true,
   tapDebounceMs: 80,
-  dayBoundaryMode: 'fajr_0430'
+  dayBoundaryMode: 'fajr_0430',
+  themeMode: 'light'
 };
