@@ -21,6 +21,8 @@ p1() {
 # ---- P2 Implementer ----
 p2() {
   [ -f .claude/agents/implementer.md ] && grep -q "ADVISOR RULES" .claude/agents/implementer.md \
+    && grep -q "3 at E2+" .claude/agents/implementer.md \
+    && grep -q "3 at E2+" .agents/agents/implementer.md \
     && grep -q "Implementer" .agents/agents/implementer.md \
     && python3 scripts/loop/loop_core.py stack --cli claude --tier E0 | grep -q '"Implementer"' \
     && ok 2 "implementer role + advisor rules" || no 2 "implementer missing"
@@ -166,6 +168,7 @@ p17() {
 p18() {
   python3 scripts/loop/loop_core.py stack --cli codex --tier E0 >/dev/null || { no 18 "other-cli stack failed"; return; }
   grep -q "Other 6 CLIs" docs/harness/LOOP.md && grep -q "R_MAX" docs/harness/LOOP.md || { no 18 "loop doc incomplete"; return; }
+  grep -q "R_MAX_OTHER = 4" scripts/loop/loop_core.py || { no 18 "other-CLI cap not enforced"; return; }
   printf -- "- AC-1: observable behavior\n" > "$TMP/spec.md"
   echo "OUTFILE" > "$TMP/out.txt"
   printf '| AC-1 | cmd | 0 | PASS | %s |\n' "$TMP/out.txt" > "$TMP/evid.md"

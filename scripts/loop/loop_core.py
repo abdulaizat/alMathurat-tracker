@@ -17,6 +17,7 @@ STATE = os.path.join(LOOP, "STATE")
 DECISIONS = os.path.join(LOOP, "decisions.tsv")
 TIERS = ["E0", "E1", "E2", "E3", "E4", "E5"]
 R_HARD_CAP = 8
+R_MAX_OTHER = 4  # point 18: the other 6 CLIs cap at R_MAX=4
 
 # ---- Point 15: Claude Code role stack ----
 CLAUDE_ROLES = ["Orchestrator", "Planner", "General-purpose", "Explore",
@@ -126,7 +127,7 @@ def _sigs(s):
     return {x.strip() for x in s.split(",") if x.strip()}
 
 
-def escalate(current_sigs, state):
+def escalate(current_sigs, state, cap=R_HARD_CAP):
     """Return (new_state, action). action in {continue, escalate, stop}."""
     cur = _sigs(current_sigs)
     prev = _sigs(state.get("last_signatures", ""))
@@ -135,7 +136,7 @@ def escalate(current_sigs, state):
     total = int(state["total_rounds"]) + 1
     at_tier = int(state["rounds_at_tier"]) + 1
     st = dict(state); st["total_rounds"] = total
-    if total >= R_HARD_CAP:
+    if total >= cap:
         st["last_signatures"] = current_sigs
         return st, "stop"
     if not repeated and at_tier <= (4 if tier_i == 0 else 2):
@@ -174,6 +175,10 @@ def selftest():
     st4 = dict(st); st4["total_rounds"] = 8
     _, act = escalate("x", st4)
     assert act == "stop"
+    # point 18: other-CLI cap is 4
+    st5 = dict(st); st5["total_rounds"] = 3
+    _, act = escalate("new", st5, cap=R_MAX_OTHER)
+    assert act == "stop"
     # record
     d = os.path.join(tempfile.mkdtemp(), "decisions.tsv")
     record(1, "E0", "FAIL", "signal", "evid.md", "retry", "DEFECT|a|AC-1", d)
@@ -191,6 +196,7 @@ def main():
     for a in ["round", "tier", "decision", "why", "evidence", "result", "signatures"]:
         pr.add_argument("--" + a, required=True)
     pe = sub.add_parser("escalate"); pe.add_argument("--signatures", required=True)
+    pe.add_argument("--cap", type=int, default=R_HARD_CAP)
     ps = sub.add_parser("stack"); ps.add_argument("--cli", required=True); ps.add_argument("--tier", required=True)
     sub.add_parser("selftest")
     a = p.parse_args()
@@ -201,7 +207,7 @@ def main():
     if a.cmd == "record":
         record(a.round, a.tier, a.decision, a.why, a.evidence, a.result, a.signatures); return 0
     if a.cmd == "escalate":
-        st, act = escalate(a.signatures, load_state()); save_state(st)
+        st, act = escalate(a.signatures, load_state(), cap=a.cap); save_state(st)
         print(json.dumps({"action": act, "state": st})); return 0
     if a.cmd == "stack":
         print(json.dumps(stack(a.cli, a.tier))); return 0

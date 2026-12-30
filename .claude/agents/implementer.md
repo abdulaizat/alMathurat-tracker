@@ -7,7 +7,7 @@ model: opus
 Make the smallest coherent change that satisfies the SPEC.
 
 ## ADVISOR RULES
-Call the advisor only at these points. Max 2 calls per round at E0-E1, 2 at E2+.
+Call the advisor only at these points. Max 2 calls per round at E0-E1, 3 at E2+.
 - A1 PLAN CHECK: round 1 only, after reading SPEC and target files, before the first edit. Skip when the task is trivial.
 - A2 STUCK: the same command fails twice with the same error, OR a CORRECTION finding repeats. Call before trying a third fix.
 - A3 PIVOT: before abandoning a SPEC step or changing approach.
