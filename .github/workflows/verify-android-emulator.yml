@@ -1,0 +1,82 @@
+name: Verify Android 15 Emulator Smoke (T-034..T-036)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag containing alMathurat-tracker_v1.apk"
+        required: false
+        default: "v1.0.0"
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/android_emulator_smoke.py"
+      - "scripts/test_android_emulator_smoke.py"
+      - ".github/workflows/verify-android-emulator.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-android-15:
+    name: Android 15 API 35 Black-Box Smoke (T-034, T-035, T-036)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Enable KVM permissions if /dev/kvm is present
+        run: |
+          if [ -e /dev/kvm ]; then
+            sudo chmod a+rw /dev/kvm
+            ls -la /dev/kvm
+          else
+            echo "::warning::/dev/kvm not present on runner"
+          fi
+
+      - name: Run Python stdlib unit tests
+        run: python3 -m unittest -v scripts/test_android_emulator_smoke.py
+
+      - name: Download published release APK and SHA-256 checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'v1.0.0' }}
+        run: |
+          mkdir -p release-artifacts
+          gh release download "$RELEASE_TAG" \
+            --pattern "alMathurat-tracker_v1.apk" \
+            --pattern "alMathurat-tracker_v1.apk.sha256" \
+            --dir release-artifacts \
+            --clobber
+          ls -lh release-artifacts/
+          (cd release-artifacts && sha256sum -c alMathurat-tracker_v1.apk.sha256)
+
+      - name: Run Android 15 API 35 Emulator Smoke Suite
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 2048M
+          heap-size: 512M
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            python3 scripts/android_emulator_smoke.py \
+              --apk release-artifacts/alMathurat-tracker_v1.apk \
+              --sha256 release-artifacts/alMathurat-tracker_v1.apk.sha256 \
+              --out-dir emulator-artifacts
+
+      - name: Upload emulator smoke artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-15-emulator-smoke
+          path: emulator-artifacts/
+          if-no-files-found: warn
+          retention-days: 14
