@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Keep CLAUDE.md / AGENTS.md / GEMINI.md identical before every commit.
+set -u
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+bash "$ROOT/scripts/sync_context_mirror.sh" >/dev/null 2>&1 || true
+# Stage the mirrored files if they changed.
+cd "$ROOT" || exit 0
+git add CLAUDE.md AGENTS.md GEMINI.md 2>/dev/null || true
+exit 0

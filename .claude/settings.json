@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "bash scripts/check_arch_staleness.sh --phase pre" } ] }
+    ],
+    "SessionEnd": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "bash scripts/check_arch_staleness.sh --phase post" } ] }
+    ],
+    "SubagentStop": [
+      { "matcher": "reviewer", "hooks": [ { "type": "command", "command": "python3 scripts/loop/check_verdict.py" } ] }
+    ]
+  }
+}
